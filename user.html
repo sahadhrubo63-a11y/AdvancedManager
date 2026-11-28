@@ -21,35 +21,35 @@
     @keyframes rejectCut { 0% { transform: scale(1) rotate(0deg); opacity: 1; } 30% { transform: scale(1.03) rotate(-2deg); opacity: 0.9; } 100% { transform: scale(0.8) translateY(100px) rotate(12deg); opacity: 0; } }
     .animate-reject-cut { animation: rejectCut 0.6s ease-in forwards; }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #0f172a; }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen">
+<body class="bg-white text-slate-900 min-h-screen">
 
-  <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-40 shadow-lg">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <div class="bg-blue-600 p-2 rounded-xl text-white shadow-lg shadow-blue-600/30">
+        <div class="bg-blue-600 p-2 rounded-xl text-white shadow-md shadow-blue-600/20">
           <i class="fa-solid fa-shield-halved text-lg"></i>
         </div>
         <div>
-          <h1 class="font-bold text-slate-100 text-base leading-tight">Merchant Identity System</h1>
-          <p class="text-[11px] text-slate-400">Integrated User & Admin Portal (Cloud Sync)</p>
+          <h1 class="font-bold text-slate-900 text-base leading-tight">Merchant Identity System</h1>
+          <p class="text-[11px] text-slate-500">Integrated User & Admin Portal (Cloud Sync)</p>
         </div>
       </div>
 
       <div class="flex items-center gap-3">
-        <a href="index.html" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold px-3 py-2 rounded-lg transition shadow flex items-center gap-1.5">
+        <a href="index.html" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold px-3 py-2 rounded-lg transition shadow-sm flex items-center gap-1.5">
           <i class="fa-solid fa-right-to-bracket"></i> Go to POS Login
         </a>
-        <div class="flex bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs font-semibold">
-          <button id="tabUserPortalBtn" onclick="switchMainPortal('user')" class="px-4 py-2 rounded-lg transition-all duration-200 text-white bg-blue-600 shadow">
+        <div class="flex bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs font-semibold">
+          <button id="tabUserPortalBtn" onclick="switchMainPortal('user')" class="px-4 py-2 rounded-lg transition-all duration-200 text-white bg-blue-600 shadow-sm">
             <i class="fa-solid me-1.5 fa-user-plus"></i> User Registration
           </button>
-          <button id="tabAdminPortalBtn" onclick="requestAdminAccess()" class="px-4 py-2 rounded-lg transition-all duration-200 text-slate-400 hover:text-white flex items-center gap-2">
+          <button id="tabAdminPortalBtn" onclick="requestAdminAccess()" class="px-4 py-2 rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900 flex items-center gap-2">
             <i class="fa-solid fa-user-shield"></i> Admin Control Panel
-            <span id="badgePendingCount" class="bg-amber-500/20 text-amber-400 border border-amber-500/30 text-[10px] px-2 py-0.5 rounded-full font-bold">0</span>
+            <span id="badgePendingCount" class="bg-amber-100 text-amber-700 border border-amber-300 text-[10px] px-2 py-0.5 rounded-full font-bold">0</span>
           </button>
         </div>
       </div>
@@ -59,7 +59,7 @@
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <!-- USER REGISTRATION PORTAL -->
     <div id="userPortalSection" class="transition-all duration-300">
-      <div id="formContainer" class="bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden max-w-4xl mx-auto">
+      <div id="formContainer" class="bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden max-w-4xl mx-auto">
         <div class="bg-gradient-to-r from-blue-600 to-indigo-600 p-6 sm:p-8 text-white">
           <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Business Merchant Registration</h2>
           <p class="text-blue-100 mt-2 text-sm">Fill out the mandatory details. Your registration will be saved in MongoDB for Admin verification.</p>
@@ -67,68 +67,68 @@
 
         <form id="registrationForm" onsubmit="handleRegistrationSubmit(event)" class="p-6 sm:p-8 space-y-8">
           <div>
-            <h3 class="text-lg font-bold text-blue-400 border-b border-slate-800 pb-2 mb-4 flex items-center gap-2">
+            <h3 class="text-lg font-bold text-blue-600 border-b border-slate-200 pb-2 mb-4 flex items-center gap-2">
               <i class="fa-solid me-1 fa-user"></i> Personal Information
             </h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Full Name <span class="text-red-500">*</span></label>
-                <input type="text" id="regFullName" required placeholder="e.g. Dhrubo Saha" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Full Name <span class="text-red-500">*</span></label>
+                <input type="text" id="regFullName" required placeholder="e.g. Dhrubo Saha" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
               </div>
               <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Requested Username <span class="text-red-500">*</span></label>
-                <input type="text" id="regUsername" required placeholder="e.g. dhrubosaha" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Requested Username <span class="text-red-500">*</span></label>
+                <input type="text" id="regUsername" required placeholder="e.g. dhrubosaha" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
               </div>
               <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Phone Number <span class="text-red-500">*</span></label>
-                <input type="tel" id="regPhone" required placeholder="+880 1700-000000" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Phone Number <span class="text-red-500">*</span></label>
+                <input type="tel" id="regPhone" required placeholder="+880 1700-000000" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
               </div>
               <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Email Address <span class="text-red-500">*</span></label>
-                <input type="email" id="regEmail" required placeholder="dhrubo@example.com" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Email Address <span class="text-red-500">*</span></label>
+                <input type="email" id="regEmail" required placeholder="dhrubo@example.com" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
               </div>
               <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Date of Birth <span class="text-red-500">*</span></label>
-                <input type="date" id="regDob" required onchange="calculateUserAge()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Date of Birth <span class="text-red-500">*</span></label>
+                <input type="date" id="regDob" required onchange="calculateUserAge()" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
               </div>
               <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Age (Auto-Calculated)</label>
-                <input type="text" id="regAge" readonly placeholder="Select Date of Birth" class="w-full bg-slate-900 border border-slate-800 text-slate-400 rounded-lg px-4 py-2.5 cursor-not-allowed font-medium text-sm">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Age (Auto-Calculated)</label>
+                <input type="text" id="regAge" readonly placeholder="Select Date of Birth" class="w-full bg-slate-100 border border-slate-300 text-slate-500 rounded-lg px-4 py-2.5 cursor-not-allowed font-medium text-sm">
               </div>
               <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Nationality <span class="text-red-500">*</span></label>
-                <input type="text" id="regNationality" required placeholder="e.g. Bangladeshi" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Nationality <span class="text-red-500">*</span></label>
+                <input type="text" id="regNationality" required placeholder="e.g. Bangladeshi" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
               </div>
               <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">District <span class="text-red-500">*</span></label>
-                <input type="text" id="regDistrict" required placeholder="e.g. Khulna" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">District <span class="text-red-500">*</span></label>
+                <input type="text" id="regDistrict" required placeholder="e.g. Khulna" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-5">
               <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Home Address <span class="text-red-500">*</span></label>
-                <textarea id="regHomeAddress" rows="2" required placeholder="Street address, house number, area..." class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"></textarea>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Home Address <span class="text-red-500">*</span></label>
+                <textarea id="regHomeAddress" rows="2" required placeholder="Street address, house number, area..." class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"></textarea>
               </div>
               <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Permanent Address (NID / Passport) <span class="text-red-500">*</span></label>
-                <textarea id="regPermAddress" rows="2" required placeholder="Address exactly as on NID or Passport..." class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"></textarea>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Permanent Address (NID / Passport) <span class="text-red-500">*</span></label>
+                <textarea id="regPermAddress" rows="2" required placeholder="Address exactly as on NID or Passport..." class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"></textarea>
               </div>
             </div>
           </div>
 
           <div>
-            <h3 class="text-lg font-bold text-blue-400 border-b border-slate-800 pb-2 mb-4 flex items-center gap-2">
+            <h3 class="text-lg font-bold text-blue-600 border-b border-slate-200 pb-2 mb-4 flex items-center gap-2">
               <i class="fa-solid me-1 fa-building-store"></i> Shop & Business Information
             </h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Shop / Outlet / Company Name <span class="text-red-500">*</span></label>
-                <input type="text" id="regCompanyName" required placeholder="e.g. Daily Mart" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Shop / Outlet / Company Name <span class="text-red-500">*</span></label>
+                <input type="text" id="regCompanyName" required placeholder="e.g. Daily Mart" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
               </div>
               <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Business Category <span class="text-red-500">*</span></label>
-                <select id="regCategory" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Business Category <span class="text-red-500">*</span></label>
+                <select id="regCategory" required class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
                   <option value="" disabled selected>Select Category</option>
                   <option value="Retail & E-commerce">Retail & E-commerce</option>
                   <option value="Food & Catering Services">Food & Catering Services</option>
@@ -139,13 +139,13 @@
               </div>
             </div>
             <div class="mt-5">
-              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Commercial / Outlet Address <span class="text-red-500">*</span></label>
-              <input type="text" id="regShopAddress" required placeholder="Premise address, market/building location..." class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Commercial / Outlet Address <span class="text-red-500">*</span></label>
+              <input type="text" id="regShopAddress" required placeholder="Premise address, market/building location..." class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
             </div>
           </div>
 
-          <div class="pt-4 border-t border-slate-800">
-            <button type="submit" id="submitRegBtn" class="w-full bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white font-bold py-3.5 px-6 rounded-xl transition duration-200 shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2 text-base">
+          <div class="pt-4 border-t border-slate-200">
+            <button type="submit" id="submitRegBtn" class="w-full bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white font-bold py-3.5 px-6 rounded-xl transition duration-200 shadow-lg shadow-blue-600/20 flex items-center justify-center gap-2 text-base">
               <i class="fa-solid fa-paper-plane"></i> Submit Registration to Server
             </button>
           </div>
@@ -154,14 +154,14 @@
 
       <!-- SUCCESS RECEIPT -->
       <div id="successView" class="hidden flex-col items-center justify-center my-6 space-y-6">
-        <div class="bg-slate-900 p-6 rounded-full border border-slate-800 shadow-2xl">
+        <div class="bg-slate-50 p-6 rounded-full border border-slate-200 shadow-lg">
           <svg class="w-20 h-20" viewBox="0 0 52 52">
             <circle class="checkmark-circle" cx="26" cy="26" r="23"/>
             <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
           </svg>
         </div>
 
-        <div class="receipt-edge w-full max-w-md bg-white text-slate-900 p-8 rounded-sm shadow-2xl receipt-font border-t-2 border-b-2 border-dashed border-slate-400 my-4">
+        <div class="receipt-edge w-full max-w-md bg-white text-slate-900 p-8 rounded-sm shadow-xl receipt-font border border-slate-200 my-4">
           <div class="text-center pb-4 border-b border-dashed border-slate-400">
             <h3 class="text-xl font-bold uppercase tracking-wider text-slate-900">REGISTRATION RECEIPT</h3>
             <p class="text-xs text-slate-600 mt-1">Stored in Cloud Database</p>
@@ -183,10 +183,10 @@
         </div>
 
         <div class="flex gap-4">
-          <button onclick="window.location.reload()" class="bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 font-medium px-5 py-2.5 rounded-xl text-xs transition">
+          <button onclick="window.location.reload()" class="bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 font-medium px-5 py-2.5 rounded-xl text-xs transition">
             <i class="fa-solid fa-plus me-1"></i> Submit Another Request
           </button>
-          <a href="index.html" class="bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-5 py-2.5 rounded-xl text-xs transition shadow-lg shadow-indigo-600/30 flex items-center gap-1.5">
+          <a href="index.html" class="bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-5 py-2.5 rounded-xl text-xs transition shadow-md flex items-center gap-1.5">
             <i class="fa-solid fa-right-to-bracket"></i> Login to POS Suite
           </a>
         </div>
@@ -196,36 +196,36 @@
     <!-- ADMIN CONTROL PANEL -->
     <div id="adminPortalSection" class="hidden transition-all duration-300">
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
-        <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl flex items-center gap-4">
-          <div class="bg-amber-500/10 text-amber-400 p-3 rounded-xl border border-amber-500/20"><i class="fa-solid fa-inbox text-xl"></i></div>
-          <div><p class="text-xs text-slate-400">Applications Came</p><h4 class="text-xl font-extrabold text-slate-100" id="statPendingCount">0</h4></div>
+        <div class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm flex items-center gap-4">
+          <div class="bg-amber-50 text-amber-600 p-3 rounded-xl border border-amber-200"><i class="fa-solid fa-inbox text-xl"></i></div>
+          <div><p class="text-xs text-slate-500">Applications Came</p><h4 class="text-xl font-extrabold text-slate-900" id="statPendingCount">0</h4></div>
         </div>
-        <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl flex items-center gap-4">
-          <div class="bg-emerald-500/10 text-emerald-400 p-3 rounded-xl border border-emerald-500/20"><i class="fa-solid fa-circle-check text-xl"></i></div>
-          <div><p class="text-xs text-slate-400">Approved Merchants</p><h4 class="text-xl font-extrabold text-slate-100" id="statApprovedCount">0</h4></div>
+        <div class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm flex items-center gap-4">
+          <div class="bg-emerald-50 text-emerald-600 p-3 rounded-xl border border-emerald-200"><i class="fa-solid fa-circle-check text-xl"></i></div>
+          <div><p class="text-xs text-slate-500">Approved Merchants</p><h4 class="text-xl font-extrabold text-slate-900" id="statApprovedCount">0</h4></div>
         </div>
-        <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl flex items-center gap-4">
-          <div class="bg-rose-500/10 text-rose-400 p-3 rounded-xl border border-rose-500/20"><i class="fa-solid fa-ban text-xl"></i></div>
-          <div><p class="text-xs text-slate-400">Rejected Applications</p><h4 class="text-xl font-extrabold text-slate-100" id="statRejectedCount">0</h4></div>
+        <div class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm flex items-center gap-4">
+          <div class="bg-rose-50 text-rose-600 p-3 rounded-xl border border-rose-200"><i class="fa-solid fa-ban text-xl"></i></div>
+          <div><p class="text-xs text-slate-500">Rejected Applications</p><h4 class="text-xl font-extrabold text-slate-900" id="statRejectedCount">0</h4></div>
         </div>
-        <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl flex items-center gap-4">
-          <div class="bg-indigo-500/10 text-indigo-400 p-3 rounded-xl border border-indigo-500/20"><i class="fa-solid fa-user-slash text-xl"></i></div>
-          <div><p class="text-xs text-slate-400">Delisted Accounts</p><h4 class="text-xl font-extrabold text-slate-100" id="statDelistedCount">0</h4></div>
+        <div class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm flex items-center gap-4">
+          <div class="bg-indigo-50 text-indigo-600 p-3 rounded-xl border border-indigo-200"><i class="fa-solid fa-user-slash text-xl"></i></div>
+          <div><p class="text-xs text-slate-500">Delisted Accounts</p><h4 class="text-xl font-extrabold text-slate-900" id="statDelistedCount">0</h4></div>
         </div>
       </div>
 
-      <div class="border-b border-slate-800 mb-6 flex flex-wrap gap-2 text-xs font-semibold">
-        <button id="adminTabApplicationsBtn" onclick="switchAdminSubTab('applications')" class="px-5 py-3 border-b-2 border-blue-500 text-blue-400 flex items-center gap-2">
-          <i class="fa-solid fa-layer-group"></i> Applications Came <span id="tabBadgePending" class="bg-amber-500/20 text-amber-400 px-2 py-0.5 rounded-full text-[10px]">0</span>
+      <div class="border-b border-slate-200 mb-6 flex flex-wrap gap-2 text-xs font-semibold">
+        <button id="adminTabApplicationsBtn" onclick="switchAdminSubTab('applications')" class="px-5 py-3 border-b-2 border-blue-600 text-blue-600 flex items-center gap-2 font-bold">
+          <i class="fa-solid fa-layer-group"></i> Applications Came <span id="tabBadgePending" class="bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full text-[10px]">0</span>
         </button>
-        <button id="adminTabApprovedBtn" onclick="switchAdminSubTab('approved')" class="px-5 py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2">
-          <i class="fa-solid fa-circle-check"></i> Approved Section <span id="tabBadgeApproved" class="bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded-full text-[10px]">0</span>
+        <button id="adminTabApprovedBtn" onclick="switchAdminSubTab('approved')" class="px-5 py-3 border-b-2 border-transparent text-slate-500 hover:text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-circle-check"></i> Approved Section <span id="tabBadgeApproved" class="bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full text-[10px]">0</span>
         </button>
-        <button id="adminTabRejectedBtn" onclick="switchAdminSubTab('rejected')" class="px-5 py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2">
-          <i class="fa-solid fa-circle-xmark"></i> Rejected Section <span id="tabBadgeRejected" class="bg-rose-500/20 text-rose-400 px-2 py-0.5 rounded-full text-[10px]">0</span>
+        <button id="adminTabRejectedBtn" onclick="switchAdminSubTab('rejected')" class="px-5 py-3 border-b-2 border-transparent text-slate-500 hover:text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-circle-xmark"></i> Rejected Section <span id="tabBadgeRejected" class="bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full text-[10px]">0</span>
         </button>
-        <button id="adminTabDelistedBtn" onclick="switchAdminSubTab('delisted')" class="px-5 py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2">
-          <i class="fa-solid fa-user-xmark"></i> Delisted Section <span id="tabBadgeDelisted" class="bg-indigo-500/20 text-indigo-400 px-2 py-0.5 rounded-full text-[10px]">0</span>
+        <button id="adminTabDelistedBtn" onclick="switchAdminSubTab('delisted')" class="px-5 py-3 border-b-2 border-transparent text-slate-500 hover:text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-user-xmark"></i> Delisted Section <span id="tabBadgeDelisted" class="bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full text-[10px]">0</span>
         </button>
       </div>
 
@@ -245,100 +245,100 @@
   </main>
 
   <!-- ADMIN LOGIN MODAL -->
-  <div id="adminLoginModal" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md hidden items-center justify-center p-4">
-    <div class="max-w-md w-full bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-6 sm:p-8 animate-modal space-y-6">
+  <div id="adminLoginModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="max-w-md w-full bg-white border border-slate-200 rounded-2xl shadow-2xl p-6 sm:p-8 animate-modal space-y-6">
       <div class="text-center">
-        <div class="bg-blue-600/10 text-blue-400 w-14 h-14 rounded-2xl border border-blue-500/20 flex items-center justify-center mx-auto mb-3 shadow-lg">
+        <div class="bg-blue-50 text-blue-600 w-14 h-14 rounded-2xl border border-blue-200 flex items-center justify-center mx-auto mb-3 shadow-sm">
           <i class="fa-solid fa-user-shield text-2xl"></i>
         </div>
-        <h3 class="text-xl font-extrabold text-white">Admin Authentication</h3>
-        <p class="text-xs text-slate-400 mt-1">Default: admin / admin123</p>
+        <h3 class="text-xl font-extrabold text-slate-900">Admin Authentication</h3>
+        <p class="text-xs text-slate-500 mt-1">Default: admin / admin123</p>
       </div>
       <form onsubmit="handleAdminLogin(event)" class="space-y-4">
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Username</label>
-          <input type="text" id="adminLoginUser" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-slate-100 text-sm">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Username</label>
+          <input type="text" id="adminLoginUser" required class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-2.5 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
         </div>
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Password</label>
-          <input type="password" id="adminLoginPass" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-slate-100 text-sm">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Password</label>
+          <input type="password" id="adminLoginPass" required class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-2.5 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
         </div>
-        <div id="adminLoginError" class="text-rose-500 text-xs hidden text-center font-medium"></div>
+        <div id="adminLoginError" class="text-rose-600 text-xs hidden text-center font-medium"></div>
         <div class="flex gap-3 pt-2">
-          <button type="button" onclick="closeAdminLoginModal()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-2.5 rounded-xl text-xs">Cancel</button>
-          <button type="submit" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 rounded-xl text-xs shadow-lg">Login</button>
+          <button type="button" onclick="closeAdminLoginModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-xs transition">Cancel</button>
+          <button type="submit" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 rounded-xl text-xs shadow-md transition">Login</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- FULLSCREEN ADMIN MODAL -->
-  <div id="adminFullModal" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md hidden overflow-y-auto p-4 sm:p-6 md:p-10 transition-all duration-300">
-    <div id="adminModalContent" class="max-w-5xl mx-auto bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden animate-modal my-auto">
-      <div class="bg-slate-950 px-6 py-4 border-b border-slate-800 flex justify-between items-center sticky top-0 z-10">
+  <div id="adminFullModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden overflow-y-auto p-4 sm:p-6 md:p-10 transition-all duration-300">
+    <div id="adminModalContent" class="max-w-5xl mx-auto bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden animate-modal my-auto">
+      <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex justify-between items-center sticky top-0 z-10">
         <div class="flex items-center gap-3">
-          <span class="px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-500/10 text-blue-400 border border-blue-500/20" id="modalStatusBadge">PENDING</span>
-          <h3 class="text-lg font-bold text-slate-100">Applicant Profile Inspection</h3>
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-50 text-blue-600 border border-blue-200" id="modalStatusBadge">PENDING</span>
+          <h3 class="text-lg font-bold text-slate-900">Applicant Profile Inspection</h3>
         </div>
-        <button onclick="closeAdminModal()" class="text-slate-400 hover:text-white p-2 rounded-lg bg-slate-900 border border-slate-800"><i class="fa-solid fa-xmark text-lg"></i></button>
+        <button onclick="closeAdminModal()" class="text-slate-500 hover:text-slate-900 p-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-100"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
 
       <div class="p-6 sm:p-8 space-y-8 max-h-[75vh] overflow-y-auto">
-        <div class="flex flex-col sm:flex-row items-center gap-6 bg-slate-950/70 p-6 rounded-2xl border border-slate-800">
-          <img id="modalProfileImg" src="" class="w-28 h-28 rounded-2xl object-cover border-2 border-blue-500 shadow-xl bg-slate-800">
+        <div class="flex flex-col sm:flex-row items-center gap-6 bg-slate-50 p-6 rounded-2xl border border-slate-200">
+          <img id="modalProfileImg" src="" class="w-28 h-28 rounded-2xl object-cover border-2 border-blue-500 shadow-md bg-slate-200">
           <div class="text-center sm:text-left space-y-2 flex-1">
-            <h2 class="text-2xl font-extrabold text-white" id="modalFullName">---</h2>
-            <div class="flex flex-wrap justify-center sm:justify-start gap-3 text-xs text-slate-300">
-              <span class="bg-slate-800 px-3 py-1 rounded-lg">@<span id="modalReqUsername">--</span></span>
-              <span class="bg-slate-800 px-3 py-1 rounded-lg"><span id="modalCompanyName">--</span></span>
-              <span class="bg-slate-800 px-3 py-1 rounded-lg"><span id="modalCategory">--</span></span>
+            <h2 class="text-2xl font-extrabold text-slate-900" id="modalFullName">---</h2>
+            <div class="flex flex-wrap justify-center sm:justify-start gap-3 text-xs text-slate-700">
+              <span class="bg-white border border-slate-200 px-3 py-1 rounded-lg">@<span id="modalReqUsername">--</span></span>
+              <span class="bg-white border border-slate-200 px-3 py-1 rounded-lg"><span id="modalCompanyName">--</span></span>
+              <span class="bg-white border border-slate-200 px-3 py-1 rounded-lg"><span id="modalCategory">--</span></span>
             </div>
-            <p class="text-xs text-slate-400 pt-1">Submitted: <span id="modalSubmittedAt">--</span></p>
+            <p class="text-xs text-slate-500 pt-1">Submitted: <span id="modalSubmittedAt">--</span></p>
           </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="bg-slate-950/40 p-5 rounded-xl border border-slate-800/80 space-y-2 text-xs">
-            <h4 class="font-bold text-blue-400 uppercase pb-2 border-b border-slate-800">Personal Data</h4>
-            <div class="flex justify-between py-1"><span class="text-slate-400">Phone:</span> <span id="modalPhone">--</span></div>
-            <div class="flex justify-between py-1"><span class="text-slate-400">Email:</span> <span id="modalEmail">--</span></div>
-            <div class="flex justify-between py-1"><span class="text-slate-400">DOB / Age:</span> <span><span id="modalDob">--</span> (<span id="modalAge">--</span>)</span></div>
-            <div class="flex justify-between py-1"><span class="text-slate-400">District:</span> <span id="modalDistrict">--</span></div>
-            <div class="pt-1"><span class="text-slate-400 block mb-1">Home Address:</span> <span class="bg-slate-900 p-2 rounded block" id="modalHomeAddress">--</span></div>
+          <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-2 text-xs text-slate-800">
+            <h4 class="font-bold text-blue-600 uppercase pb-2 border-b border-slate-200">Personal Data</h4>
+            <div class="flex justify-between py-1"><span class="text-slate-500">Phone:</span> <span class="font-medium" id="modalPhone">--</span></div>
+            <div class="flex justify-between py-1"><span class="text-slate-500">Email:</span> <span class="font-medium" id="modalEmail">--</span></div>
+            <div class="flex justify-between py-1"><span class="text-slate-500">DOB / Age:</span> <span class="font-medium"><span id="modalDob">--</span> (<span id="modalAge">--</span>)</span></div>
+            <div class="flex justify-between py-1"><span class="text-slate-500">District:</span> <span class="font-medium" id="modalDistrict">--</span></div>
+            <div class="pt-1"><span class="text-slate-500 block mb-1">Home Address:</span> <span class="bg-white border border-slate-200 p-2 rounded block" id="modalHomeAddress">--</span></div>
           </div>
 
-          <div class="bg-slate-950/40 p-5 rounded-xl border border-slate-800/80 space-y-2 text-xs">
-            <h4 class="font-bold text-blue-400 uppercase pb-2 border-b border-slate-800">Business Data</h4>
-            <div class="flex justify-between py-1"><span class="text-slate-400">Shop Name:</span> <span id="modalShopName">--</span></div>
-            <div class="flex justify-between py-1"><span class="text-slate-400">Category:</span> <span id="modalShopCat">--</span></div>
-            <div class="pt-1"><span class="text-slate-400 block mb-1">Commercial Address:</span> <span class="bg-slate-900 p-2 rounded block" id="modalShopAddress">--</span></div>
+          <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-2 text-xs text-slate-800">
+            <h4 class="font-bold text-blue-600 uppercase pb-2 border-b border-slate-200">Business Data</h4>
+            <div class="flex justify-between py-1"><span class="text-slate-500">Shop Name:</span> <span class="font-medium" id="modalShopName">--</span></div>
+            <div class="flex justify-between py-1"><span class="text-slate-500">Category:</span> <span class="font-medium" id="modalShopCat">--</span></div>
+            <div class="pt-1"><span class="text-slate-500 block mb-1">Commercial Address:</span> <span class="bg-white border border-slate-200 p-2 rounded block" id="modalShopAddress">--</span></div>
           </div>
         </div>
 
-        <div class="bg-slate-950 p-6 rounded-2xl border border-blue-500/30 space-y-4">
-          <h4 class="text-sm font-bold text-white flex items-center gap-2"><i class="fa-solid fa-key text-amber-400"></i> Credential Assignment (For POS Login)</h4>
+        <div class="bg-blue-50/50 p-6 rounded-2xl border border-blue-200 space-y-4">
+          <h4 class="text-sm font-bold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-key text-amber-500"></i> Credential Assignment (For POS Login)</h4>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Assigned Username</label>
-              <input type="text" id="assignUsername" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2 text-slate-100 text-sm">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Assigned Username</label>
+              <input type="text" id="assignUsername" class="w-full bg-white border border-slate-300 rounded-lg px-4 py-2 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Assigned Password</label>
-              <input type="text" id="assignPassword" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2 text-slate-100 text-sm">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Assigned Password</label>
+              <input type="text" id="assignPassword" class="w-full bg-white border border-slate-300 rounded-lg px-4 py-2 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
             </div>
           </div>
         </div>
       </div>
 
-      <div class="bg-slate-950 px-6 py-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4">
-        <button onclick="deleteUserRecord()" class="bg-rose-950/80 hover:bg-rose-900 text-rose-300 px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2">
+      <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+        <button onclick="deleteUserRecord()" class="bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-600 px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 transition">
           <i class="fa-solid fa-trash-can"></i> Delete from Database
         </button>
         <div class="flex items-center gap-3 ms-auto">
-          <button onclick="rejectUserRecord()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2">
-            <i class="fa-solid fa-ban text-rose-400"></i> Reject Application
+          <button onclick="rejectUserRecord()" class="bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 px-5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 transition">
+            <i class="fa-solid fa-ban text-rose-500"></i> Reject Application
           </button>
-          <button onclick="approveUserRecord()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-6 py-2.5 rounded-xl text-xs font-bold shadow-lg flex items-center gap-2">
+          <button onclick="approveUserRecord()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-6 py-2.5 rounded-xl text-xs font-bold shadow-md flex items-center gap-2 transition">
             <i class="fa-solid fa-check"></i> Approved & Save to Cloud
           </button>
         </div>
@@ -373,14 +373,14 @@
       const adminSec = document.getElementById('adminPortalSection');
 
       if (portal === 'user') {
-        userTab.className = "px-4 py-2 rounded-lg transition-all duration-200 text-white bg-blue-600 shadow";
-        adminTab.className = "px-4 py-2 rounded-lg transition-all duration-200 text-slate-400 hover:text-white flex items-center gap-2";
+        userTab.className = "px-4 py-2 rounded-lg transition-all duration-200 text-white bg-blue-600 shadow-sm";
+        adminTab.className = "px-4 py-2 rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900 flex items-center gap-2";
         userSec.classList.remove('hidden');
         adminSec.classList.add('hidden');
       } else {
         if (!isAdminLoggedIn) { openAdminLoginModal(); return; }
-        adminTab.className = "px-4 py-2 rounded-lg transition-all duration-200 text-white bg-blue-600 shadow flex items-center gap-2";
-        userTab.className = "px-4 py-2 rounded-lg transition-all duration-200 text-slate-400 hover:text-white";
+        adminTab.className = "px-4 py-2 rounded-lg transition-all duration-200 text-white bg-blue-600 shadow-sm flex items-center gap-2";
+        userTab.className = "px-4 py-2 rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900";
         adminSec.classList.remove('hidden');
         userSec.classList.add('hidden');
         loadUsersFromServer();
@@ -423,10 +423,10 @@
         const btn = document.getElementById(`adminTab${t.charAt(0).toUpperCase() + t.slice(1)}Btn`);
         const sec = document.getElementById(`subTab${t.charAt(0).toUpperCase() + t.slice(1)}`);
         if (t === tab) {
-          btn.className = "px-5 py-3 border-b-2 border-blue-500 text-blue-400 flex items-center gap-2 font-bold";
+          btn.className = "px-5 py-3 border-b-2 border-blue-600 text-blue-600 flex items-center gap-2 font-bold";
           sec.classList.remove('hidden');
         } else {
-          btn.className = "px-5 py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2";
+          btn.className = "px-5 py-3 border-b-2 border-transparent text-slate-500 hover:text-slate-900 flex items-center gap-2";
           sec.classList.add('hidden');
         }
       });
@@ -531,61 +531,61 @@
       document.getElementById('tabBadgeDelisted').innerText = delistedList.length;
 
       const pContainer = document.getElementById('pendingListContainer');
-      pContainer.innerHTML = pendingList.length === 0 ? `<div class="col-span-full bg-slate-900 border border-slate-800 p-8 rounded-xl text-center text-slate-500">No incoming applications.</div>` :
+      pContainer.innerHTML = pendingList.length === 0 ? `<div class="col-span-full bg-slate-50 border border-slate-200 p-8 rounded-xl text-center text-slate-500">No incoming applications.</div>` :
         pendingList.map(u => `
-          <div onclick="openAdminModal('${u.id}')" class="bg-slate-900 hover:bg-slate-850 border border-slate-800 hover:border-blue-500/50 rounded-xl p-5 cursor-pointer transition shadow-lg">
+          <div onclick="openAdminModal('${u.id}')" class="bg-white hover:bg-slate-50 border border-slate-200 hover:border-blue-500 rounded-xl p-5 cursor-pointer transition shadow-sm">
             <div class="flex items-start gap-4">
-              <img src="${u.photoUrl}" class="w-14 h-14 rounded-xl object-cover border border-slate-700">
+              <img src="${u.photoUrl}" class="w-14 h-14 rounded-xl object-cover border border-slate-200">
               <div>
-                <span class="text-[10px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded font-bold uppercase">Pending Review</span>
-                <h4 class="text-base font-bold text-slate-100 mt-1">${u.fullName}</h4>
-                <p class="text-xs text-slate-400">${u.companyName}</p>
+                <span class="text-[10px] bg-amber-100 text-amber-700 px-2 py-0.5 rounded font-bold uppercase">Pending Review</span>
+                <h4 class="text-base font-bold text-slate-900 mt-1">${u.fullName}</h4>
+                <p class="text-xs text-slate-500">${u.companyName}</p>
               </div>
             </div>
-            <div class="mt-4 pt-3 border-t border-slate-800 flex justify-between text-xs text-slate-400">
+            <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between text-xs text-slate-600">
               <span>${u.phone}</span>
-              <span class="text-blue-400 font-semibold">Inspect ></span>
+              <span class="text-blue-600 font-semibold">Inspect ></span>
             </div>
           </div>
         `).join('');
 
       const aContainer = document.getElementById('approvedListContainer');
-      aContainer.innerHTML = approvedList.length === 0 ? `<div class="col-span-full bg-slate-900 border border-slate-800 p-8 rounded-xl text-center text-slate-500">No approved users.</div>` :
+      aContainer.innerHTML = approvedList.length === 0 ? `<div class="col-span-full bg-slate-50 border border-slate-200 p-8 rounded-xl text-center text-slate-500">No approved users.</div>` :
         approvedList.map(u => `
-          <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-lg space-y-4">
+          <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
             <div class="flex items-start justify-between">
               <div class="flex items-center gap-3">
                 <img src="${u.photoUrl}" class="w-12 h-12 rounded-xl object-cover border border-emerald-500/40">
                 <div>
-                  <h4 class="text-base font-bold text-slate-100">${u.fullName}</h4>
-                  <p class="text-xs text-slate-400">@${u.assignedUsername} • Pass: <span class="text-amber-400 font-mono">${u.assignedPassword}</span></p>
+                  <h4 class="text-base font-bold text-slate-900">${u.fullName}</h4>
+                  <p class="text-xs text-slate-500">@${u.assignedUsername} • Pass: <span class="text-amber-600 font-mono font-semibold">${u.assignedPassword}</span></p>
                 </div>
               </div>
-              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase bg-emerald-500/10 text-emerald-400">${u.userStatus}</span>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase bg-emerald-100 text-emerald-700">${u.userStatus}</span>
             </div>
-            <div class="flex items-center justify-between text-xs pt-2 border-t border-slate-800">
-              <button onclick="updateUserStatus('${u.id}', { userStatus: '${u.userStatus === 'Active' ? 'Inactive' : 'Active'}' })" class="px-3 py-1.5 rounded-lg border border-amber-500/40 text-amber-400">Toggle Active</button>
-              <button onclick="updateUserStatus('${u.id}', { status: 'delisted', userStatus: 'Inactive' })" class="bg-indigo-950 text-indigo-300 px-3.5 py-1.5 rounded-lg font-bold">Delist Account</button>
+            <div class="flex items-center justify-between text-xs pt-2 border-t border-slate-100">
+              <button onclick="updateUserStatus('${u.id}', { userStatus: '${u.userStatus === 'Active' ? 'Inactive' : 'Active'}' })" class="px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-700 font-medium transition">Toggle Active</button>
+              <button onclick="updateUserStatus('${u.id}', { status: 'delisted', userStatus: 'Inactive' })" class="bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 px-3.5 py-1.5 rounded-lg font-bold transition">Delist Account</button>
             </div>
           </div>
         `).join('');
 
       const rContainer = document.getElementById('rejectedListContainer');
-      rContainer.innerHTML = rejectedList.length === 0 ? `<div class="col-span-full bg-slate-900 border border-slate-800 p-8 rounded-xl text-center text-slate-500">No rejected applications.</div>` :
+      rContainer.innerHTML = rejectedList.length === 0 ? `<div class="col-span-full bg-slate-50 border border-slate-200 p-8 rounded-xl text-center text-slate-500">No rejected applications.</div>` :
         rejectedList.map(u => `
-          <div class="bg-slate-900 border border-rose-950 rounded-xl p-5 shadow-lg space-y-3">
-            <h4 class="text-sm font-bold text-slate-300 line-through">${u.fullName}</h4>
-            <p class="text-xs text-slate-400">${u.companyName}</p>
-            <button onclick="deleteUserRecordById('${u.id}')" class="text-rose-400 text-xs font-semibold">Permanently Delete</button>
+          <div class="bg-white border border-rose-200 rounded-xl p-5 shadow-sm space-y-3">
+            <h4 class="text-sm font-bold text-slate-500 line-through">${u.fullName}</h4>
+            <p class="text-xs text-slate-500">${u.companyName}</p>
+            <button onclick="deleteUserRecordById('${u.id}')" class="text-rose-600 hover:text-rose-700 text-xs font-semibold">Permanently Delete</button>
           </div>
         `).join('');
 
       const dContainer = document.getElementById('delistedListContainer');
-      dContainer.innerHTML = delistedList.length === 0 ? `<div class="col-span-full bg-slate-900 border border-slate-800 p-8 rounded-xl text-center text-slate-500">No delisted accounts.</div>` :
+      dContainer.innerHTML = delistedList.length === 0 ? `<div class="col-span-full bg-slate-50 border border-slate-200 p-8 rounded-xl text-center text-slate-500">No delisted accounts.</div>` :
         delistedList.map(u => `
-          <div class="bg-slate-900 border border-indigo-900/60 rounded-xl p-5 shadow-lg flex items-center justify-between">
-            <div><h4 class="text-sm font-bold text-slate-200">${u.fullName}</h4><p class="text-xs text-indigo-400">@${u.assignedUsername}</p></div>
-            <button onclick="updateUserStatus('${u.id}', { status: 'approved', userStatus: 'Active' })" class="bg-emerald-600 text-white px-4 py-2 rounded-lg text-xs font-bold">Restore Login</button>
+          <div class="bg-white border border-indigo-200 rounded-xl p-5 shadow-sm flex items-center justify-between">
+            <div><h4 class="text-sm font-bold text-slate-900">${u.fullName}</h4><p class="text-xs text-indigo-600">@${u.assignedUsername}</p></div>
+            <button onclick="updateUserStatus('${u.id}', { status: 'approved', userStatus: 'Active' })" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg text-xs font-bold shadow-sm transition">Restore Login</button>
           </div>
         `).join('');
     }
