@@ -100,14 +100,14 @@
             </div>
 
             <nav class="flex-grow p-4 space-y-1">
-                <button onclick="POSApp.switchTab('tab-pos')" id="btn-tab-pos" class="sidebar-btn w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-sm font-medium bg-indigo-600 text-white transition"><span>🛒</span> <span>Point of Sale (POS)</span></button>
+                <button onclick="POSApp.switchTab('tab-pos')" id="btn-tab-pos" class="sidebar-btn w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-sm font-medium bg-indigo-600 text-white transition"><span>🛒</span> <span>Point of Sale</span></button>
                 <button onclick="POSApp.switchTab('tab-inventory')" id="btn-tab-inventory" class="sidebar-btn w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-slate-800 transition"><span>📦</span> <span>Inventory Management</span></button>
                 <button onclick="POSApp.switchTab('tab-statement')" id="btn-tab-statement" class="sidebar-btn w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-slate-800 transition"><span>📊</span> <span>Accounts & Statements</span></button>
                 <button onclick="POSApp.switchTab('tab-vouchers')" id="btn-tab-vouchers" class="sidebar-btn w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-slate-800 transition"><span>🧾</span> <span>Vouchers & Challan</span></button>
                 <button onclick="POSApp.switchTab('tab-profile')" id="btn-tab-profile" class="sidebar-btn w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-slate-800 transition"><span>👤</span> <span>Profile Settings</span></button>
             </nav>
             <div class="p-4 border-t border-slate-800 space-y-2">
-                <div id="sync-status-indicator" class="text-[11px] text-center text-emerald-400 font-mono">● Synced with MongoDB</div>
+                <div id="sync-status-indicator" class="text-[11px] text-center text-emerald-400 font-mono">●</div>
                 <button onclick="POSApp.handleLogout()" class="w-full flex items-center justify-center space-x-2 bg-red-950/40 text-red-400 hover:bg-red-900/50 p-2.5 rounded-lg text-sm font-medium transition"><span>🚪</span> <span>Logout</span></button>
             </div>
         </aside>
@@ -127,8 +127,8 @@
                 <!-- POS TAB -->
                 <div id="tab-pos" class="tab-content space-y-6">
                     <div class="flex justify-between items-center flex-wrap gap-2">
-                        <div><h1 class="text-2xl font-bold text-slate-900">Point of Sale (POS)</h1><p class="text-sm text-slate-500">Scan Barcode or select manually to create e-bills</p></div>
-                        <div class="bg-emerald-50 border border-emerald-200 text-emerald-700 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-2"><span>Auto Barcode Scanner Active</span></div>
+                        <div><h1 class="text-2xl font-bold text-slate-900">Dash Board</h1><p class="text-sm text-slate-500">Scan Barcode or select manually to create e-bills</p></div>
+                        <div class="bg-emerald-50 border border-emerald-200 text-emerald-700 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-2"><span>Barcode Scanner Inactive</span></div>
                     </div>
 
                     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -182,8 +182,18 @@
                                 <div class="space-y-3">
                                     <div>
                                         <label class="block text-xs font-semibold text-slate-600 mb-1">Payment Method</label>
-                                        <select id="bill-pay-method" class="w-full border border-slate-200 p-2.5 rounded-lg text-sm">
-                                            <option value="Cash">Cash</option><option value="Card">Card</option><option value="Online Pay">Online Pay</option>
+                                        <select id="bill-pay-method" onchange="POSApp.toggleOnlinePayMethod()" class="w-full border border-slate-200 p-2.5 rounded-lg text-sm">
+                                            <option value="Cash">Cash</option>
+                                            <option value="Card">Card</option>
+                                            <option value="Online Pay">Online Pay</option>
+                                        </select>
+                                    </div>
+                                    <div id="online-pay-method-container" class="hidden">
+                                        <label class="block text-xs font-semibold text-slate-600 mb-1">Online Pay Channel</label>
+                                        <select id="bill-online-method" class="w-full border border-indigo-200 bg-indigo-50/40 p-2.5 rounded-lg text-sm font-medium text-slate-800">
+                                            <option value="Bkash">Bkash</option>
+                                            <option value="Nagad">Nagad</option>
+                                            <option value="Bangla Qr">Bangla Qr</option>
                                         </select>
                                     </div>
                                     <div>
@@ -219,7 +229,7 @@
                             <div><label class="block text-xs font-semibold text-slate-600 mb-1">SKU / Barcode</label><input type="text" id="inv-sku" class="w-full border p-2.5 rounded-lg text-sm" placeholder="Optional"></div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">Unit</label>
-                                <select id="inv-unit" class="w-full border p-2.5 rounded-lg text-sm"><option value="PCs">Pieces (PCs)</option><option value="Kg">Kilogram (Kg)</option><option value="gm">Gram (gm)</option></select>
+                                <select id="inv-unit" class="w-full border p-2.5 rounded-lg text-sm"><option value="PCs">Pieces (PCs)</option><option value="Kg">Kilogram (Kg)</option><option value="gm">Gram (gm)</option><option value="Ltr">Liter (Ltr)</option></select>
                             </div>
                             <div><label class="block text-xs font-semibold text-slate-600 mb-1">Stock Qty</label><input type="number" step="any" id="inv-qty" class="w-full border p-2.5 rounded-lg text-sm"></div>
                             <div><label class="block text-xs font-semibold text-slate-600 mb-1">Min Stock Alert</label><input type="number" id="inv-min-stock" class="w-full border p-2.5 rounded-lg text-sm" value="5"></div>
@@ -294,28 +304,17 @@
         </main>
     </div>
 
-    <!-- VOUCHER MODAL -->
-    <div id="voucher-modal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-xl w-full p-6 space-y-4 shadow-xl">
-            <div class="flex justify-between items-center border-b pb-3"><h3 class="font-bold text-lg">Create New Voucher</h3><button onclick="POSApp.closeVoucherModal()" class="text-slate-500 font-bold">✕</button></div>
-            <div class="space-y-4">
-                <select id="v-type-select" class="w-full border p-2.5 rounded-lg text-sm"><option value="Credit Voucher">Credit Voucher</option><option value="Debit Voucher">Debit Voucher</option></select>
-                <input type="text" id="v-entity" class="w-full border p-2.5 rounded-lg text-sm" placeholder="Customer / Payee Name">
-                <input type="number" id="v-amount" class="w-full border p-2.5 rounded-lg text-sm" placeholder="Amount (TK)">
-                <input type="text" id="v-desc" class="w-full border p-2.5 rounded-lg text-sm" placeholder="Narration / Description">
-                <button onclick="POSApp.saveAndGenerateVoucher()" class="w-full bg-emerald-600 text-white p-3 rounded-xl font-bold">Save Voucher to Cloud</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- INVOICE PRINT AREA -->
+    <!-- PRINT AREA FOR POS BILL & VOUCHER -->
     <div id="print-area" class="hidden">
         <div class="text-center mb-3 flex flex-col items-center">
             <h1 id="bill-shop-name" class="text-lg font-bold uppercase">SHOP NAME</h1>
             <p id="bill-shop-address" class="text-[10px] text-slate-600"></p>
             <div class="border-t border-b border-black py-0.5 my-1.5 font-bold text-sm w-full">** INVOICE **</div>
         </div>
-        <div class="text-[11px] mb-2"><p><strong>Timestamp:</strong> <span id="bill-date"></span></p></div>
+        <div class="text-[11px] mb-2 space-y-0.5">
+            <p><strong>Timestamp:</strong> <span id="bill-date"></span></p>
+            <div id="bill-payment-method-display"></div>
+        </div>
         <table class="w-full text-[11px] border-b border-black mb-2">
             <thead><tr class="border-b border-black font-bold"><th class="text-left">Item</th><th class="text-right">Qty</th><th class="text-right">Rate</th><th class="text-right">Total</th></tr></thead>
             <tbody id="bill-items-body"></tbody>
@@ -330,12 +329,301 @@
         </div>
     </div>
 
+    <!-- DYNAMIC VOUCHER & CHALLAN CREATE MODAL -->
+    <div id="voucher-modal" class="hidden fixed inset-0 bg-black/65 z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-3xl w-full p-5 sm:p-6 space-y-5 shadow-2xl my-auto max-h-[92vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b pb-3">
+                <div>
+                    <h3 class="font-bold text-lg text-slate-900">Create Voucher / Challan</h3>
+                    <p class="text-xs text-slate-500">Select document type and fill required details</p>
+                </div>
+                <button type="button" onclick="POSApp.closeVoucherModal()" class="text-slate-500 hover:text-slate-800 font-bold text-lg px-2">✕</button>
+            </div>
+
+            <!-- TYPE SELECTOR: CREDIT, DEBIT, CHALLAN -->
+            <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-2">Document Type</label>
+                <div class="grid grid-cols-3 gap-2.5">
+                    <button type="button" id="vtype-btn-Credit" onclick="POSApp.switchVoucherFormType('Credit')" class="vtype-btn py-2.5 px-3 rounded-xl text-sm font-bold border bg-teal-600 text-white border-teal-600 transition">
+                        Credit Voucher
+                    </button>
+                    <button type="button" id="vtype-btn-Debit" onclick="POSApp.switchVoucherFormType('Debit')" class="vtype-btn py-2.5 px-3 rounded-xl text-sm font-bold border bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100 transition">
+                        Debit Voucher
+                    </button>
+                    <button type="button" id="vtype-btn-Challan" onclick="POSApp.switchVoucherFormType('Challan')" class="vtype-btn py-2.5 px-3 rounded-xl text-sm font-bold border bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100 transition">
+                        Challan
+                    </button>
+                </div>
+            </div>
+
+            <!-- CREDIT VOUCHER FORM -->
+            <div id="form-credit-voucher" class="voucher-form-section space-y-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Business Name</label>
+                        <input type="text" id="cv-business" class="w-full border p-2.5 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Voucher Number</label>
+                        <input type="text" id="cv-number" class="w-full border p-2.5 rounded-lg text-sm font-mono">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Date</label>
+                        <input type="date" id="cv-date" class="w-full border p-2.5 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Received From</label>
+                        <input type="text" id="cv-received-from" class="w-full border p-2.5 rounded-lg text-sm" placeholder="Client / Sender Name">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Account Name</label>
+                        <input type="text" id="cv-account" class="w-full border p-2.5 rounded-lg text-sm" placeholder="e.g. Sales / Cash Account">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Payment Method</label>
+                        <select id="cv-payment-method" class="w-full border p-2.5 rounded-lg text-sm">
+                            <option value="Cash">Cash</option>
+                            <option value="Cheque">Cheque</option>
+                            <option value="Bank Transfer">Bank Transfer</option>
+                            <option value="Mobile Banking / bKash">Mobile Banking / bKash</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Transaction Reference</label>
+                        <input type="text" id="cv-ref" class="w-full border p-2.5 rounded-lg text-sm" placeholder="TrxID / Cheque No.">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Amount (৳)</label>
+                        <input type="number" step="any" id="cv-amount" class="w-full border p-2.5 rounded-lg text-sm" placeholder="0.00">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Description / Narration</label>
+                    <textarea id="cv-desc" rows="2" class="w-full border p-2.5 rounded-lg text-sm" placeholder="Particulars / Narration details..."></textarea>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Amount in Words</label>
+                        <input type="text" id="cv-words" class="w-full border p-2.5 rounded-lg text-sm" placeholder="e.g. Five Thousand Taka Only">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Signature</label>
+                        <input type="text" id="cv-signature" class="w-full border p-2.5 rounded-lg text-sm" placeholder="Receiver's Signature / Name">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Prepared By</label>
+                        <input type="text" id="cv-prepared-by" class="w-full border p-2.5 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Authorized By</label>
+                        <input type="text" id="cv-authorized-by" class="w-full border p-2.5 rounded-lg text-sm">
+                    </div>
+                </div>
+            </div>
+
+            <!-- DEBIT VOUCHER FORM -->
+            <div id="form-debit-voucher" class="voucher-form-section hidden space-y-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Business Name</label>
+                        <input type="text" id="dv-business" class="w-full border p-2.5 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Voucher Number</label>
+                        <input type="text" id="dv-number" class="w-full border p-2.5 rounded-lg text-sm font-mono">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Date</label>
+                        <input type="date" id="dv-date" class="w-full border p-2.5 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Paid To</label>
+                        <input type="text" id="dv-paid-to" class="w-full border p-2.5 rounded-lg text-sm" placeholder="Vendor / Payee Name">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Account Name</label>
+                        <input type="text" id="dv-account" class="w-full border p-2.5 rounded-lg text-sm" placeholder="e.g. Petty Cash / Bank">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Expense Category</label>
+                        <input type="text" id="dv-category" class="w-full border p-2.5 rounded-lg text-sm" placeholder="e.g. Rent, Utility, Transport">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Payment Method</label>
+                        <select id="dv-payment-method" class="w-full border p-2.5 rounded-lg text-sm">
+                            <option value="Cash">Cash</option>
+                            <option value="Cheque">Cheque</option>
+                            <option value="Bank Transfer">Bank Transfer</option>
+                            <option value="Mobile Banking / bKash">Mobile Banking / bKash</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Transaction Reference</label>
+                        <input type="text" id="dv-ref" class="w-full border p-2.5 rounded-lg text-sm" placeholder="TrxID / Cheque No.">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Amount (৳)</label>
+                        <input type="number" step="any" id="dv-amount" class="w-full border p-2.5 rounded-lg text-sm" placeholder="0.00">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Description / Narration</label>
+                    <textarea id="dv-desc" rows="2" class="w-full border p-2.5 rounded-lg text-sm" placeholder="Expense particulars / narration..."></textarea>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Amount in Words</label>
+                        <input type="text" id="dv-words" class="w-full border p-2.5 rounded-lg text-sm" placeholder="e.g. Two Thousand Taka Only">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Signature</label>
+                        <input type="text" id="dv-signature" class="w-full border p-2.5 rounded-lg text-sm" placeholder="Paid To / Receiver's Signature">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Prepared By</label>
+                        <input type="text" id="dv-prepared-by" class="w-full border p-2.5 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Authorized By</label>
+                        <input type="text" id="dv-authorized-by" class="w-full border p-2.5 rounded-lg text-sm">
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHALLAN FORM -->
+            <div id="form-challan" class="voucher-form-section hidden space-y-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Business Name</label>
+                        <input type="text" id="ch-business" class="w-full border p-2.5 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Challan Number</label>
+                        <input type="text" id="ch-number" class="w-full border p-2.5 rounded-lg text-sm font-mono">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Challan Date</label>
+                        <input type="date" id="ch-date" class="w-full border p-2.5 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Reference Invoice Number</label>
+                        <input type="text" id="ch-ref-invoice" class="w-full border p-2.5 rounded-lg text-sm" placeholder="INV-0001">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Customer Name</label>
+                        <input type="text" id="ch-customer-name" class="w-full border p-2.5 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Customer Phone</label>
+                        <input type="text" id="ch-customer-phone" class="w-full border p-2.5 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Customer Address</label>
+                        <input type="text" id="ch-customer-address" class="w-full border p-2.5 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Delivery Address</label>
+                        <input type="text" id="ch-delivery-address" class="w-full border p-2.5 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Delivery Person</label>
+                        <input type="text" id="ch-delivery-person" class="w-full border p-2.5 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Vehicle Number</label>
+                        <input type="text" id="ch-vehicle" class="w-full border p-2.5 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Product Name</label>
+                        <input type="text" id="ch-product-name" class="w-full border p-2.5 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Product Code / SKU</label>
+                        <input type="text" id="ch-sku" class="w-full border p-2.5 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Unit</label>
+                        <input type="text" id="ch-unit" class="w-full border p-2.5 rounded-lg text-sm" placeholder="PCs / Kg / Box">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Quantity</label>
+                        <input type="number" step="any" id="ch-qty" oninput="document.getElementById('ch-total-qty').value = this.value" class="w-full border p-2.5 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Total Quantity</label>
+                        <input type="number" step="any" id="ch-total-qty" class="w-full border p-2.5 rounded-lg text-sm bg-slate-50">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Delivery Status</label>
+                        <select id="ch-status" class="w-full border p-2.5 rounded-lg text-sm">
+                            <option value="Delivered">Delivered</option>
+                            <option value="Partial">Partial</option>
+                            <option value="Pending">Pending</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Remarks</label>
+                        <input type="text" id="ch-remarks" class="w-full border p-2.5 rounded-lg text-sm" placeholder="Special instructions / remarks">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Received By</label>
+                        <input type="text" id="ch-received-by" class="w-full border p-2.5 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Delivered By</label>
+                        <input type="text" id="ch-delivered-by" class="w-full border p-2.5 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Authorized By</label>
+                        <input type="text" id="ch-authorized-by" class="w-full border p-2.5 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Customer Signature</label>
+                        <input type="text" id="ch-customer-sig" class="w-full border p-2.5 rounded-lg text-sm">
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" onclick="POSApp.saveAndGenerateVoucher()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white p-3 rounded-xl font-bold shadow-md transition">
+                Save & Generate Voucher
+            </button>
+        </div>
+    </div>
+
+    <!-- SQUARE SPACE VOUCHER PREVIEW MODAL (PRINT + PDF DOWNLOAD) -->
+    <div id="voucher-preview-modal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <div class="bg-slate-100 rounded-2xl max-w-2xl w-full p-4 sm:p-6 space-y-4 shadow-2xl my-auto max-h-[94vh] overflow-y-auto">
+            <!-- Top Action Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-xl border border-slate-200 no-print">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Square Space Preview</span>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="POSApp.printGeneratedVoucher()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition">
+                        🖨️ Print
+                    </button>
+                    <button type="button" onclick="POSApp.downloadVoucherPDF()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition">
+                        ⬇️ Download PDF
+                    </button>
+                    <button type="button" onclick="POSApp.closeVoucherPreview()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-3 py-2 rounded-lg transition">
+                        ✕ Close
+                    </button>
+                </div>
+            </div>
+
+            <!-- SQUARE SPACE VOUCHER CONTAINER -->
+            <div id="square-voucher-card" class="w-full max-w-[600px] aspect-square mx-auto bg-[#f7f6f0] text-slate-900 p-4 sm:p-6 border-2 border-slate-800 shadow-lg flex flex-col justify-between overflow-hidden">
+                <!-- Dynamic Content Injected Here -->
+            </div>
+        </div>
+    </div>
+
     <script>
     const API_URL = '/api';
 
     const POSApp = (function() {
         let activeUserObj = null;
         let cart = [];
+        let activeVoucherType = 'Credit';
+        let currentPreviewVoucher = null;
 
         async function syncWithMongoDB() {
             if (!activeUserObj) return;
@@ -384,7 +672,33 @@
         return {
             init: function() {
                 triggerPrinterSequence();
+                this.toggleOnlinePayMethod();
                 this.checkAutoLogin();
+            },
+
+            toggleOnlinePayMethod: function() {
+                const payMethod = document.getElementById('bill-pay-method').value;
+                const onlineContainer = document.getElementById('online-pay-method-container');
+                if (payMethod === 'Online Pay') {
+                    onlineContainer.classList.remove('hidden');
+                } else {
+                    onlineContainer.classList.add('hidden');
+                }
+            },
+
+            getSelectedPaymentInfo: function() {
+                const payMethod = document.getElementById('bill-pay-method').value;
+                if (payMethod === 'Online Pay') {
+                    const onlineChannel = document.getElementById('bill-online-method').value;
+                    return {
+                        label: `Online Pay / ${onlineChannel}`,
+                        invoiceHtml: `<p><strong>Payment Method:</strong> Online Pay</p><p><strong>Channel:</strong> ${onlineChannel}</p>`
+                    };
+                }
+                return {
+                    label: payMethod,
+                    invoiceHtml: `<p><strong>Payment Method:</strong> ${payMethod}</p>`
+                };
             },
 
             togglePasswordVisibility: function(id) {
@@ -460,6 +774,7 @@
                 document.getElementById('prof-helpline').value = activeUserObj.helpline || activeUserObj.phone || '';
 
                 this.switchTab('tab-pos');
+                this.toggleOnlinePayMethod();
                 this.renderInventory();
                 this.renderStatements();
                 this.renderVouchersTable();
@@ -629,6 +944,7 @@
                 const status = document.getElementById('bill-receive-status').value;
                 const paid = status === 'Unpaid' ? 0 : (parseFloat(document.getElementById('bill-paid-input').value) || 0);
                 const due = Math.max(0, grandTotal - paid);
+                const paymentInfo = this.getSelectedPaymentInfo();
 
                 cart.forEach(c => {
                     activeUserObj.inventory[c.inventoryIndex].qty -= c.qty;
@@ -640,13 +956,14 @@
                     grossTotal: grandTotal,
                     paidAmount: paid,
                     dueAmount: due,
-                    method: document.getElementById('bill-pay-method').value
+                    method: paymentInfo.label
                 };
 
                 activeUserObj.statements.push(tx);
                 await syncWithMongoDB();
 
                 document.getElementById('bill-date').innerText = tx.timestamp;
+                document.getElementById('bill-payment-method-display').innerHTML = paymentInfo.invoiceHtml;
                 document.getElementById('bill-shop-name').innerText = activeUserObj.companyName;
                 document.getElementById('bill-items-body').innerHTML = tx.items.map(i => `<tr><td>${i.name}</td><td class="text-right">${i.qty}</td><td class="text-right">${i.price.toFixed(2)}</td><td class="text-right">${i.total.toFixed(2)}</td></tr>`).join('');
                 document.getElementById('bill-total-price').innerText = `Gross Total: ${tx.grossTotal.toFixed(2)} TK`;
@@ -681,29 +998,331 @@
                 document.getElementById('widget-total-due').innerText = `${due.toFixed(2)} TK`;
             },
 
-            /* VOUCHERS */
-            openVoucherModal: function() { document.getElementById('voucher-modal').classList.remove('hidden'); },
-            closeVoucherModal: function() { document.getElementById('voucher-modal').classList.add('hidden'); },
+            /* VOUCHERS & CHALLAN METHODS */
+            switchVoucherFormType: function(type) {
+                activeVoucherType = type;
+                document.querySelectorAll('.voucher-form-section').forEach(el => el.classList.add('hidden'));
+                document.querySelectorAll('.vtype-btn').forEach(btn => {
+                    btn.className = 'vtype-btn py-2.5 px-3 rounded-xl text-sm font-bold border bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100 transition';
+                });
+
+                const activeBtn = document.getElementById(`vtype-btn-${type}`);
+                if (type === 'Credit') {
+                    document.getElementById('form-credit-voucher').classList.remove('hidden');
+                    activeBtn.className = 'vtype-btn py-2.5 px-3 rounded-xl text-sm font-bold border bg-teal-700 text-white border-teal-700 transition';
+                } else if (type === 'Debit') {
+                    document.getElementById('form-debit-voucher').classList.remove('hidden');
+                    activeBtn.className = 'vtype-btn py-2.5 px-3 rounded-xl text-sm font-bold border bg-rose-900 text-white border-rose-900 transition';
+                } else {
+                    document.getElementById('form-challan').classList.remove('hidden');
+                    activeBtn.className = 'vtype-btn py-2.5 px-3 rounded-xl text-sm font-bold border bg-slate-800 text-white border-slate-800 transition';
+                }
+            },
+
+            openVoucherModal: function() {
+                const today = new Date().toISOString().split('T')[0];
+                const randCode = Math.floor(1000 + Math.random() * 9000);
+                const bizName = (activeUserObj && activeUserObj.companyName) ? activeUserObj.companyName : 'Business Name';
+
+                document.getElementById('cv-business').value = bizName;
+                document.getElementById('cv-number').value = `CV-${randCode}`;
+                document.getElementById('cv-date').value = today;
+
+                document.getElementById('dv-business').value = bizName;
+                document.getElementById('dv-number').value = `DV-${randCode}`;
+                document.getElementById('dv-date').value = today;
+
+                document.getElementById('ch-business').value = bizName;
+                document.getElementById('ch-number').value = `CH-${randCode}`;
+                document.getElementById('ch-date').value = today;
+
+                this.switchVoucherFormType('Credit');
+                document.getElementById('voucher-modal').classList.remove('hidden');
+            },
+
+            closeVoucherModal: function() {
+                document.getElementById('voucher-modal').classList.add('hidden');
+            },
+
             saveAndGenerateVoucher: async function() {
-                const v = {
-                    uniqueNum: 'VCH-' + Math.floor(1000 + Math.random() * 9000),
-                    type: document.getElementById('v-type-select').value,
-                    date: new Date().toLocaleDateString(),
-                    entity: document.getElementById('v-entity').value,
-                    amount: document.getElementById('v-amount').value,
-                    desc: document.getElementById('v-desc').value
-                };
+                const type = activeVoucherType || 'Credit';
+                let v = { type, createdAt: new Date().toLocaleString() };
+
+                if (type === 'Credit') {
+                    v.uniqueNum = document.getElementById('cv-number').value.trim() || ('CV-' + Math.floor(1000 + Math.random() * 9000));
+                    v.businessName = document.getElementById('cv-business').value.trim();
+                    v.date = document.getElementById('cv-date').value;
+                    v.entity = document.getElementById('cv-received-from').value.trim();
+                    v.accountName = document.getElementById('cv-account').value.trim();
+                    v.paymentMethod = document.getElementById('cv-payment-method').value;
+                    v.transactionRef = document.getElementById('cv-ref').value.trim();
+                    v.desc = document.getElementById('cv-desc').value.trim();
+                    v.amount = parseFloat(document.getElementById('cv-amount').value) || 0;
+                    v.amountInWords = document.getElementById('cv-words').value.trim();
+                    v.preparedBy = document.getElementById('cv-prepared-by').value.trim();
+                    v.authorizedBy = document.getElementById('cv-authorized-by').value.trim();
+                    v.signature = document.getElementById('cv-signature').value.trim();
+                } else if (type === 'Debit') {
+                    v.uniqueNum = document.getElementById('dv-number').value.trim() || ('DV-' + Math.floor(1000 + Math.random() * 9000));
+                    v.businessName = document.getElementById('dv-business').value.trim();
+                    v.date = document.getElementById('dv-date').value;
+                    v.entity = document.getElementById('dv-paid-to').value.trim();
+                    v.accountName = document.getElementById('dv-account').value.trim();
+                    v.expenseCategory = document.getElementById('dv-category').value.trim();
+                    v.paymentMethod = document.getElementById('dv-payment-method').value;
+                    v.transactionRef = document.getElementById('dv-ref').value.trim();
+                    v.desc = document.getElementById('dv-desc').value.trim();
+                    v.amount = parseFloat(document.getElementById('dv-amount').value) || 0;
+                    v.amountInWords = document.getElementById('dv-words').value.trim();
+                    v.preparedBy = document.getElementById('dv-prepared-by').value.trim();
+                    v.authorizedBy = document.getElementById('dv-authorized-by').value.trim();
+                    v.signature = document.getElementById('dv-signature').value.trim();
+                } else {
+                    v.uniqueNum = document.getElementById('ch-number').value.trim() || ('CH-' + Math.floor(1000 + Math.random() * 9000));
+                    v.businessName = document.getElementById('ch-business').value.trim();
+                    v.date = document.getElementById('ch-date').value;
+                    v.entity = document.getElementById('ch-customer-name').value.trim();
+                    v.customerPhone = document.getElementById('ch-customer-phone').value.trim();
+                    v.customerAddress = document.getElementById('ch-customer-address').value.trim();
+                    v.deliveryAddress = document.getElementById('ch-delivery-address').value.trim();
+                    v.refInvoice = document.getElementById('ch-ref-invoice').value.trim();
+                    v.deliveryPerson = document.getElementById('ch-delivery-person').value.trim();
+                    v.vehicleNumber = document.getElementById('ch-vehicle').value.trim();
+                    v.productName = document.getElementById('ch-product-name').value.trim();
+                    v.sku = document.getElementById('ch-sku').value.trim();
+                    v.unit = document.getElementById('ch-unit').value.trim();
+                    v.qty = parseFloat(document.getElementById('ch-qty').value) || 0;
+                    v.remarks = document.getElementById('ch-remarks').value.trim();
+                    v.totalQty = parseFloat(document.getElementById('ch-total-qty').value) || v.qty;
+                    v.deliveryStatus = document.getElementById('ch-status').value;
+                    v.receivedBy = document.getElementById('ch-received-by').value.trim();
+                    v.deliveredBy = document.getElementById('ch-delivered-by').value.trim();
+                    v.authorizedBy = document.getElementById('ch-authorized-by').value.trim();
+                    v.customerSignature = document.getElementById('ch-customer-sig').value.trim();
+                    v.amount = v.totalQty;
+                }
+
+                if (!Array.isArray(activeUserObj.vouchers)) activeUserObj.vouchers = [];
                 activeUserObj.vouchers.push(v);
                 await syncWithMongoDB();
                 this.closeVoucherModal();
                 this.renderVouchersTable();
+                this.openVoucherPreview(activeUserObj.vouchers.length - 1);
             },
+
             renderVouchersTable: function() {
                 const list = activeUserObj.vouchers || [];
-                document.getElementById('vouchers-table-body').innerHTML = list.map((v, i) => `
-                    <tr><td class="p-4 font-mono font-bold">${v.uniqueNum}</td><td class="p-4">${v.type}</td><td class="p-4">${v.date}</td><td class="p-4">${v.entity}</td><td class="p-4 font-bold">${v.amount} TK</td><td class="p-4 text-center"><button onclick="POSApp.deleteVoucher(${i})" class="text-red-500">Delete</button></td></tr>
-                `).join('');
+                document.getElementById('vouchers-table-body').innerHTML = list.map((v, i) => {
+                    const displayVal = v.type === 'Challan' ? `${v.totalQty || v.qty || 0} ${v.unit || ''}` : `${Number(v.amount || 0).toFixed(2)} ৳`;
+                    const badgeLabel = v.type === 'Challan' ? 'Challan' : `${v.type} Voucher`;
+                    return `
+                        <tr>
+                            <td class="p-4 font-mono font-bold">${v.uniqueNum}</td>
+                            <td class="p-4">${badgeLabel}</td>
+                            <td class="p-4">${v.date || '-'}</td>
+                            <td class="p-4">${v.entity || '-'}</td>
+                            <td class="p-4 font-bold">${displayVal}</td>
+                            <td class="p-4 text-center space-x-2">
+                                <button type="button" onclick="POSApp.openVoucherPreview(${i})" class="bg-indigo-600 text-white px-3 py-1 rounded text-xs font-bold">Print</button>
+                                <button type="button" onclick="POSApp.deleteVoucher(${i})" class="text-red-500 font-bold text-xs">Delete</button>
+                            </td>
+                        </tr>`;
+                }).join('');
             },
+
+            getProfileLogoHTML: function() {
+                const dpEl = document.getElementById('sidebar-dp');
+                const logoUrl = (activeUserObj && activeUserObj.dp) || (dpEl && dpEl.src && !dpEl.classList.contains('hidden') ? dpEl.src : '');
+                const companyInitial = ((activeUserObj && activeUserObj.companyName) || 'P').charAt(0).toUpperCase();
+
+                if (logoUrl) {
+                    return `<img src="${logoUrl}" alt="Profile Logo" class="w-10 h-10 rounded object-cover border border-slate-300 shrink-0">`;
+                }
+                return `<div class="w-10 h-10 rounded bg-slate-800 text-white font-bold flex items-center justify-center text-sm shrink-0">${companyInitial}</div>`;
+            },
+
+            buildVoucherSquareHTML: function(v) {
+                const logoHTML = this.getProfileLogoHTML();
+                const bizName = v.businessName || (activeUserObj && activeUserObj.companyName) || 'Business Name';
+                const address = (activeUserObj && (activeUserObj.address || activeUserObj.shopAddress)) || '';
+                const phone = (activeUserObj && (activeUserObj.helpline || activeUserObj.phone)) || '';
+
+                if (v.type === 'Challan') {
+                    return `
+                        <div>
+                            <div class="flex items-start justify-between gap-2 border-b-2 border-slate-800 pb-2 mb-2">
+                                <div class="flex items-center gap-2">
+                                    ${logoHTML}
+                                    <div>
+                                        <div class="text-[11px] font-bold text-slate-900">Business Name: ${bizName}</div>
+                                        <div class="text-[9px] text-slate-600">Address: ${address || '-'} | Phone: ${phone || '-'}</div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-sm font-extrabold tracking-wide text-slate-900">CHALLAN</div>
+                                    <div class="text-[9px] font-mono">No: ${v.uniqueNum}</div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-x-3 gap-y-1 text-[9px] border-b border-slate-400 pb-1.5 mb-2">
+                                <div><strong>Challan Date:</strong> ${v.date || '-'}</div>
+                                <div><strong>Ref Invoice:</strong> ${v.refInvoice || '-'}</div>
+                                <div><strong>Customer:</strong> ${v.entity || '-'}</div>
+                                <div><strong>Delivery Addr:</strong> ${v.deliveryAddress || '-'}</div>
+                                <div><strong>Phone:</strong> ${v.customerPhone || '-'}</div>
+                                <div><strong>Delivery Person:</strong> ${v.deliveryPerson || '-'}</div>
+                                <div><strong>Cust. Addr:</strong> ${v.customerAddress || '-'}</div>
+                                <div><strong>Vehicle No:</strong> ${v.vehicleNumber || '-'}</div>
+                            </div>
+
+                            <table class="w-full text-[9px] border-collapse border border-slate-600 mb-2">
+                                <thead>
+                                    <tr class="bg-slate-200 font-bold">
+                                        <th class="border border-slate-600 p-1">SL</th>
+                                        <th class="border border-slate-600 p-1">SKU</th>
+                                        <th class="border border-slate-600 p-1 text-left">Product Name</th>
+                                        <th class="border border-slate-600 p-1">Unit</th>
+                                        <th class="border border-slate-600 p-1">Qty</th>
+                                        <th class="border border-slate-600 p-1">Remarks</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="border border-slate-600 p-1 text-center">1</td>
+                                        <td class="border border-slate-600 p-1 text-center">${v.sku || '-'}</td>
+                                        <td class="border border-slate-600 p-1">${v.productName || '-'}</td>
+                                        <td class="border border-slate-600 p-1 text-center">${v.unit || '-'}</td>
+                                        <td class="border border-slate-600 p-1 text-center font-bold">${v.qty || 0}</td>
+                                        <td class="border border-slate-600 p-1">${v.remarks || '-'}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="flex justify-between items-center text-[9px] bg-slate-200/70 border border-slate-600 px-2 py-1">
+                                <span><strong>Status:</strong> ${v.deliveryStatus || 'Delivered'}</span>
+                                <span><strong>Total Quantity:</strong> ${v.totalQty || v.qty || 0} ${v.unit || ''}</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-4 gap-2 text-center text-[8px] pt-3 border-t border-slate-400">
+                            <div><div class="border-b border-slate-700 pb-0.5 font-semibold">${v.receivedBy || '&nbsp;'}</div><div class="mt-0.5">Received By</div></div>
+                            <div><div class="border-b border-slate-700 pb-0.5 font-semibold">${v.deliveredBy || '&nbsp;'}</div><div class="mt-0.5">Delivered By</div></div>
+                            <div><div class="border-b border-slate-700 pb-0.5 font-semibold">${v.authorizedBy || '&nbsp;'}</div><div class="mt-0.5">Authorized By</div></div>
+                            <div><div class="border-b border-slate-700 pb-0.5 font-semibold">${v.customerSignature || '&nbsp;'}</div><div class="mt-0.5">Customer Signature</div></div>
+                        </div>
+                    `;
+                }
+
+                const isDebit = v.type === 'Debit';
+                const accentBorder = isDebit ? 'border-rose-900' : 'border-teal-800';
+                const accentBg = isDebit ? 'bg-rose-100/70' : 'bg-teal-100/70';
+                const titleText = isDebit ? 'DEBIT VOUCHER' : 'CREDIT VOUCHER';
+                const partyLabel = isDebit ? 'Paid To' : 'Received From';
+                const sigLabel = isDebit ? 'Paid To / Signature' : 'Signature';
+                const methods = ['Cash', 'Cheque', 'Bank Transfer', 'Mobile Banking / bKash'];
+                const methodChecks = methods.map(m => `<span class="mr-2">${v.paymentMethod === m ? '☑' : '☐'} ${m}</span>`).join('');
+
+                return `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b ${accentBorder}">
+                            <div class="flex items-center gap-2">
+                                ${logoHTML}
+                                <div>
+                                    <div class="text-sm font-extrabold tracking-wide text-slate-900">${titleText}</div>
+                                    <div class="text-[10px] font-semibold text-slate-700">Business Name: ${bizName}</div>
+                                </div>
+                            </div>
+                            <div class="text-right text-[9px] font-mono">
+                                <div><strong>No:</strong> ${v.uniqueNum}</div>
+                                <div><strong>Date:</strong> ${v.date || '-'}</div>
+                            </div>
+                        </div>
+
+                        <div class="border ${accentBorder} text-[9px] divide-y ${accentBorder} mb-2">
+                            <div class="p-1.5"><strong>${partyLabel}:</strong> ${v.entity || '-'}</div>
+                            <div class="p-1.5"><strong>Account Name:</strong> ${v.accountName || '-'}</div>
+                            ${isDebit ? `<div class="p-1.5"><strong>Expense Category:</strong> ${v.expenseCategory || '-'}</div>` : ''}
+                            <div class="p-1.5"><strong>Payment Method:</strong> ${methodChecks}</div>
+                            <div class="p-1.5"><strong>Transaction Reference:</strong> ${v.transactionRef || '-'}</div>
+                            <div class="p-1.5"><strong>Description / Narration:</strong> ${v.desc || '-'}</div>
+                        </div>
+
+                        <table class="w-full text-[9px] border-collapse border ${accentBorder} mb-2">
+                            <thead>
+                                <tr class="${accentBg}">
+                                    <th class="border ${accentBorder} p-1 text-left">Particulars / Description</th>
+                                    <th class="border ${accentBorder} p-1 text-right w-24">Amount (৳)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="border ${accentBorder} p-1.5">${v.desc || v.accountName || titleText}</td>
+                                    <td class="border ${accentBorder} p-1.5 text-right font-bold">৳ ${Number(v.amount || 0).toFixed(2)}</td>
+                                </tr>
+                                <tr class="${accentBg} font-bold">
+                                    <td class="border ${accentBorder} p-1.5 text-right">Total Amount (৳):</td>
+                                    <td class="border ${accentBorder} p-1.5 text-right">৳ ${Number(v.amount || 0).toFixed(2)}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="text-[9px] border ${accentBorder} p-1.5">
+                            <strong>Amount in Words:</strong> Taka ${v.amountInWords || '-'} Only.
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3 text-center text-[9px] pt-2">
+                        <div><div class="border-b border-slate-700 pb-0.5 font-semibold">${v.preparedBy || '&nbsp;'}</div><div class="mt-0.5">Prepared By</div></div>
+                        <div><div class="border-b border-slate-700 pb-0.5 font-semibold">${v.authorizedBy || '&nbsp;'}</div><div class="mt-0.5">Authorized By</div></div>
+                        <div><div class="border-b border-slate-700 pb-0.5 font-semibold">${v.signature || '&nbsp;'}</div><div class="mt-0.5">${sigLabel}</div></div>
+                    </div>
+                `;
+            },
+
+            openVoucherPreview: function(index) {
+                const list = activeUserObj.vouchers || [];
+                const v = list[index];
+                if (!v) return;
+                currentPreviewVoucher = v;
+                document.getElementById('square-voucher-card').innerHTML = this.buildVoucherSquareHTML(v);
+                document.getElementById('voucher-preview-modal').classList.remove('hidden');
+            },
+
+            closeVoucherPreview: function() {
+                document.getElementById('voucher-preview-modal').classList.add('hidden');
+            },
+
+            printGeneratedVoucher: function() {
+                const cardHTML = document.getElementById('square-voucher-card').innerHTML;
+                const printArea = document.getElementById('print-area');
+                printArea.innerHTML = `
+                    <div class="w-[600px] h-[600px] mx-auto bg-[#f7f6f0] text-slate-900 p-6 border-2 border-slate-800 flex flex-col justify-between">
+                        ${cardHTML}
+                    </div>
+                    <div class="text-center text-xs mt-4 no-print">
+                        <button type="button" onclick="POSApp.closeInvoiceView()" class="bg-slate-800 text-white px-4 py-1.5 rounded font-bold">Back to App</button>
+                    </div>
+                `;
+                printArea.classList.remove('hidden');
+                window.print();
+            },
+
+            downloadVoucherPDF: function() {
+                const element = document.getElementById('square-voucher-card');
+                const filename = `${(currentPreviewVoucher && currentPreviewVoucher.uniqueNum) || 'Voucher'}.pdf`;
+                if (typeof html2pdf !== 'undefined') {
+                    html2pdf().set({
+                        margin: 0.2,
+                        filename: filename,
+                        image: { type: 'jpeg', quality: 0.98 },
+                        html2canvas: { scale: 2, useCORS: true },
+                        jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+                    }).from(element).save();
+                } else {
+                    window.print();
+                }
+            },
+
             deleteVoucher: async function(i) {
                 activeUserObj.vouchers.splice(i, 1);
                 await syncWithMongoDB();
