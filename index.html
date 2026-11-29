@@ -11,39 +11,56 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="style.css">
     <style>
-#print-area {
-    display: none !important;
-}
-@media print {
-    .no-print { display: none !important; }
-    body * { visibility: hidden; }
-    #print-area, #print-area * { visibility: visible; }
-    #print-area {
-        display: block !important;
-        position: fixed;
-        inset: 0;
-        width: 100%;
-        background: #ffffff;
-        z-index: 99999;
-        padding: 10px;
-    }
-}
-.thermal-paper {
-    width: 300px;
-    max-width: 100%;
-    margin: 0 auto;
-    background: #ffffff;
-    color: #0f172a;
-    padding: 14px 12px;
-    border: 1px dashed #334155;
-    font-family: 'Space Mono', monospace;
-    font-size: 11px;
-    line-height: 1.45;
-}
-.thermal-divider {
-    border-top: 1px dashed #0f172a;
-    margin: 8px 0;
-}
+        #print-area {
+            display: none !important;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body * { visibility: hidden; }
+            #print-area, #print-area * { visibility: visible; }
+            #print-area {
+                display: block !important;
+                position: fixed;
+                inset: 0;
+                width: 100%;
+                background: #ffffff;
+                z-index: 99999;
+                padding: 10px;
+            }
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .font-mono-receipt { font-family: 'Space Mono', monospace; }
+        @keyframes printOut {
+            0% { max-height: 0px; opacity: 0; transform: translateY(-20px) scale(0.95); }
+            10% { opacity: 1; }
+            100% { max-height: 650px; opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-printer-paper { animation: printOut 2.8s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.3; transform: scale(0.98); }
+            50% { opacity: 0.8; transform: scale(1.02); }
+        }
+        .animate-glow { animation: pulseGlow 2s infinite ease-in-out; }
+        .thermal-paper {
+            width: 300px;
+            max-width: 100%;
+            margin: 0 auto;
+            background: #ffffff;
+            color: #0f172a;
+            padding: 14px 12px;
+            border: 1px dashed #334155;
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            line-height: 1.45;
+        }
+        .thermal-divider {
+            border-top: 1px dashed #0f172a;
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-indigo-500 selection:text-white overflow-x-hidden">
+
     <!-- SPLASH LOADER -->
     <div id="advancedmanager-loader" class="fixed inset-0 z-50 bg-slate-950 flex flex-col items-center justify-center transition-opacity duration-700">
         <div class="relative flex flex-col items-center">
@@ -128,18 +145,18 @@
                 <button onclick="POSApp.switchTab('tab-statement')" id="btn-tab-statement" class="sidebar-btn w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-slate-800 transition"><span>📊</span> <span>Accounts & Statements</span></button>
                 <button onclick="POSApp.switchTab('tab-vouchers')" id="btn-tab-vouchers" class="sidebar-btn w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-slate-800 transition"><span>🧾</span> <span>Vouchers & Challan</span></button>
                 <button onclick="POSApp.switchTab('tab-profile')" id="btn-tab-profile" class="sidebar-btn w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-slate-800 transition"><span>👤</span> <span>Profile Settings</span></button>
-<button type="button" onclick="POSApp.switchTab('tab-documents')" id="btn-tab-documents" class="sidebar-btn w-full flex items-center justify-between px-4 py-3 rounded-lg text-sm font-medium hover:bg-slate-800 transition">
-    <span class="flex items-center space-x-3"><span>📁</span> <span>Manage Documents</span></span>
-    <span class="text-[10px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full">Upcoming</span>
-</button>
-<button type="button" onclick="POSApp.switchTab('tab-contacts')" id="btn-tab-contacts" class="sidebar-btn w-full flex items-center justify-between px-4 py-3 rounded-lg text-sm font-medium hover:bg-slate-800 transition">
-    <span class="flex items-center space-x-3"><span>📇</span> <span>Contact List</span></span>
-    <span class="text-[10px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full">Upcoming</span>
-</button>
-<button type="button" onclick="POSApp.switchTab('tab-liner-search')" id="btn-tab-liner-search" class="sidebar-btn w-full flex items-center justify-between px-4 py-3 rounded-lg text-sm font-medium hover:bg-slate-800 transition">
-    <span class="flex items-center space-x-3"><span>🔍</span> <span>Liner Search</span></span>
-    <span class="text-[10px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full">Upcoming</span>
-</button>
+                <button type="button" onclick="POSApp.switchTab('tab-documents')" id="btn-tab-documents" class="sidebar-btn w-full flex items-center justify-between px-4 py-3 rounded-lg text-sm font-medium hover:bg-slate-800 transition">
+                    <span class="flex items-center space-x-3"><span>📁</span> <span>Manage Documents</span></span>
+                    <span class="text-[10px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full">Upcoming</span>
+                </button>
+                <button type="button" onclick="POSApp.switchTab('tab-contacts')" id="btn-tab-contacts" class="sidebar-btn w-full flex items-center justify-between px-4 py-3 rounded-lg text-sm font-medium hover:bg-slate-800 transition">
+                    <span class="flex items-center space-x-3"><span>📇</span> <span>Contact List</span></span>
+                    <span class="text-[10px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full">Upcoming</span>
+                </button>
+                <button type="button" onclick="POSApp.switchTab('tab-liner-search')" id="btn-tab-liner-search" class="sidebar-btn w-full flex items-center justify-between px-4 py-3 rounded-lg text-sm font-medium hover:bg-slate-800 transition">
+                    <span class="flex items-center space-x-3"><span>🔍</span> <span>Liner Search</span></span>
+                    <span class="text-[10px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full">Upcoming</span>
+                </button>
             </nav>
             <div class="p-4 border-t border-slate-800 space-y-2">
                 <div id="sync-status-indicator" class="text-[11px] text-center text-emerald-400 font-mono">●</div>
@@ -298,7 +315,6 @@
                         </div>
                     </div>
 
-                    <!-- 5 SUB-TABS: Daily Cash, Weekly Cash, Monthly Cash, Yearly Cash, Expenses -->
                     <div class="bg-white p-2 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap gap-2">
                         <button type="button" onclick="POSApp.switchStatementSubTab('daily')" id="subbtn-daily" class="stmt-subbtn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white transition">
                             Daily Cash
@@ -317,7 +333,6 @@
                         </button>
                     </div>
 
-                    <!-- DAILY CASH SUB-VIEW -->
                     <div id="stmt-view-daily" class="stmt-subview space-y-6">
                         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
                             <div class="flex items-center gap-3">
@@ -330,7 +345,6 @@
                             </button>
                         </div>
 
-                        <!-- TOP SUMMARY: TOTAL SALE, PROFIT, LOSS -->
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                             <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
                                 <span class="text-xs text-slate-400 uppercase font-bold">Total Sale (Selected Day)</span>
@@ -346,7 +360,6 @@
                             </div>
                         </div>
 
-                        <!-- PAYMENT METHOD BREAKDOWN: CASH, CARD, BKASH, NAGAD, BANGLA QR -->
                         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
                             <h3 class="text-xs font-bold uppercase text-slate-600 tracking-wider">Payment Channel Transactions (Selected Day)</h3>
                             <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
@@ -373,7 +386,6 @@
                             </div>
                         </div>
 
-                        <!-- PROFIT & LOSS GRAPH (LINE / PIE TOGGLE) -->
                         <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
                             <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
                                 <div>
@@ -395,7 +407,6 @@
                         </div>
                     </div>
 
-                    <!-- UPCOMING SUB-VIEWS -->
                     <div id="stmt-view-weekly" class="stmt-subview hidden bg-white p-10 rounded-2xl border border-slate-200 text-center space-y-2">
                         <span class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">Upcoming Feature</span>
                         <h3 class="text-lg font-bold text-slate-800">Weekly Cash Statement</h3>
@@ -420,7 +431,6 @@
                         <p class="text-sm text-slate-500">এই সেকশনটি শীঘ্রই যুক্ত করা হবে।</p>
                     </div>
 
-                    <!-- INVOICES SECTION (SEARCHABLE, PREVIEW & DOWNLOAD) -->
                     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                         <div class="p-4 sm:p-5 bg-slate-50 border-b flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                             <div>
@@ -475,130 +485,131 @@
                         <button onclick="POSApp.saveProfileConfiguration()" class="bg-indigo-600 text-white px-5 py-2.5 rounded-lg text-sm font-semibold">Save & Sync Settings</button>
                     </div>
                 </div>
-<!-- MANAGE DOCUMENTS TAB (UPCOMING) -->
-<div id="tab-documents" class="tab-content hidden space-y-6">
-    <div>
-        <h1 class="text-2xl font-bold text-slate-900">Manage Documents</h1>
-        <p class="text-sm text-slate-500">Document storage and archiving module</p>
-    </div>
-    <div class="bg-white p-10 rounded-2xl border border-slate-200 shadow-sm text-center space-y-3">
-        <span class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">Upcoming</span>
-        <h3 class="text-lg font-bold text-slate-800">Manage Documents</h3>
-        <p class="text-sm font-medium text-slate-600">এই section টি শীঘ্রই ব্যবহার করা যাবে।</p>
-    </div>
-</div>
 
-<!-- CONTACT LIST TAB (UPCOMING) -->
-<div id="tab-contacts" class="tab-content hidden space-y-6">
-    <div>
-        <h1 class="text-2xl font-bold text-slate-900">Contact List</h1>
-        <p class="text-sm text-slate-500">Customer and supplier directory</p>
-    </div>
-    <div class="bg-white p-10 rounded-2xl border border-slate-200 shadow-sm text-center space-y-3">
-        <span class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">Upcoming</span>
-        <h3 class="text-lg font-bold text-slate-800">Contact List</h3>
-        <p class="text-sm font-medium text-slate-600">এই section টি শীঘ্রই ব্যবহার করা যাবে।</p>
-    </div>
-</div>
+                <!-- MANAGE DOCUMENTS TAB (UPCOMING) -->
+                <div id="tab-documents" class="tab-content hidden space-y-6">
+                    <div>
+                        <h1 class="text-2xl font-bold text-slate-900">Manage Documents</h1>
+                        <p class="text-sm text-slate-500">Document storage and archiving module</p>
+                    </div>
+                    <div class="bg-white p-10 rounded-2xl border border-slate-200 shadow-sm text-center space-y-3">
+                        <span class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">Upcoming</span>
+                        <h3 class="text-lg font-bold text-slate-800">Manage Documents</h3>
+                        <p class="text-sm font-medium text-slate-600">এই section টি শীঘ্রই ব্যবহার করা যাবে।</p>
+                    </div>
+                </div>
 
-<!-- LINER SEARCH TAB (UPCOMING) -->
-<div id="tab-liner-search" class="tab-content hidden space-y-6">
-    <div>
-        <h1 class="text-2xl font-bold text-slate-900">Liner Search</h1>
-        <p class="text-sm text-slate-500">Quick linear search across records</p>
-    </div>
-    <div class="bg-white p-10 rounded-2xl border border-slate-200 shadow-sm text-center space-y-3">
-        <span class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">Upcoming</span>
-        <h3 class="text-lg font-bold text-slate-800">Liner Search</h3>
-        <p class="text-sm font-medium text-slate-600">এই section টি শীঘ্রই ব্যবহার করা যাবে।</p>
-    </div>
-</div>
+                <!-- CONTACT LIST TAB (UPCOMING) -->
+                <div id="tab-contacts" class="tab-content hidden space-y-6">
+                    <div>
+                        <h1 class="text-2xl font-bold text-slate-900">Contact List</h1>
+                        <p class="text-sm text-slate-500">Customer and supplier directory</p>
+                    </div>
+                    <div class="bg-white p-10 rounded-2xl border border-slate-200 shadow-sm text-center space-y-3">
+                        <span class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">Upcoming</span>
+                        <h3 class="text-lg font-bold text-slate-800">Contact List</h3>
+                        <p class="text-sm font-medium text-slate-600">এই section টি শীঘ্রই ব্যবহার করা যাবে।</p>
+                    </div>
+                </div>
+
+                <!-- LINER SEARCH TAB (UPCOMING) -->
+                <div id="tab-liner-search" class="tab-content hidden space-y-6">
+                    <div>
+                        <h1 class="text-2xl font-bold text-slate-900">Liner Search</h1>
+                        <p class="text-sm text-slate-500">Quick linear search across records</p>
+                    </div>
+                    <div class="bg-white p-10 rounded-2xl border border-slate-200 shadow-sm text-center space-y-3">
+                        <span class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">Upcoming</span>
+                        <h3 class="text-lg font-bold text-slate-800">Liner Search</h3>
+                        <p class="text-sm font-medium text-slate-600">এই section টি শীঘ্রই ব্যবহার করা যাবে।</p>
+                    </div>
+                </div>
             </div>
             <footer class="mt-12 py-4 text-center text-xs text-slate-400 border-t no-print">All copy reserved by BuildFace Innovation</footer>
         </main>
     </div>
 
-<!-- THERMAL E-BILL PRINT POPUP TARGET -->
-<div id="print-area" aria-hidden="true">
-    <div id="thermal-receipt-box" class="thermal-paper">
-        <!-- Logo on Top -->
-        <div class="flex flex-col items-center text-center">
-            <img id="bill-logo-img" src="" alt="Logo" class="w-11 h-11 rounded-full object-cover border border-slate-700 mb-1 hidden">
-            <div id="bill-logo-initial" class="w-11 h-11 rounded-full bg-slate-900 text-white font-bold flex items-center justify-center text-base mb-1">P</div>
-            <h1 id="bill-shop-name" class="text-sm font-bold uppercase tracking-wide">SHOP NAME</h1>
-            <p id="bill-shop-address" class="text-[10px] text-slate-600"></p>
+    <!-- THERMAL E-BILL PRINT POPUP TARGET -->
+    <div id="print-area" aria-hidden="true">
+        <div id="thermal-receipt-box" class="thermal-paper">
+            <div class="flex flex-col items-center text-center">
+                <img id="bill-logo-img" src="" alt="Logo" class="w-11 h-11 rounded-full object-cover border border-slate-700 mb-1 hidden">
+                <div id="bill-logo-initial" class="w-11 h-11 rounded-full bg-slate-900 text-white font-bold flex items-center justify-center text-base mb-1">P</div>
+                <h1 id="bill-shop-name" class="text-sm font-bold uppercase tracking-wide">SHOP NAME</h1>
+                <p id="bill-shop-address" class="text-[10px] text-slate-600"></p>
+                <p id="bill-shop-phone" class="text-[10px] text-slate-600"></p>
+            </div>
+
+            <div class="thermal-divider"></div>
+
+            <div class="text-[10px] space-y-0.5">
+                <div class="flex justify-between">
+                    <span><strong>Invoice ID:</strong></span>
+                    <span id="bill-invoice-id" class="font-bold"></span>
+                </div>
+                <div class="flex justify-between">
+                    <span><strong>Date:</strong></span>
+                    <span id="bill-date"></span>
+                </div>
+                <div id="bill-payment-method-display" class="pt-0.5"></div>
+            </div>
+
+            <div class="thermal-divider"></div>
+
+            <table class="w-full text-[10px] border-collapse">
+                <thead>
+                    <tr class="border-b border-dashed border-slate-800 font-bold">
+                        <th class="text-left py-1">Product Name</th>
+                        <th class="text-center py-1">Quantity</th>
+                        <th class="text-center py-1">Weight</th>
+                        <th class="text-right py-1">Unit Price</th>
+                    </tr>
+                </thead>
+                <tbody id="bill-items-body" class="divide-y divide-dotted divide-slate-400"></tbody>
+            </table>
+
+            <div class="thermal-divider"></div>
+
+            <div class="text-[10px] space-y-1">
+                <div class="flex justify-between">
+                    <span>Total item :</span>
+                    <span id="bill-total-items" class="font-bold">0</span>
+                </div>
+                <div class="flex justify-between">
+                    <span>Total discount :</span>
+                    <span id="bill-total-discount" class="font-bold">0.00 TK</span>
+                </div>
+                <div class="flex justify-between">
+                    <span>Total vat :</span>
+                    <span id="bill-total-vat" class="font-bold">0.00 TK</span>
+                </div>
+                <div class="flex justify-between text-xs font-bold border-t border-dashed border-slate-800 pt-1">
+                    <span id="bill-total-price">Grand Total :</span>
+                    <span id="bill-grand-total">0.00 TK</span>
+                </div>
+                <div class="flex justify-between text-[10px] pt-0.5">
+                    <span>Paid: <strong id="bill-paid-price">0.00</strong> TK</span>
+                    <span>Due: <strong id="bill-due-price">0.00</strong> TK</span>
+                </div>
+            </div>
+
+            <div class="thermal-divider"></div>
+
+            <div class="text-[10px] space-y-1">
+                <div id="bill-payment-line" class="font-bold">Payment : cash</div>
+                <div id="bill-receive-line" class="font-bold">Amount Receive : Paid</div>
+                <div id="bill-gift-line" class="font-semibold">Gift Item : -</div>
+            </div>
+
+            <div class="thermal-divider"></div>
+            <p class="text-center text-[9px] text-slate-600 mt-1">Thank you!</p>
         </div>
-
-        <div class="thermal-divider"></div>
-
-        <!-- Invoice ID & Date -->
-        <div class="text-[10px] space-y-0.5">
-            <div class="flex justify-between">
-                <span><strong>Invoice ID:</strong></span>
-                <span id="bill-invoice-id" class="font-bold"></span>
-            </div>
-            <div class="flex justify-between">
-                <span><strong>Date:</strong></span>
-                <span id="bill-date"></span>
-            </div>
+        <div class="text-center text-xs mt-4 no-print flex justify-center gap-2">
+            <button type="button" onclick="window.print()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-1.5 rounded font-bold">Print / Save PDF</button>
+            <button type="button" onclick="POSApp.closeInvoiceView()" class="bg-slate-300 hover:bg-slate-400 text-slate-900 px-4 py-1.5 rounded font-bold">Close</button>
         </div>
-
-        <div class="thermal-divider"></div>
-
-        <!-- Items: Product Name, Quantity, Weight, Unit Price -->
-        <table class="w-full text-[10px] border-collapse">
-            <thead>
-                <tr class="border-b border-dashed border-slate-800 font-bold">
-                    <th class="text-left py-1">Product Name</th>
-                    <th class="text-center py-1">Quantity</th>
-                    <th class="text-center py-1">Weight</th>
-                    <th class="text-right py-1">Unit Price</th>
-                </tr>
-            </thead>
-            <tbody id="bill-items-body" class="divide-y divide-dotted divide-slate-400"></tbody>
-        </table>
-
-        <div class="thermal-divider"></div>
-
-        <!-- Totals -->
-        <div class="text-[10px] space-y-1">
-            <div class="flex justify-between">
-                <span>Total item :</span>
-                <span id="bill-total-items" class="font-bold">0</span>
-            </div>
-            <div class="flex justify-between">
-                <span>Total discount :</span>
-                <span id="bill-total-discount" class="font-bold">0.00 TK</span>
-            </div>
-            <div class="flex justify-between">
-                <span>Total vat :</span>
-                <span id="bill-total-vat" class="font-bold">0.00 TK</span>
-            </div>
-            <div class="flex justify-between text-xs font-bold border-t border-dashed border-slate-800 pt-1">
-                <span>Grand Total :</span>
-                <span id="bill-grand-total">0.00 TK</span>
-            </div>
-        </div>
-
-        <div class="thermal-divider"></div>
-
-        <!-- Payment, Amount Receive & Gift Item -->
-        <div class="text-[10px] space-y-1">
-            <div id="bill-payment-line" class="font-bold">Payment : cash</div>
-            <div id="bill-receive-line" class="font-bold">Amount Receive : Paid</div>
-            <div id="bill-gift-line" class="font-semibold">Gift Item : -</div>
-        </div>
-
-        <div class="thermal-divider"></div>
-        <p class="text-center text-[9px] text-slate-600 mt-1">Thank you!</p>
     </div>
-</div>
-    <!-- Action Buttons (Hidden on Print) -->
-    <div class="text-center text-xs mt-4 no-print flex justify-center gap-2">
-        <button type="button" onclick="window.print()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-1.5 rounded font-bold">Print / Save PDF</button>
-        <button type="button" onclick="POSApp.closeInvoiceView()" class="bg-slate-300 hover:bg-slate-400 text-slate-900 px-4 py-1.5 rounded font-bold">Close</button>
-    </div>
-</div>
+
     <!-- DYNAMIC VOUCHER & CHALLAN CREATE MODAL -->
     <div id="voucher-modal" class="hidden fixed inset-0 bg-black/65 z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
         <div class="bg-white rounded-2xl max-w-3xl w-full p-5 sm:p-6 space-y-5 shadow-2xl my-auto max-h-[92vh] overflow-y-auto">
@@ -610,7 +621,6 @@
                 <button type="button" onclick="POSApp.closeVoucherModal()" class="text-slate-500 hover:text-slate-800 font-bold text-lg px-2">✕</button>
             </div>
 
-            <!-- TYPE SELECTOR: CREDIT, DEBIT, CHALLAN -->
             <div>
                 <label class="block text-xs font-bold uppercase text-slate-600 mb-2">Document Type</label>
                 <div class="grid grid-cols-3 gap-2.5">
@@ -626,7 +636,6 @@
                 </div>
             </div>
 
-            <!-- CREDIT VOUCHER FORM -->
             <div id="form-credit-voucher" class="voucher-form-section space-y-3.5">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
@@ -691,7 +700,6 @@
                 </div>
             </div>
 
-            <!-- DEBIT VOUCHER FORM -->
             <div id="form-debit-voucher" class="voucher-form-section hidden space-y-3.5">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
@@ -760,7 +768,6 @@
                 </div>
             </div>
 
-            <!-- CHALLAN FORM -->
             <div id="form-challan" class="voucher-form-section hidden space-y-3.5">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
@@ -863,7 +870,6 @@
     <!-- SQUARE SPACE VOUCHER PREVIEW MODAL (PRINT + PDF DOWNLOAD) -->
     <div id="voucher-preview-modal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
         <div class="bg-slate-100 rounded-2xl max-w-2xl w-full p-4 sm:p-6 space-y-4 shadow-2xl my-auto max-h-[94vh] overflow-y-auto">
-            <!-- Top Action Bar -->
             <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-xl border border-slate-200 no-print">
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Square Space Preview</span>
                 <div class="flex items-center gap-2">
@@ -879,9 +885,7 @@
                 </div>
             </div>
 
-            <!-- SQUARE SPACE VOUCHER CONTAINER -->
             <div id="square-voucher-card" class="w-full max-w-[600px] aspect-square mx-auto bg-[#f7f6f0] text-slate-900 p-4 sm:p-6 border-2 border-slate-800 shadow-lg flex flex-col justify-between overflow-hidden">
-                <!-- Dynamic Content Injected Here -->
             </div>
         </div>
     </div>
@@ -1054,20 +1058,22 @@
                 this.renderVouchersTable();
                 this.renderCart();
             },
-switchTab: function(tabId) {
-    document.querySelectorAll('.tab-content').forEach(t => t.classList.add('hidden'));
-    document.querySelectorAll('.sidebar-btn').forEach(b => b.classList.remove('bg-indigo-600', 'text-white'));
-    const targetTab = document.getElementById(tabId);
-    const targetBtn = document.getElementById(`btn-${tabId}`);
-    if (targetTab) targetTab.classList.remove('hidden');
-    if (targetBtn) targetBtn.classList.add('bg-indigo-600', 'text-white');
 
-    if (tabId === 'tab-statement') {
-        this.renderDailyCashReport();
-    } else if (['tab-documents', 'tab-contacts', 'tab-liner-search'].includes(tabId)) {
-        alert('এই section টি শীঘ্রই ব্যবহার করা যাবে।');
-    }
-},
+            switchTab: function(tabId) {
+                document.querySelectorAll('.tab-content').forEach(t => t.classList.add('hidden'));
+                document.querySelectorAll('.sidebar-btn').forEach(b => b.classList.remove('bg-indigo-600', 'text-white'));
+                const targetTab = document.getElementById(tabId);
+                const targetBtn = document.getElementById(`btn-${tabId}`);
+                if (targetTab) targetTab.classList.remove('hidden');
+                if (targetBtn) targetBtn.classList.add('bg-indigo-600', 'text-white');
+
+                if (tabId === 'tab-statement') {
+                    this.renderDailyCashReport();
+                } else if (['tab-documents', 'tab-contacts', 'tab-liner-search'].includes(tabId)) {
+                    alert('এই section টি শীঘ্রই ব্যবহার করা যাবে।');
+                }
+            },
+
             saveProfileConfiguration: async function() {
                 activeUserObj.address = document.getElementById('prof-address').value.trim();
                 activeUserObj.helpline = document.getElementById('prof-helpline').value.trim();
@@ -1129,7 +1135,11 @@ switchTab: function(tabId) {
                             <td class="p-4 text-center"><svg id="barcode-${item.barcode}"></svg></td>
                             <td class="p-4 text-center"><button onclick="POSApp.deleteInventoryItem(${index})" class="text-red-500 font-bold">Delete</button></td>
                         </tr>`;
-                    setTimeout(() => JsBarcode(`#barcode-${item.barcode}`, item.barcode, { width: 1, height: 25, displayValue: false }), 10);
+                    setTimeout(() => {
+                        if (typeof JsBarcode !== 'undefined' && document.getElementById(`barcode-${item.barcode}`)) {
+                            JsBarcode(`#barcode-${item.barcode}`, item.barcode, { width: 1, height: 25, displayValue: false });
+                        }
+                    }, 10);
                 });
             },
 
@@ -1164,198 +1174,212 @@ switchTab: function(tabId) {
                 container.style.display = status === 'Unpaid' ? 'none' : 'block';
             },
 
-      addToCart: function() {
-    const idx = document.getElementById('bill-product-select').value;
-    const qty = parseFloat(document.getElementById('bill-qty-input').value);
-    if (idx === "" || isNaN(qty) || qty <= 0) { alert('Enter valid quantity!'); return; }
+            addToCart: function() {
+                const idx = document.getElementById('bill-product-select').value;
+                const qty = parseFloat(document.getElementById('bill-qty-input').value);
+                if (idx === "" || isNaN(qty) || qty <= 0) { alert('Enter valid quantity!'); return; }
 
-    const item = activeUserObj.inventory[idx];
-    if (qty > item.qty) { alert('Not enough stock!'); return; }
+                const item = activeUserObj.inventory[idx];
+                if (qty > item.qty) { alert('Not enough stock!'); return; }
 
-    const rawSubtotal = item.sell * qty;
-    const lineDiscount = (parseFloat(item.discount) || 0) * qty;
-    const taxableAmount = Math.max(0, rawSubtotal - lineDiscount);
-    const lineVat = taxableAmount * ((parseFloat(item.vat) || 0) / 100);
-    const lineTotal = taxableAmount + lineVat;
-    const weightText = (item.unit === 'Kg' || item.unit === 'gm') ? `${qty} ${item.unit}` : '-';
+                const rawSubtotal = item.sell * qty;
+                const lineDiscount = (parseFloat(item.discount) || 0) * qty;
+                const taxableAmount = Math.max(0, rawSubtotal - lineDiscount);
+                const lineVat = taxableAmount * ((parseFloat(item.vat) || 0) / 100);
+                const lineTotal = taxableAmount + lineVat;
+                const weightText = (item.unit === 'Kg' || item.unit === 'gm') ? `${qty} ${item.unit}` : '-';
 
-    cart.push({
-        inventoryIndex: idx,
-        name: item.name,
-        qty,
-        unit: item.unit,
-        weight: weightText,
-        price: item.sell,
-        discountTotal: lineDiscount,
-        vatTotal: lineVat,
-        gift: item.gift || '',
-        buyPrice: parseFloat(item.buy) || 0,
-        total: lineTotal
-    });
+                cart.push({
+                    inventoryIndex: idx,
+                    name: item.name,
+                    qty,
+                    unit: item.unit,
+                    weight: weightText,
+                    price: item.sell,
+                    discountTotal: lineDiscount,
+                    vatTotal: lineVat,
+                    gift: item.gift || '',
+                    buyPrice: parseFloat(item.buy) || 0,
+                    total: lineTotal
+                });
 
-    document.getElementById('bill-qty-input').value = '';
-    this.renderCart();
-},
+                document.getElementById('bill-qty-input').value = '';
+                this.renderCart();
+            },
 
-renderCart: function() {
-    const tbody = document.getElementById('cart-table-body');
-    tbody.innerHTML = '';
-    let grandTotal = 0, totalQty = 0, totalDiscount = 0, totalVat = 0;
+            removeFromCart: function(i) {
+                cart.splice(i, 1);
+                this.renderCart();
+            },
 
-    cart.forEach((c, i) => {
-        grandTotal += c.total;
-        totalQty += c.qty;
-        totalDiscount += (c.discountTotal || 0);
-        totalVat += (c.vatTotal || 0);
+            renderCart: function() {
+                const tbody = document.getElementById('cart-table-body');
+                tbody.innerHTML = '';
+                let grandTotal = 0, totalQty = 0, totalDiscount = 0, totalVat = 0;
 
-        tbody.innerHTML += `
-            <tr>
-                <td class="p-4 font-bold">${c.name}</td>
-                <td class="p-4">${c.qty} ${c.unit}</td>
-                <td class="p-4">${Number(c.price || 0).toFixed(2)} TK</td>
-                <td class="p-4">-${Number(c.discountTotal || 0).toFixed(2)} / +${Number(c.vatTotal || 0).toFixed(2)}</td>
-                <td class="p-4 font-bold text-indigo-600">${Number(c.total || 0).toFixed(2)} TK</td>
-                <td class="p-4 text-center"><button type="button" onclick="POSApp.removeFromCart(${i})" class="text-red-500">Remove</button></td>
-            </tr>`;
-    });
+                cart.forEach((c, i) => {
+                    grandTotal += c.total;
+                    totalQty += c.qty;
+                    totalDiscount += (c.discountTotal || 0);
+                    totalVat += (c.vatTotal || 0);
 
-    document.getElementById('cart-item-count').innerText = `${cart.length} Items`;
-    document.getElementById('summary-items-qty').innerText = totalQty;
-    if (document.getElementById('summary-discount')) {
-        document.getElementById('summary-discount').innerText = `${totalDiscount.toFixed(2)} TK`;
-    }
-    if (document.getElementById('summary-vat')) {
-        document.getElementById('summary-vat').innerText = `${totalVat.toFixed(2)} TK`;
-    }
-    document.getElementById('summary-total').innerText = `${grandTotal.toFixed(2)} TK`;
-    document.getElementById('bill-paid-input').value = grandTotal.toFixed(2);
-},
+                    tbody.innerHTML += `
+                        <tr>
+                            <td class="p-4 font-bold">${c.name}</td>
+                            <td class="p-4">${c.qty} ${c.unit}</td>
+                            <td class="p-4">${Number(c.price || 0).toFixed(2)} TK</td>
+                            <td class="p-4">-${Number(c.discountTotal || 0).toFixed(2)} / +${Number(c.vatTotal || 0).toFixed(2)}</td>
+                            <td class="p-4 font-bold text-indigo-600">${Number(c.total || 0).toFixed(2)} TK</td>
+                            <td class="p-4 text-center"><button type="button" onclick="POSApp.removeFromCart(${i})" class="text-red-500">Remove</button></td>
+                        </tr>`;
+                });
 
-getThermalPaymentLabel: function() {
-    const payMethod = document.getElementById('bill-pay-method').value;
-    if (payMethod === 'Online Pay') {
-        const channel = document.getElementById('bill-online-method').value;
-        if (channel === 'Bkash') return 'Payment : Bkash';
-        if (channel === 'Nagad') return 'Payment : Nagad';
-        if (channel === 'Bangla Qr') return 'Payment : Bangla QR';
-        return `Payment : ${channel}`;
-    }
-    if (payMethod === 'Card') return 'Payment : cash';
-    return 'Payment : cash';
-},
+                document.getElementById('cart-item-count').innerText = `${cart.length} Items`;
+                document.getElementById('summary-items-qty').innerText = totalQty;
+                if (document.getElementById('summary-discount')) {
+                    document.getElementById('summary-discount').innerText = `${totalDiscount.toFixed(2)} TK`;
+                }
+                if (document.getElementById('summary-vat')) {
+                    document.getElementById('summary-vat').innerText = `${totalVat.toFixed(2)} TK`;
+                }
+                document.getElementById('summary-total').innerText = `${grandTotal.toFixed(2)} TK`;
+                document.getElementById('bill-paid-input').value = grandTotal.toFixed(2);
+            },
 
-processFinalInvoice: async function() {
-    if (!cart.length) {
-        alert('Cart is empty! Please add at least one product.');
-        return;
-    }
+            getThermalPaymentLabel: function() {
+                const payMethod = document.getElementById('bill-pay-method').value;
+                if (payMethod === 'Online Pay') {
+                    const channel = document.getElementById('bill-online-method').value;
+                    if (channel === 'Bkash') return 'Payment : Bkash';
+                    if (channel === 'Nagad') return 'Payment : Nagad';
+                    if (channel === 'Bangla Qr') return 'Payment : Bangla QR';
+                    return `Payment : ${channel}`;
+                }
+                if (payMethod === 'Card') return 'Payment : Card';
+                return 'Payment : cash';
+            },
 
-    const totalItems = cart.reduce((sum, c) => sum + (Number(c.qty) || 0), 0);
-    const totalDiscount = cart.reduce((sum, c) => sum + (Number(c.discountTotal) || 0), 0);
-    const totalVat = cart.reduce((sum, c) => sum + (Number(c.vatTotal) || 0), 0);
-    const grandTotal = cart.reduce((sum, c) => sum + (Number(c.total) || 0), 0);
+            processFinalInvoice: async function() {
+                if (!cart.length) {
+                    alert('Cart is empty! Please add at least one product.');
+                    return;
+                }
 
-    const receiveStatus = document.getElementById('bill-receive-status').value;
-    const paidInputVal = parseFloat(document.getElementById('bill-paid-input').value);
-    const paid = receiveStatus === 'Unpaid' ? 0 : (isNaN(paidInputVal) ? grandTotal : paidInputVal);
-    const due = Math.max(0, grandTotal - paid);
+                const totalItems = cart.reduce((sum, c) => sum + (Number(c.qty) || 0), 0);
+                const totalDiscount = cart.reduce((sum, c) => sum + (Number(c.discountTotal) || 0), 0);
+                const totalVat = cart.reduce((sum, c) => sum + (Number(c.vatTotal) || 0), 0);
+                const grandTotal = cart.reduce((sum, c) => sum + (Number(c.total) || 0), 0);
 
-    const paymentInfo = this.getSelectedPaymentInfo();
-    const thermalPaymentText = this.getThermalPaymentLabel();
-    const amountReceiveText = receiveStatus === 'Unpaid' ? 'Amount Receive : Unpaid' : 'Amount Receive : Paid';
+                const receiveStatus = document.getElementById('bill-receive-status').value;
+                const paidInputVal = parseFloat(document.getElementById('bill-paid-input').value);
+                const paid = receiveStatus === 'Unpaid' ? 0 : (isNaN(paidInputVal) ? grandTotal : paidInputVal);
+                const due = Math.max(0, grandTotal - paid);
 
-    const gifts = cart
-        .map(c => (c.gift || '').trim())
-        .filter(Boolean);
-    const giftItemText = gifts.length ? `Gift Item : ${gifts.join(', ')}` : 'Gift Item : -';
+                const paymentInfo = this.getSelectedPaymentInfo();
+                const thermalPaymentText = this.getThermalPaymentLabel();
+                const amountReceiveText = receiveStatus === 'Unpaid' ? 'Amount Receive : Unpaid' : 'Amount Receive : Paid';
 
-    cart.forEach(c => {
-        const invItem = activeUserObj.inventory && activeUserObj.inventory[c.inventoryIndex];
-        if (invItem) {
-            invItem.qty = Math.max(0, (parseFloat(invItem.qty) || 0) - (parseFloat(c.qty) || 0));
-        }
-    });
+                const gifts = cart
+                    .map(c => (c.gift || '').trim())
+                    .filter(Boolean);
+                const giftItemText = gifts.length ? `Gift Item : ${gifts.join(', ')}` : 'Gift Item : -';
 
-    const invoiceCode = 'INV-' + Date.now().toString().slice(-6) + '-' + Math.floor(10 + Math.random() * 89);
-    const tx = {
-        invoiceCode,
-        isoDate: new Date().toISOString().split('T')[0],
-        timestamp: new Date().toLocaleString(),
-        items: cart.map(c => ({ ...c })),
-        totalItems,
-        totalDiscount,
-        totalVat,
-        grossTotal: grandTotal,
-        paidAmount: paid,
-        dueAmount: due,
-        method: paymentInfo.label,
-        thermalPaymentText,
-        amountReceiveText,
-        giftItemText
-    };
+                cart.forEach(c => {
+                    const invItem = activeUserObj.inventory && activeUserObj.inventory[c.inventoryIndex];
+                    if (invItem) {
+                        invItem.qty = Math.max(0, (parseFloat(invItem.qty) || 0) - (parseFloat(c.qty) || 0));
+                    }
+                });
 
-    if (!Array.isArray(activeUserObj.statements)) activeUserObj.statements = [];
-    activeUserObj.statements.push(tx);
-    await syncWithMongoDB();
+                const invoiceCode = 'INV-' + Date.now().toString().slice(-6) + '-' + Math.floor(10 + Math.random() * 89);
+                const tx = {
+                    invoiceCode,
+                    isoDate: new Date().toISOString().split('T')[0],
+                    timestamp: new Date().toLocaleString(),
+                    items: cart.map(c => ({ ...c })),
+                    totalItems,
+                    totalDiscount,
+                    totalVat,
+                    grossTotal: grandTotal,
+                    paidAmount: paid,
+                    dueAmount: due,
+                    method: paymentInfo.label,
+                    thermalPaymentText,
+                    amountReceiveText,
+                    giftItemText
+                };
 
-    this.populatePrintAreaFromTx(tx);
-    document.getElementById('print-area').classList.remove('hidden');
+                if (!Array.isArray(activeUserObj.statements)) activeUserObj.statements = [];
+                activeUserObj.statements.push(tx);
+                await syncWithMongoDB();
 
-    cart = [];
-    this.renderCart();
-    this.renderInventory();
-    this.renderStatements();
+                this.populatePrintAreaFromTx(tx);
+                document.getElementById('print-area').classList.remove('hidden');
 
-    setTimeout(() => {
-        window.print();
-    }, 250);
-},
+                cart = [];
+                this.renderCart();
+                this.renderInventory();
+                this.renderStatements();
 
-populatePrintAreaFromTx: function(tx) {
-    const logoImg = document.getElementById('bill-logo-img');
-    const logoInitial = document.getElementById('bill-logo-initial');
-    const dpUrl = (activeUserObj && activeUserObj.dp) || '';
-    const shopName = (activeUserObj && activeUserObj.companyName) || 'SHOP NAME';
+                setTimeout(() => {
+                    window.print();
+                }, 250);
+            },
 
-    if (dpUrl) {
-        logoImg.src = dpUrl;
-        logoImg.classList.remove('hidden');
-        logoInitial.classList.add('hidden');
-    } else {
-        logoImg.classList.add('hidden');
-        logoInitial.classList.remove('hidden');
-        logoInitial.innerText = shopName.charAt(0).toUpperCase();
-    }
+            closeInvoiceView: function() {
+                document.getElementById('print-area').classList.add('hidden');
+            },
 
-    document.getElementById('bill-shop-name').innerText = shopName;
-    document.getElementById('bill-shop-address').innerText = (activeUserObj && (activeUserObj.address || activeUserObj.shopAddress)) || '';
-    document.getElementById('bill-shop-phone').innerText = (activeUserObj && (activeUserObj.helpline || activeUserObj.phone)) ? `Helpline: ${activeUserObj.helpline || activeUserObj.phone}` : '';
+            populatePrintAreaFromTx: function(tx) {
+                const logoImg = document.getElementById('bill-logo-img');
+                const logoInitial = document.getElementById('bill-logo-initial');
+                const dpUrl = (activeUserObj && activeUserObj.dp) || '';
+                const shopName = (activeUserObj && activeUserObj.companyName) || 'SHOP NAME';
+                const code = tx.invoiceCode || 'INV-000000';
 
-    document.getElementById('bill-invoice-id').innerText = tx.invoiceCode || 'INV-000000';
-    document.getElementById('bill-date').innerText = tx.timestamp || '';
+                if (dpUrl) {
+                    logoImg.src = dpUrl;
+                    logoImg.classList.remove('hidden');
+                    logoInitial.classList.add('hidden');
+                } else {
+                    logoImg.classList.add('hidden');
+                    logoInitial.classList.remove('hidden');
+                    logoInitial.innerText = shopName.charAt(0).toUpperCase();
+                }
 
-    document.getElementById('bill-items-body').innerHTML = (tx.items || []).map(i => `
-        <tr>
-            <td class="py-1 pr-1">${i.name}</td>
-            <td class="py-1 px-1 text-center">${i.qty} ${i.unit || ''}</td>
-            <td class="py-1 px-1 text-center">${i.weight || '-'}</td>
-            <td class="py-1 pl-1 text-right">${Number(i.price || 0).toFixed(2)} TK</td>
-        </tr>`).join('');
+                document.getElementById('bill-shop-name').innerText = shopName;
+                document.getElementById('bill-shop-address').innerText = (activeUserObj && (activeUserObj.address || activeUserObj.shopAddress)) || '';
+                document.getElementById('bill-shop-phone').innerText = (activeUserObj && (activeUserObj.helpline || activeUserObj.phone)) ? `Helpline: ${activeUserObj.helpline || activeUserObj.phone}` : '';
 
-    const calcItems = (tx.items || []).reduce((s, i) => s + (Number(i.qty) || 0), 0);
-    const calcDiscount = (tx.items || []).reduce((s, i) => s + (Number(i.discountTotal) || 0), 0);
-    const calcVat = (tx.items || []).reduce((s, i) => s + (Number(i.vatTotal) || 0), 0);
+                document.getElementById('bill-invoice-id').innerText = code;
+                document.getElementById('bill-date').innerText = tx.timestamp || '';
+                document.getElementById('bill-payment-method-display').innerHTML = `<p><strong>Invoice Code:</strong> ${code}</p><p><strong>Payment Method:</strong> ${tx.method || '-'}</p>`;
 
-    document.getElementById('bill-total-items').innerText = tx.totalItems ?? calcItems;
-    document.getElementById('bill-total-discount').innerText = `${Number(tx.totalDiscount ?? calcDiscount).toFixed(2)} TK`;
-    document.getElementById('bill-total-vat').innerText = `${Number(tx.totalVat ?? calcVat).toFixed(2)} TK`;
-    document.getElementById('bill-grand-total').innerText = `${Number(tx.grossTotal || 0).toFixed(2)} TK`;
+                document.getElementById('bill-items-body').innerHTML = (tx.items || []).map(i => `
+                    <tr>
+                        <td class="py-1 pr-1">${i.name}</td>
+                        <td class="py-1 px-1 text-center">${i.qty} ${i.unit || ''}</td>
+                        <td class="py-1 px-1 text-center">${i.weight || '-'}</td>
+                        <td class="py-1 pl-1 text-right">${Number(i.price || 0).toFixed(2)} TK</td>
+                    </tr>`).join('');
 
-    document.getElementById('bill-payment-line').innerText = tx.thermalPaymentText || 'Payment : cash';
-    document.getElementById('bill-receive-line').innerText = tx.amountReceiveText || (Number(tx.dueAmount || 0) > 0 ? 'Amount Receive : Unpaid' : 'Amount Receive : Paid');
-    document.getElementById('bill-gift-line').innerText = tx.giftItemText || 'Gift Item : -';
-}
-            /* ACCOUNTS & STATEMENTS: 5 SUB-TABS, DAILY CASH, GRAPH, EXCEL & INVOICES */
+                const calcItems = (tx.items || []).reduce((s, i) => s + (Number(i.qty) || 0), 0);
+                const calcDiscount = (tx.items || []).reduce((s, i) => s + (Number(i.discountTotal) || 0), 0);
+                const calcVat = (tx.items || []).reduce((s, i) => s + (Number(i.vatTotal) || 0), 0);
+
+                document.getElementById('bill-total-items').innerText = tx.totalItems ?? calcItems;
+                document.getElementById('bill-total-discount').innerText = `${Number(tx.totalDiscount ?? calcDiscount).toFixed(2)} TK`;
+                document.getElementById('bill-total-vat').innerText = `${Number(tx.totalVat ?? calcVat).toFixed(2)} TK`;
+                document.getElementById('bill-grand-total').innerText = `${Number(tx.grossTotal || 0).toFixed(2)} TK`;
+                document.getElementById('bill-paid-price').innerText = Number(tx.paidAmount || 0).toFixed(2);
+                document.getElementById('bill-due-price').innerText = Number(tx.dueAmount || 0).toFixed(2);
+
+                document.getElementById('bill-payment-line').innerText = tx.thermalPaymentText || 'Payment : cash';
+                document.getElementById('bill-receive-line').innerText = tx.amountReceiveText || (Number(tx.dueAmount || 0) > 0 ? 'Amount Receive : Unpaid' : 'Amount Receive : Paid');
+                document.getElementById('bill-gift-line').innerText = tx.giftItemText || 'Gift Item : -';
+            },
+
+            /* ACCOUNTS & STATEMENTS */
             switchStatementSubTab: function(subTab) {
                 activeStatementSubTab = subTab;
                 document.querySelectorAll('.stmt-subview').forEach(v => v.classList.add('hidden'));
@@ -1631,24 +1655,6 @@ populatePrintAreaFromTx: function(tx) {
                 }
 
                 this.renderDailyCashReport();
-            },
-
-            populatePrintAreaFromTx: function(tx) {
-                const code = tx.invoiceCode || 'INVOICE';
-                document.getElementById('bill-date').innerText = tx.timestamp || '';
-                document.getElementById('bill-payment-method-display').innerHTML = `<p><strong>Invoice Code:</strong> ${code}</p><p><strong>Payment Method:</strong> ${tx.method || '-'}</p>`;
-                document.getElementById('bill-shop-name').innerText = (activeUserObj && activeUserObj.companyName) || 'SHOP NAME';
-                document.getElementById('bill-shop-address').innerText = (activeUserObj && (activeUserObj.address || activeUserObj.shopAddress)) || '';
-                document.getElementById('bill-items-body').innerHTML = (tx.items || []).map(i => `
-                    <tr>
-                        <td>${i.name}</td>
-                        <td class="text-right">${i.qty}</td>
-                        <td class="text-right">${Number(i.price || 0).toFixed(2)}</td>
-                        <td class="text-right">${Number(i.total || 0).toFixed(2)}</td>
-                    </tr>`).join('');
-                document.getElementById('bill-total-price').innerText = `Gross Total: ${Number(tx.grossTotal || 0).toFixed(2)} TK`;
-                document.getElementById('bill-paid-price').innerText = Number(tx.paidAmount || 0).toFixed(2);
-                document.getElementById('bill-due-price').innerText = Number(tx.dueAmount || 0).toFixed(2);
             },
 
             previewInvoiceByIndex: function(index) {
