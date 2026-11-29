@@ -76,8 +76,7 @@
                         <button type="submit" id="loginSubmitBtn" class="w-full bg-indigo-600 text-white p-3 rounded-lg font-bold hover:bg-indigo-700 transition shadow-md text-sm">Login Now</button>
                     </form>
                     <div class="text-center mt-4 pt-4 border-t border-dashed border-slate-300">
-                        <a href="http://localhost:5000/user.html" class="text-xs text-indigo-600 font-bold hover:underline">New Merchant? Register Here →</a>
-                         <a href="https://advancedmanager.onrender.com/user.html" class="text-xs text-indigo-600 font-bold hover:underline">New Merchant? Register Here →</a>
+                        <a href="user.html" class="text-xs text-indigo-600 font-bold hover:underline">New Merchant? Register Here →</a>
                     </div>
                 </div>
 
@@ -115,7 +114,7 @@
 
         <main class="flex-grow p-6 md:p-8 overflow-y-auto no-print flex flex-col justify-between">
             <div class="flex-grow space-y-6">
-                
+
                 <!-- LOW STOCK BANNER -->
                 <div id="low-stock-alert-banner" class="hidden bg-rose-50 border border-rose-200 text-rose-800 p-4 rounded-xl flex items-center justify-between shadow-sm">
                     <div class="flex items-center space-x-3">
@@ -332,7 +331,7 @@
     </div>
 
     <script>
-    const API_URL = 'http://localhost:5000/api';
+    const API_URL = '/api';
 
     const POSApp = (function() {
         let activeUserObj = null;
@@ -417,10 +416,10 @@
                         alert(data.message || 'Invalid credentials or account not approved by Admin!');
                     }
                 } catch (err) {
-                    alert('Cannot connect to server! Make sure Node server is running.');
+                    alert('Cannot connect to server! Please try again.');
                 } finally {
                     btn.disabled = false;
-                    btn.innerText = 'Login to System';
+                    btn.innerText = 'Login Now';
                 }
             },
 
