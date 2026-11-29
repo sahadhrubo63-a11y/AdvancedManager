@@ -106,7 +106,6 @@
                 <button onclick="POSApp.switchTab('tab-statement')" id="btn-tab-statement" class="sidebar-btn w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-slate-800 transition"><span>📊</span> <span>Accounts & Statements</span></button>
                 <button onclick="POSApp.switchTab('tab-vouchers')" id="btn-tab-vouchers" class="sidebar-btn w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-slate-800 transition"><span>🧾</span> <span>Vouchers & Challan</span></button>
                 <button onclick="POSApp.switchTab('tab-profile')" id="btn-tab-profile" class="sidebar-btn w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-slate-800 transition"><span>👤</span> <span>Profile Settings</span></button>
-<button type="button" onclick="POSApp.switchTab('tab-profile')" id="btn-tab-profile" class="sidebar-btn w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-slate-800 transition"><span>👤</span> <span>Profile Settings</span></button>
 <button type="button" onclick="POSApp.switchTab('tab-documents')" id="btn-tab-documents" class="sidebar-btn w-full flex items-center justify-between px-4 py-3 rounded-lg text-sm font-medium hover:bg-slate-800 transition">
     <span class="flex items-center space-x-3"><span>📁</span> <span>Manage Documents</span></span>
     <span class="text-[10px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full">Upcoming</span>
@@ -498,30 +497,89 @@
     </div>
 
     <!-- PRINT AREA FOR POS BILL & VOUCHER -->
-    <div id="print-area" class="hidden">
-        <div class="text-center mb-3 flex flex-col items-center">
-            <h1 id="bill-shop-name" class="text-lg font-bold uppercase">SHOP NAME</h1>
+<!-- THERMAL E-BILL PRINT AREA -->
+<div id="print-area" class="hidden py-4">
+    <div id="thermal-receipt-box" class="thermal-paper">
+        <!-- Top Logo & Shop Header -->
+        <div class="flex flex-col items-center text-center">
+            <img id="bill-logo-img" src="" alt="Logo" class="w-11 h-11 rounded-full object-cover border border-slate-700 mb-1 hidden">
+            <div id="bill-logo-initial" class="w-11 h-11 rounded-full bg-slate-900 text-white font-bold flex items-center justify-center text-base mb-1">P</div>
+            <h1 id="bill-shop-name" class="text-sm font-bold uppercase tracking-wide">SHOP NAME</h1>
             <p id="bill-shop-address" class="text-[10px] text-slate-600"></p>
-            <div class="border-t border-b border-black py-0.5 my-1.5 font-bold text-sm w-full">** INVOICE **</div>
+            <p id="bill-shop-phone" class="text-[10px] text-slate-600"></p>
         </div>
-        <div class="text-[11px] mb-2 space-y-0.5">
-            <p><strong>Timestamp:</strong> <span id="bill-date"></span></p>
-            <div id="bill-payment-method-display"></div>
+
+        <div class="thermal-divider"></div>
+
+        <!-- Invoice ID & Date -->
+        <div class="text-[10px] space-y-0.5">
+            <div class="flex justify-between">
+                <span><strong>Invoice ID:</strong></span>
+                <span id="bill-invoice-id" class="font-bold"></span>
+            </div>
+            <div class="flex justify-between">
+                <span><strong>Date:</strong></span>
+                <span id="bill-date"></span>
+            </div>
         </div>
-        <table class="w-full text-[11px] border-b border-black mb-2">
-            <thead><tr class="border-b border-black font-bold"><th class="text-left">Item</th><th class="text-right">Qty</th><th class="text-right">Rate</th><th class="text-right">Total</th></tr></thead>
-            <tbody id="bill-items-body"></tbody>
+
+        <div class="thermal-divider"></div>
+
+        <!-- Items Table: Product Name, Quantity, Weight, Unit Price -->
+        <table class="w-full text-[10px] border-collapse">
+            <thead>
+                <tr class="border-b border-dashed border-slate-800 font-bold">
+                    <th class="text-left py-1">Product Name</th>
+                    <th class="text-center py-1">Qty</th>
+                    <th class="text-center py-1">Weight</th>
+                    <th class="text-right py-1">Unit Price</th>
+                </tr>
+            </thead>
+            <tbody id="bill-items-body" class="divide-y divide-dotted divide-slate-400"></tbody>
         </table>
-        <div class="text-[11px] text-right space-y-0.5 mb-3">
-            <div id="bill-total-price"></div>
-            <p>Paid: <span id="bill-paid-price">0.00</span> TK | Due: <span id="bill-due-price">0.00</span> TK</p>
+
+        <div class="thermal-divider"></div>
+
+        <!-- Totals Breakdown -->
+        <div class="text-[10px] space-y-1">
+            <div class="flex justify-between">
+                <span>Total item :</span>
+                <span id="bill-total-items" class="font-bold">0</span>
+            </div>
+            <div class="flex justify-between">
+                <span>Total discount :</span>
+                <span id="bill-total-discount" class="font-bold">0.00 TK</span>
+            </div>
+            <div class="flex justify-between">
+                <span>Total vat :</span>
+                <span id="bill-total-vat" class="font-bold">0.00 TK</span>
+            </div>
+            <div class="flex justify-between text-xs font-bold border-t border-dashed border-slate-800 pt-1">
+                <span>Grand Total :</span>
+                <span id="bill-grand-total">0.00 TK</span>
+            </div>
         </div>
-        <div class="text-center text-xs mt-4 no-print flex justify-center space-x-2">
-            <button onclick="window.print()" class="bg-indigo-600 text-white px-4 py-1.5 rounded font-bold">Print</button>
-            <button onclick="POSApp.closeInvoiceView()" class="bg-slate-300 px-4 py-1.5 rounded font-bold">Close</button>
+
+        <div class="thermal-divider"></div>
+
+        <!-- Payment, Amount Receive & Gift Item -->
+        <div class="text-[10px] space-y-1">
+            <div id="bill-payment-line" class="font-bold">Payment : cash</div>
+            <div id="bill-receive-line" class="font-bold">Amount Receive : Paid</div>
+            <div id="bill-gift-line" class="font-semibold">Gift Item : -</div>
         </div>
+
+        <div class="thermal-divider"></div>
+
+        <p class="text-center text-[9px] text-slate-600 mt-1">Thank you for shopping with us!</p>
     </div>
 
+    <!-- Action Buttons (Hidden on Print) -->
+    <div class="text-center text-xs mt-4 no-print flex justify-center gap-2">
+        <button type="button" onclick="window.print()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-1.5 rounded font-bold">Print / Save PDF</button>
+        <button type="button" onclick="POSApp.closeInvoiceView()" class="bg-slate-300 hover:bg-slate-400 text-slate-900 px-4 py-1.5 rounded font-bold">Close</button>
+    </div>
+</div>
     <!-- DYNAMIC VOUCHER & CHALLAN CREATE MODAL -->
     <div id="voucher-modal" class="hidden fixed inset-0 bg-black/65 z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
         <div class="bg-white rounded-2xl max-w-3xl w-full p-5 sm:p-6 space-y-5 shadow-2xl my-auto max-h-[92vh] overflow-y-auto">
@@ -1087,117 +1145,197 @@ switchTab: function(tabId) {
                 container.style.display = status === 'Unpaid' ? 'none' : 'block';
             },
 
-            addToCart: function() {
-                const idx = document.getElementById('bill-product-select').value;
-                const qty = parseFloat(document.getElementById('bill-qty-input').value);
-                if (idx === "" || isNaN(qty) || qty <= 0) { alert('Enter valid quantity!'); return; }
+      addToCart: function() {
+    const idx = document.getElementById('bill-product-select').value;
+    const qty = parseFloat(document.getElementById('bill-qty-input').value);
+    if (idx === "" || isNaN(qty) || qty <= 0) { alert('Enter valid quantity!'); return; }
 
-                const item = activeUserObj.inventory[idx];
-                if (qty > item.qty) { alert('Not enough stock!'); return; }
+    const item = activeUserObj.inventory[idx];
+    if (qty > item.qty) { alert('Not enough stock!'); return; }
 
-                const unitPrice = (item.sell - item.discount) * (1 + item.vat / 100);
-                cart.push({
-                    inventoryIndex: idx,
-                    name: item.name,
-                    qty,
-                    unit: item.unit,
-                    price: unitPrice,
-                    rawSell: item.sell,
-                    rawDiscount: item.discount,
-                    rawVat: item.vat,
-                    total: qty * unitPrice
-                });
+    const rawSubtotal = item.sell * qty;
+    const lineDiscount = (parseFloat(item.discount) || 0) * qty;
+    const taxableAmount = Math.max(0, rawSubtotal - lineDiscount);
+    const lineVat = taxableAmount * ((parseFloat(item.vat) || 0) / 100);
+    const lineTotal = taxableAmount + lineVat;
+    const weightText = (item.unit === 'Kg' || item.unit === 'gm') ? `${qty} ${item.unit}` : '-';
 
-                document.getElementById('bill-qty-input').value = '';
-                this.renderCart();
-            },
+    cart.push({
+        inventoryIndex: idx,
+        name: item.name,
+        qty,
+        unit: item.unit,
+        weight: weightText,
+        price: item.sell,
+        discountTotal: lineDiscount,
+        vatTotal: lineVat,
+        gift: item.gift || '',
+        buyPrice: parseFloat(item.buy) || 0,
+        total: lineTotal
+    });
 
-            renderCart: function() {
-                const tbody = document.getElementById('cart-table-body');
-                tbody.innerHTML = '';
-                let grandTotal = 0, totalQty = 0;
+    document.getElementById('bill-qty-input').value = '';
+    this.renderCart();
+},
 
-                cart.forEach((c, i) => {
-                    grandTotal += c.total;
-                    totalQty += c.qty;
-                    tbody.innerHTML += `
-                        <tr>
-                            <td class="p-4 font-bold">${c.name}</td>
-                            <td class="p-4">${c.qty} ${c.unit}</td>
-                            <td class="p-4">${c.rawSell} TK</td>
-                            <td class="p-4">-${c.rawDiscount} / +${c.rawVat}%</td>
-                            <td class="p-4 font-bold text-indigo-600">${c.total.toFixed(2)} TK</td>
-                            <td class="p-4 text-center"><button onclick="POSApp.removeFromCart(${i})" class="text-red-500">Remove</button></td>
-                        </tr>`;
-                });
+renderCart: function() {
+    const tbody = document.getElementById('cart-table-body');
+    tbody.innerHTML = '';
+    let grandTotal = 0, totalQty = 0, totalDiscount = 0, totalVat = 0;
 
-                document.getElementById('cart-item-count').innerText = `${cart.length} Items`;
-                document.getElementById('summary-items-qty').innerText = totalQty;
-                document.getElementById('summary-total').innerText = `${grandTotal.toFixed(2)} TK`;
-                document.getElementById('bill-paid-input').value = grandTotal.toFixed(2);
-            },
+    cart.forEach((c, i) => {
+        grandTotal += c.total;
+        totalQty += c.qty;
+        totalDiscount += (c.discountTotal || 0);
+        totalVat += (c.vatTotal || 0);
 
-            removeFromCart: function(i) {
-                cart.splice(i, 1);
-                this.renderCart();
-            },
+        tbody.innerHTML += `
+            <tr>
+                <td class="p-4 font-bold">${c.name}</td>
+                <td class="p-4">${c.qty} ${c.unit}</td>
+                <td class="p-4">${Number(c.price || 0).toFixed(2)} TK</td>
+                <td class="p-4">-${Number(c.discountTotal || 0).toFixed(2)} / +${Number(c.vatTotal || 0).toFixed(2)}</td>
+                <td class="p-4 font-bold text-indigo-600">${Number(c.total || 0).toFixed(2)} TK</td>
+                <td class="p-4 text-center"><button type="button" onclick="POSApp.removeFromCart(${i})" class="text-red-500">Remove</button></td>
+            </tr>`;
+    });
 
-            processFinalInvoice: async function() {
-                if (cart.length === 0) { alert('Cart is empty!'); return; }
-                const grandTotal = cart.reduce((s, c) => s + c.total, 0);
-                const status = document.getElementById('bill-receive-status').value;
-                const paid = status === 'Unpaid' ? 0 : (parseFloat(document.getElementById('bill-paid-input').value) || 0);
-                const due = Math.max(0, grandTotal - paid);
-                const paymentInfo = this.getSelectedPaymentInfo();
+    document.getElementById('cart-item-count').innerText = `${cart.length} Items`;
+    document.getElementById('summary-items-qty').innerText = totalQty;
+    if (document.getElementById('summary-discount')) {
+        document.getElementById('summary-discount').innerText = `${totalDiscount.toFixed(2)} TK`;
+    }
+    if (document.getElementById('summary-vat')) {
+        document.getElementById('summary-vat').innerText = `${totalVat.toFixed(2)} TK`;
+    }
+    document.getElementById('summary-total').innerText = `${grandTotal.toFixed(2)} TK`;
+    document.getElementById('bill-paid-input').value = grandTotal.toFixed(2);
+},
 
-                cart.forEach(c => {
-                    activeUserObj.inventory[c.inventoryIndex].qty -= c.qty;
-                });
+getThermalPaymentLabel: function() {
+    const payMethod = document.getElementById('bill-pay-method').value;
+    if (payMethod === 'Online Pay') {
+        const channel = document.getElementById('bill-online-method').value;
+        if (channel === 'Bkash') return 'Payment : Bkash';
+        if (channel === 'Nagad') return 'Payment : Nagad';
+        if (channel === 'Bangla Qr') return 'Payment : Bangla QR';
+        return `Payment : ${channel}`;
+    }
+    if (payMethod === 'Card') return 'Payment : cash';
+    return 'Payment : cash';
+},
 
-                const invoiceCode = 'INV-' + Date.now().toString().slice(-6) + '-' + Math.floor(10 + Math.random() * 89);
-                const itemsWithBuy = cart.map(c => {
-                    const invItem = (activeUserObj.inventory && activeUserObj.inventory[c.inventoryIndex]) || {};
-                    return {
-                        ...c,
-                        buyPrice: parseFloat(invItem.buy) || 0
-                    };
-                });
+processFinalInvoice: async function() {
+    if (!cart.length) {
+        alert('Cart is empty! Please add at least one product.');
+        return;
+    }
 
-                const tx = {
-                    invoiceCode,
-                    isoDate: new Date().toISOString().split('T')[0],
-                    timestamp: new Date().toLocaleString(),
-                    items: itemsWithBuy,
-                    grossTotal: grandTotal,
-                    paidAmount: paid,
-                    dueAmount: due,
-                    method: paymentInfo.label
-                };
+    const totalItems = cart.reduce((sum, c) => sum + (Number(c.qty) || 0), 0);
+    const totalDiscount = cart.reduce((sum, c) => sum + (Number(c.discountTotal) || 0), 0);
+    const totalVat = cart.reduce((sum, c) => sum + (Number(c.vatTotal) || 0), 0);
+    const grandTotal = cart.reduce((sum, c) => sum + (Number(c.total) || 0), 0);
 
-                if (!Array.isArray(activeUserObj.statements)) activeUserObj.statements = [];
-                activeUserObj.statements.push(tx);
-                await syncWithMongoDB();
+    const receiveStatus = document.getElementById('bill-receive-status').value;
+    const paidInputVal = parseFloat(document.getElementById('bill-paid-input').value);
+    const paid = receiveStatus === 'Unpaid' ? 0 : (isNaN(paidInputVal) ? grandTotal : paidInputVal);
+    const due = Math.max(0, grandTotal - paid);
 
-                document.getElementById('bill-date').innerText = tx.timestamp;
-                document.getElementById('bill-payment-method-display').innerHTML = `<p><strong>Invoice Code:</strong> ${tx.invoiceCode}</p>` + paymentInfo.invoiceHtml;
-                document.getElementById('bill-shop-name').innerText = activeUserObj.companyName;
-                document.getElementById('bill-shop-address').innerText = activeUserObj.address || activeUserObj.shopAddress || '';
-                document.getElementById('bill-items-body').innerHTML = tx.items.map(i => `<tr><td>${i.name}</td><td class="text-right">${i.qty}</td><td class="text-right">${i.price.toFixed(2)}</td><td class="text-right">${i.total.toFixed(2)}</td></tr>`).join('');
-                document.getElementById('bill-total-price').innerText = `Gross Total: ${tx.grossTotal.toFixed(2)} TK`;
-                document.getElementById('bill-paid-price').innerText = tx.paidAmount.toFixed(2);
-                document.getElementById('bill-due-price').innerText = tx.dueAmount.toFixed(2);
-                document.getElementById('print-area').classList.remove('hidden');
+    const paymentInfo = this.getSelectedPaymentInfo();
+    const thermalPaymentText = this.getThermalPaymentLabel();
+    const amountReceiveText = receiveStatus === 'Unpaid' ? 'Amount Receive : Unpaid' : 'Amount Receive : Paid';
 
-                cart = [];
-                this.renderCart();
-                this.renderInventory();
-                this.renderStatements();
-            },
+    const gifts = cart
+        .map(c => (c.gift || '').trim())
+        .filter(Boolean);
+    const giftItemText = gifts.length ? `Gift Item : ${gifts.join(', ')}` : 'Gift Item : -';
 
-            closeInvoiceView: function() {
-                document.getElementById('print-area').classList.add('hidden');
-            },
+    cart.forEach(c => {
+        const invItem = activeUserObj.inventory && activeUserObj.inventory[c.inventoryIndex];
+        if (invItem) {
+            invItem.qty = Math.max(0, (parseFloat(invItem.qty) || 0) - (parseFloat(c.qty) || 0));
+        }
+    });
 
+    const invoiceCode = 'INV-' + Date.now().toString().slice(-6) + '-' + Math.floor(10 + Math.random() * 89);
+    const tx = {
+        invoiceCode,
+        isoDate: new Date().toISOString().split('T')[0],
+        timestamp: new Date().toLocaleString(),
+        items: cart.map(c => ({ ...c })),
+        totalItems,
+        totalDiscount,
+        totalVat,
+        grossTotal: grandTotal,
+        paidAmount: paid,
+        dueAmount: due,
+        method: paymentInfo.label,
+        thermalPaymentText,
+        amountReceiveText,
+        giftItemText
+    };
+
+    if (!Array.isArray(activeUserObj.statements)) activeUserObj.statements = [];
+    activeUserObj.statements.push(tx);
+    await syncWithMongoDB();
+
+    this.populatePrintAreaFromTx(tx);
+    document.getElementById('print-area').classList.remove('hidden');
+
+    cart = [];
+    this.renderCart();
+    this.renderInventory();
+    this.renderStatements();
+
+    setTimeout(() => {
+        window.print();
+    }, 250);
+},
+
+populatePrintAreaFromTx: function(tx) {
+    const logoImg = document.getElementById('bill-logo-img');
+    const logoInitial = document.getElementById('bill-logo-initial');
+    const dpUrl = (activeUserObj && activeUserObj.dp) || '';
+    const shopName = (activeUserObj && activeUserObj.companyName) || 'SHOP NAME';
+
+    if (dpUrl) {
+        logoImg.src = dpUrl;
+        logoImg.classList.remove('hidden');
+        logoInitial.classList.add('hidden');
+    } else {
+        logoImg.classList.add('hidden');
+        logoInitial.classList.remove('hidden');
+        logoInitial.innerText = shopName.charAt(0).toUpperCase();
+    }
+
+    document.getElementById('bill-shop-name').innerText = shopName;
+    document.getElementById('bill-shop-address').innerText = (activeUserObj && (activeUserObj.address || activeUserObj.shopAddress)) || '';
+    document.getElementById('bill-shop-phone').innerText = (activeUserObj && (activeUserObj.helpline || activeUserObj.phone)) ? `Helpline: ${activeUserObj.helpline || activeUserObj.phone}` : '';
+
+    document.getElementById('bill-invoice-id').innerText = tx.invoiceCode || 'INV-000000';
+    document.getElementById('bill-date').innerText = tx.timestamp || '';
+
+    document.getElementById('bill-items-body').innerHTML = (tx.items || []).map(i => `
+        <tr>
+            <td class="py-1 pr-1">${i.name}</td>
+            <td class="py-1 px-1 text-center">${i.qty} ${i.unit || ''}</td>
+            <td class="py-1 px-1 text-center">${i.weight || '-'}</td>
+            <td class="py-1 pl-1 text-right">${Number(i.price || 0).toFixed(2)} TK</td>
+        </tr>`).join('');
+
+    const calcItems = (tx.items || []).reduce((s, i) => s + (Number(i.qty) || 0), 0);
+    const calcDiscount = (tx.items || []).reduce((s, i) => s + (Number(i.discountTotal) || 0), 0);
+    const calcVat = (tx.items || []).reduce((s, i) => s + (Number(i.vatTotal) || 0), 0);
+
+    document.getElementById('bill-total-items').innerText = tx.totalItems ?? calcItems;
+    document.getElementById('bill-total-discount').innerText = `${Number(tx.totalDiscount ?? calcDiscount).toFixed(2)} TK`;
+    document.getElementById('bill-total-vat').innerText = `${Number(tx.totalVat ?? calcVat).toFixed(2)} TK`;
+    document.getElementById('bill-grand-total').innerText = `${Number(tx.grossTotal || 0).toFixed(2)} TK`;
+
+    document.getElementById('bill-payment-line').innerText = tx.thermalPaymentText || 'Payment : cash';
+    document.getElementById('bill-receive-line').innerText = tx.amountReceiveText || (Number(tx.dueAmount || 0) > 0 ? 'Amount Receive : Unpaid' : 'Amount Receive : Paid');
+    document.getElementById('bill-gift-line').innerText = tx.giftItemText || 'Gift Item : -';
+}
             /* ACCOUNTS & STATEMENTS: 5 SUB-TABS, DAILY CASH, GRAPH, EXCEL & INVOICES */
             switchStatementSubTab: function(subTab) {
                 activeStatementSubTab = subTab;
