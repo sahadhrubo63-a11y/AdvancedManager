@@ -8,6 +8,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="style.css">
     <style>
         @media print { .no-print { display: none !important; } #print-area { display: block !important; width: 100%; position: absolute; top: 0; left: 0; background: white; z-index: 9999; } }
@@ -256,20 +257,162 @@
 
                 <!-- STATEMENT TAB -->
                 <div id="tab-statement" class="tab-content hidden space-y-6">
-                    <div class="flex justify-between items-center">
-                        <div><h1 class="text-2xl font-bold text-slate-900">Financial Ledger</h1></div>
-                        <button onclick="POSApp.handleDownloadCSV()" class="bg-emerald-600 text-white px-4 py-2.5 rounded-lg text-sm font-semibold">📥 Download CSV</button>
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                        <div>
+                            <h1 class="text-2xl font-bold text-slate-900">Accounts & Statements</h1>
+                            <p class="text-sm text-slate-500">Cash reports, profit/loss graphs, and searchable invoices</p>
+                        </div>
                     </div>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <div class="bg-white p-6 rounded-2xl border shadow-sm"><span class="text-xs text-slate-400 uppercase font-semibold">Total Revenue</span><h3 class="text-2xl font-bold" id="widget-total-sales">0.00 TK</h3></div>
-                        <div class="bg-white p-6 rounded-2xl border shadow-sm"><span class="text-xs text-slate-400 uppercase font-semibold">Cash Liquidated</span><h3 class="text-2xl font-bold text-emerald-600" id="widget-total-received">0.00 TK</h3></div>
-                        <div class="bg-white p-6 rounded-2xl border shadow-sm"><span class="text-xs text-slate-400 uppercase font-semibold">Receivable Due</span><h3 class="text-2xl font-bold text-rose-600" id="widget-total-due">0.00 TK</h3></div>
+
+                    <!-- 5 SUB-TABS: Daily Cash, Weekly Cash, Monthly Cash, Yearly Cash, Expenses -->
+                    <div class="bg-white p-2 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap gap-2">
+                        <button type="button" onclick="POSApp.switchStatementSubTab('daily')" id="subbtn-daily" class="stmt-subbtn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white transition">
+                            Daily Cash
+                        </button>
+                        <button type="button" onclick="POSApp.switchStatementSubTab('weekly')" id="subbtn-weekly" class="stmt-subbtn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                            Weekly Cash <span class="ml-1 text-[10px] bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded-full">Upcoming</span>
+                        </button>
+                        <button type="button" onclick="POSApp.switchStatementSubTab('monthly')" id="subbtn-monthly" class="stmt-subbtn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                            Monthly Cash <span class="ml-1 text-[10px] bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded-full">Upcoming</span>
+                        </button>
+                        <button type="button" onclick="POSApp.switchStatementSubTab('yearly')" id="subbtn-yearly" class="stmt-subbtn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                            Yearly Cash <span class="ml-1 text-[10px] bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded-full">Upcoming</span>
+                        </button>
+                        <button type="button" onclick="POSApp.switchStatementSubTab('expenses')" id="subbtn-expenses" class="stmt-subbtn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                            Expenses <span class="ml-1 text-[10px] bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded-full">Upcoming</span>
+                        </button>
                     </div>
-                    <div class="bg-white rounded-2xl border shadow-sm overflow-hidden">
-                        <table class="w-full text-left text-sm">
-                            <thead class="bg-slate-50 text-slate-500 uppercase text-xs"><tr><th class="p-4">Timestamp</th><th class="p-4">Gross Total</th><th class="p-4">Paid Amount</th><th class="p-4">Due</th><th class="p-4">Method</th></tr></thead>
-                            <tbody id="statement-table-body" class="divide-y"></tbody>
-                        </table>
+
+                    <!-- DAILY CASH SUB-VIEW -->
+                    <div id="stmt-view-daily" class="stmt-subview space-y-6">
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <label for="daily-cash-date" class="text-xs font-bold uppercase text-slate-600">Select Date:</label>
+                                <input type="date" id="daily-cash-date" onchange="POSApp.renderDailyCashReport()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold">
+                                <button type="button" onclick="POSApp.setTodayDailyCash()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3 py-2 rounded-lg transition">Today</button>
+                            </div>
+                            <button type="button" onclick="POSApp.downloadDailyCashExcel()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm transition">
+                                📥 Download Excel (.CSV)
+                            </button>
+                        </div>
+
+                        <!-- TOP SUMMARY: TOTAL SALE, PROFIT, LOSS -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                                <span class="text-xs text-slate-400 uppercase font-bold">Total Sale (Selected Day)</span>
+                                <h3 class="text-2xl font-extrabold text-indigo-600 mt-1" id="daily-total-sale">0.00 TK</h3>
+                            </div>
+                            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                                <span class="text-xs text-slate-400 uppercase font-bold">Total Profit</span>
+                                <h3 class="text-2xl font-extrabold text-emerald-600 mt-1" id="daily-total-profit">0.00 TK</h3>
+                            </div>
+                            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                                <span class="text-xs text-slate-400 uppercase font-bold">Total Loss</span>
+                                <h3 class="text-2xl font-extrabold text-rose-600 mt-1" id="daily-total-loss">0.00 TK</h3>
+                            </div>
+                        </div>
+
+                        <!-- PAYMENT METHOD BREAKDOWN: CASH, CARD, BKASH, NAGAD, BANGLA QR -->
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                            <h3 class="text-xs font-bold uppercase text-slate-600 tracking-wider">Payment Channel Transactions (Selected Day)</h3>
+                            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                    <span class="text-[11px] font-semibold text-slate-500 block">Cash</span>
+                                    <span class="text-base font-extrabold text-slate-900" id="daily-pay-cash">0.00 TK</span>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                    <span class="text-[11px] font-semibold text-slate-500 block">Card</span>
+                                    <span class="text-base font-extrabold text-slate-900" id="daily-pay-card">0.00 TK</span>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-pink-50/60 border border-pink-200">
+                                    <span class="text-[11px] font-semibold text-pink-700 block">Bkash</span>
+                                    <span class="text-base font-extrabold text-pink-700" id="daily-pay-bkash">0.00 TK</span>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-orange-50/60 border border-orange-200">
+                                    <span class="text-[11px] font-semibold text-orange-700 block">Nagad</span>
+                                    <span class="text-base font-extrabold text-orange-700" id="daily-pay-nagad">0.00 TK</span>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-teal-50/60 border border-teal-200">
+                                    <span class="text-[11px] font-semibold text-teal-700 block">Bangla QR</span>
+                                    <span class="text-base font-extrabold text-teal-700" id="daily-pay-banglaqr">0.00 TK</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PROFIT & LOSS GRAPH (LINE / PIE TOGGLE) -->
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
+                                <div>
+                                    <h3 class="font-bold text-slate-800 text-sm uppercase">Sales-Based Profit & Loss Graph</h3>
+                                    <p class="text-xs text-slate-500">Switch between Line Graph and Pie Graph</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" onclick="POSApp.setDailyGraphType('line')" id="btn-graph-line" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition">
+                                        Line Graph
+                                    </button>
+                                    <button type="button" onclick="POSApp.setDailyGraphType('pie')" id="btn-graph-pie" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                                        Pie Graph
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="relative h-72 w-full flex items-center justify-center">
+                                <canvas id="daily-profit-loss-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- UPCOMING SUB-VIEWS -->
+                    <div id="stmt-view-weekly" class="stmt-subview hidden bg-white p-10 rounded-2xl border border-slate-200 text-center space-y-2">
+                        <span class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">Upcoming Feature</span>
+                        <h3 class="text-lg font-bold text-slate-800">Weekly Cash Statement</h3>
+                        <p class="text-sm text-slate-500">এই সেকশনটি শীঘ্রই যুক্ত করা হবে।</p>
+                    </div>
+
+                    <div id="stmt-view-monthly" class="stmt-subview hidden bg-white p-10 rounded-2xl border border-slate-200 text-center space-y-2">
+                        <span class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">Upcoming Feature</span>
+                        <h3 class="text-lg font-bold text-slate-800">Monthly Cash Statement</h3>
+                        <p class="text-sm text-slate-500">এই সেকশনটি শীঘ্রই যুক্ত করা হবে।</p>
+                    </div>
+
+                    <div id="stmt-view-yearly" class="stmt-subview hidden bg-white p-10 rounded-2xl border border-slate-200 text-center space-y-2">
+                        <span class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">Upcoming Feature</span>
+                        <h3 class="text-lg font-bold text-slate-800">Yearly Cash Statement</h3>
+                        <p class="text-sm text-slate-500">এই সেকশনটি শীঘ্রই যুক্ত করা হবে।</p>
+                    </div>
+
+                    <div id="stmt-view-expenses" class="stmt-subview hidden bg-white p-10 rounded-2xl border border-slate-200 text-center space-y-2">
+                        <span class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">Upcoming Feature</span>
+                        <h3 class="text-lg font-bold text-slate-800">Expenses Tracker</h3>
+                        <p class="text-sm text-slate-500">এই সেকশনটি শীঘ্রই যুক্ত করা হবে।</p>
+                    </div>
+
+                    <!-- INVOICES SECTION (SEARCHABLE, PREVIEW & DOWNLOAD) -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="p-4 sm:p-5 bg-slate-50 border-b flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                            <div>
+                                <h3 class="font-bold text-slate-800 text-sm uppercase">Generated Invoices</h3>
+                                <p class="text-xs text-slate-500">Search by Invoice Code or reference number to preview & download</p>
+                            </div>
+                            <div class="flex items-center gap-2 w-full sm:w-80">
+                                <input type="text" id="invoice-search-input" oninput="POSApp.renderStatements()" placeholder="Search Invoice Code or Number..." class="w-full border border-slate-300 bg-white px-3.5 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm">
+                                <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
+                                    <tr>
+                                        <th class="p-4">Invoice Code</th>
+                                        <th class="p-4">Timestamp</th>
+                                        <th class="p-4">Gross Total</th>
+                                        <th class="p-4">Paid</th>
+                                        <th class="p-4">Due</th>
+                                        <th class="p-4">Method</th>
+                                        <th class="p-4 text-center">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="statement-table-body" class="divide-y divide-slate-100"></tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
 
@@ -624,6 +767,9 @@
         let cart = [];
         let activeVoucherType = 'Credit';
         let currentPreviewVoucher = null;
+        let activeStatementSubTab = 'daily';
+        let dailyGraphType = 'line';
+        let dailyChartInstance = null;
 
         async function syncWithMongoDB() {
             if (!activeUserObj) return;
@@ -775,6 +921,7 @@
 
                 this.switchTab('tab-pos');
                 this.toggleOnlinePayMethod();
+                this.setTodayDailyCash();
                 this.renderInventory();
                 this.renderStatements();
                 this.renderVouchersTable();
@@ -786,6 +933,9 @@
                 document.querySelectorAll('.sidebar-btn').forEach(b => b.classList.remove('bg-indigo-600', 'text-white'));
                 document.getElementById(tabId).classList.remove('hidden');
                 document.getElementById(`btn-${tabId}`).classList.add('bg-indigo-600', 'text-white');
+                if (tabId === 'tab-statement') {
+                    this.renderDailyCashReport();
+                }
             },
 
             saveProfileConfiguration: async function() {
@@ -814,6 +964,7 @@
                 }
 
                 const barcode = skuInput || "SKU" + Math.floor(10000 + Math.random() * 90000);
+                if (!Array.isArray(activeUserObj.inventory)) activeUserObj.inventory = [];
                 activeUserObj.inventory.push({ name, barcode, qty, unit, buy, sell, discount, vat, gift, minStock });
 
                 await syncWithMongoDB();
@@ -950,21 +1101,34 @@
                     activeUserObj.inventory[c.inventoryIndex].qty -= c.qty;
                 });
 
+                const invoiceCode = 'INV-' + Date.now().toString().slice(-6) + '-' + Math.floor(10 + Math.random() * 89);
+                const itemsWithBuy = cart.map(c => {
+                    const invItem = (activeUserObj.inventory && activeUserObj.inventory[c.inventoryIndex]) || {};
+                    return {
+                        ...c,
+                        buyPrice: parseFloat(invItem.buy) || 0
+                    };
+                });
+
                 const tx = {
+                    invoiceCode,
+                    isoDate: new Date().toISOString().split('T')[0],
                     timestamp: new Date().toLocaleString(),
-                    items: [...cart],
+                    items: itemsWithBuy,
                     grossTotal: grandTotal,
                     paidAmount: paid,
                     dueAmount: due,
                     method: paymentInfo.label
                 };
 
+                if (!Array.isArray(activeUserObj.statements)) activeUserObj.statements = [];
                 activeUserObj.statements.push(tx);
                 await syncWithMongoDB();
 
                 document.getElementById('bill-date').innerText = tx.timestamp;
-                document.getElementById('bill-payment-method-display').innerHTML = paymentInfo.invoiceHtml;
+                document.getElementById('bill-payment-method-display').innerHTML = `<p><strong>Invoice Code:</strong> ${tx.invoiceCode}</p>` + paymentInfo.invoiceHtml;
                 document.getElementById('bill-shop-name').innerText = activeUserObj.companyName;
+                document.getElementById('bill-shop-address').innerText = activeUserObj.address || activeUserObj.shopAddress || '';
                 document.getElementById('bill-items-body').innerHTML = tx.items.map(i => `<tr><td>${i.name}</td><td class="text-right">${i.qty}</td><td class="text-right">${i.price.toFixed(2)}</td><td class="text-right">${i.total.toFixed(2)}</td></tr>`).join('');
                 document.getElementById('bill-total-price').innerText = `Gross Total: ${tx.grossTotal.toFixed(2)} TK`;
                 document.getElementById('bill-paid-price').innerText = tx.paidAmount.toFixed(2);
@@ -981,21 +1145,331 @@
                 document.getElementById('print-area').classList.add('hidden');
             },
 
+            /* ACCOUNTS & STATEMENTS: 5 SUB-TABS, DAILY CASH, GRAPH, EXCEL & INVOICES */
+            switchStatementSubTab: function(subTab) {
+                activeStatementSubTab = subTab;
+                document.querySelectorAll('.stmt-subview').forEach(v => v.classList.add('hidden'));
+                document.querySelectorAll('.stmt-subbtn').forEach(b => {
+                    b.className = 'stmt-subbtn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+                });
+
+                const targetView = document.getElementById(`stmt-view-${subTab}`);
+                const targetBtn = document.getElementById(`subbtn-${subTab}`);
+                if (targetView) targetView.classList.remove('hidden');
+                if (targetBtn) targetBtn.className = 'stmt-subbtn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white transition';
+
+                if (subTab === 'daily') {
+                    this.renderDailyCashReport();
+                }
+            },
+
+            setTodayDailyCash: function() {
+                const dateInput = document.getElementById('daily-cash-date');
+                if (dateInput) {
+                    dateInput.value = new Date().toISOString().split('T')[0];
+                }
+                this.renderDailyCashReport();
+            },
+
+            setDailyGraphType: function(type) {
+                dailyGraphType = type;
+                const lineBtn = document.getElementById('btn-graph-line');
+                const pieBtn = document.getElementById('btn-graph-pie');
+
+                if (type === 'line') {
+                    lineBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition';
+                    pieBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+                } else {
+                    pieBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition';
+                    lineBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+                }
+                this.renderDailyCashReport();
+            },
+
+            getTransactionIsoDate: function(tx) {
+                if (tx.isoDate) return tx.isoDate;
+                const parsed = new Date(tx.timestamp);
+                if (!isNaN(parsed.getTime())) {
+                    return parsed.toISOString().split('T')[0];
+                }
+                return '';
+            },
+
+            computeDailyMetrics: function(selectedDate) {
+                const st = (activeUserObj && activeUserObj.statements) || [];
+                const dayTx = st.filter(tx => this.getTransactionIsoDate(tx) === selectedDate);
+
+                let totalSale = 0;
+                let totalProfit = 0;
+                let totalLoss = 0;
+
+                const paymentTotals = {
+                    Cash: 0,
+                    Card: 0,
+                    Bkash: 0,
+                    Nagad: 0,
+                    BanglaQR: 0
+                };
+
+                const seriesPoints = [];
+
+                dayTx.forEach((tx, idx) => {
+                    const sale = Number(tx.grossTotal) || 0;
+                    totalSale += sale;
+
+                    let txCost = 0;
+                    (tx.items || []).forEach(item => {
+                        const qty = Number(item.qty) || 0;
+                        const buy = Number(item.buyPrice) || 0;
+                        txCost += qty * buy;
+                    });
+
+                    const net = sale - txCost;
+                    const txProfit = net > 0 ? net : 0;
+                    const txLoss = net < 0 ? Math.abs(net) : 0;
+
+                    totalProfit += txProfit;
+                    totalLoss += txLoss;
+
+                    const methodStr = (tx.method || '').toLowerCase();
+                    const received = Number(tx.paidAmount) || 0;
+
+                    if (methodStr.includes('bkash')) {
+                        paymentTotals.Bkash += received;
+                    } else if (methodStr.includes('nagad')) {
+                        paymentTotals.Nagad += received;
+                    } else if (methodStr.includes('bangla')) {
+                        paymentTotals.BanglaQR += received;
+                    } else if (methodStr.includes('card')) {
+                        paymentTotals.Card += received;
+                    } else {
+                        paymentTotals.Cash += received;
+                    }
+
+                    seriesPoints.push({
+                        label: tx.invoiceCode || `#${idx + 1}`,
+                        sale,
+                        profit: txProfit,
+                        loss: txLoss
+                    });
+                });
+
+                return {
+                    totalSale,
+                    totalProfit,
+                    totalLoss,
+                    paymentTotals,
+                    seriesPoints,
+                    dayTx
+                };
+            },
+
+            renderDailyCashReport: function() {
+                const dateEl = document.getElementById('daily-cash-date');
+                if (!dateEl) return;
+                if (!dateEl.value) {
+                    dateEl.value = new Date().toISOString().split('T')[0];
+                }
+
+                const selectedDate = dateEl.value;
+                const m = this.computeDailyMetrics(selectedDate);
+
+                document.getElementById('daily-total-sale').innerText = `${m.totalSale.toFixed(2)} TK`;
+                document.getElementById('daily-total-profit').innerText = `${m.totalProfit.toFixed(2)} TK`;
+                document.getElementById('daily-total-loss').innerText = `${m.totalLoss.toFixed(2)} TK`;
+
+                document.getElementById('daily-pay-cash').innerText = `${m.paymentTotals.Cash.toFixed(2)} TK`;
+                document.getElementById('daily-pay-card').innerText = `${m.paymentTotals.Card.toFixed(2)} TK`;
+                document.getElementById('daily-pay-bkash').innerText = `${m.paymentTotals.Bkash.toFixed(2)} TK`;
+                document.getElementById('daily-pay-nagad').innerText = `${m.paymentTotals.Nagad.toFixed(2)} TK`;
+                document.getElementById('daily-pay-banglaqr').innerText = `${m.paymentTotals.BanglaQR.toFixed(2)} TK`;
+
+                this.renderDailyProfitLossChart(m);
+            },
+
+            renderDailyProfitLossChart: function(metrics) {
+                const canvas = document.getElementById('daily-profit-loss-chart');
+                if (!canvas || typeof Chart === 'undefined') return;
+
+                if (dailyChartInstance) {
+                    dailyChartInstance.destroy();
+                }
+
+                if (dailyGraphType === 'pie') {
+                    dailyChartInstance = new Chart(canvas, {
+                        type: 'pie',
+                        data: {
+                            labels: ['Total Sale', 'Profit', 'Loss'],
+                            datasets: [{
+                                data: [metrics.totalSale, metrics.totalProfit, metrics.totalLoss],
+                                backgroundColor: ['#4f46e5', '#10b981', '#e11d48']
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false
+                        }
+                    });
+                } else {
+                    const labels = metrics.seriesPoints.length
+                        ? metrics.seriesPoints.map(p => p.label)
+                        : ['No Sales'];
+                    const profitData = metrics.seriesPoints.length
+                        ? metrics.seriesPoints.map(p => p.profit)
+                        : [0];
+                    const lossData = metrics.seriesPoints.length
+                        ? metrics.seriesPoints.map(p => p.loss)
+                        : [0];
+
+                    dailyChartInstance = new Chart(canvas, {
+                        type: 'line',
+                        data: {
+                            labels,
+                            datasets: [
+                                {
+                                    label: 'Profit (TK)',
+                                    data: profitData,
+                                    borderColor: '#10b981',
+                                    backgroundColor: 'rgba(16, 185, 129, 0.15)',
+                                    tension: 0.3,
+                                    fill: true
+                                },
+                                {
+                                    label: 'Loss (TK)',
+                                    data: lossData,
+                                    borderColor: '#e11d48',
+                                    backgroundColor: 'rgba(225, 29, 72, 0.15)',
+                                    tension: 0.3,
+                                    fill: true
+                                }
+                            ]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            scales: {
+                                y: { beginAtZero: true }
+                            }
+                        }
+                    });
+                }
+            },
+
+            downloadDailyCashExcel: function() {
+                const selectedDate = document.getElementById('daily-cash-date').value || new Date().toISOString().split('T')[0];
+                const m = this.computeDailyMetrics(selectedDate);
+
+                const rows = [
+                    ['Date', selectedDate],
+                    ['Total Sale (TK)', m.totalSale.toFixed(2)],
+                    ['Total Profit (TK)', m.totalProfit.toFixed(2)],
+                    ['Total Loss (TK)', m.totalLoss.toFixed(2)],
+                    ['Cash (TK)', m.paymentTotals.Cash.toFixed(2)],
+                    ['Card (TK)', m.paymentTotals.Card.toFixed(2)],
+                    ['Bkash (TK)', m.paymentTotals.Bkash.toFixed(2)],
+                    ['Nagad (TK)', m.paymentTotals.Nagad.toFixed(2)],
+                    ['Bangla QR (TK)', m.paymentTotals.BanglaQR.toFixed(2)]
+                ];
+
+                const csvContent = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+                const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `Daily_Cash_${selectedDate}.csv`;
+                link.click();
+                URL.revokeObjectURL(url);
+            },
+
             renderStatements: function() {
-                const st = activeUserObj.statements || [];
+                const st = (activeUserObj && activeUserObj.statements) || [];
+                const searchInput = document.getElementById('invoice-search-input');
+                const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+
+                const filtered = st
+                    .map((tx, originalIndex) => ({ tx, originalIndex }))
+                    .filter(({ tx }) => {
+                        if (!query) return true;
+                        const code = String(tx.invoiceCode || '').toLowerCase();
+                        const ts = String(tx.timestamp || '').toLowerCase();
+                        const method = String(tx.method || '').toLowerCase();
+                        return code.includes(query) || ts.includes(query) || method.includes(query);
+                    });
+
                 const tbody = document.getElementById('statement-table-body');
-                let sales = 0, received = 0, due = 0;
+                if (!tbody) return;
 
-                tbody.innerHTML = st.map(s => {
-                    sales += s.grossTotal;
-                    received += s.paidAmount;
-                    due += s.dueAmount;
-                    return `<tr><td class="p-4 text-xs">${s.timestamp}</td><td class="p-4 font-bold">${s.grossTotal.toFixed(2)} TK</td><td class="p-4 text-emerald-600">${s.paidAmount.toFixed(2)} TK</td><td class="p-4 text-rose-600">${s.dueAmount.toFixed(2)} TK</td><td class="p-4">${s.method}</td></tr>`;
-                }).join('');
+                if (!filtered.length) {
+                    tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400">No matching invoice found.</td></tr>`;
+                } else {
+                    tbody.innerHTML = filtered.map(({ tx, originalIndex }) => {
+                        const code = tx.invoiceCode || `INV-${originalIndex + 1}`;
+                        return `
+                            <tr>
+                                <td class="p-4 font-mono font-bold text-indigo-700">${code}</td>
+                                <td class="p-4 text-xs">${tx.timestamp || '-'}</td>
+                                <td class="p-4 font-bold">${Number(tx.grossTotal || 0).toFixed(2)} TK</td>
+                                <td class="p-4 text-emerald-600 font-semibold">${Number(tx.paidAmount || 0).toFixed(2)} TK</td>
+                                <td class="p-4 text-rose-600 font-semibold">${Number(tx.dueAmount || 0).toFixed(2)} TK</td>
+                                <td class="p-4">${tx.method || '-'}</td>
+                                <td class="p-4 text-center space-x-2">
+                                    <button type="button" onclick="POSApp.previewInvoiceByIndex(${originalIndex})" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1 rounded text-xs font-bold">Preview</button>
+                                    <button type="button" onclick="POSApp.downloadInvoiceByIndex(${originalIndex})" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1 rounded text-xs font-bold">Download</button>
+                                </td>
+                            </tr>`;
+                    }).join('');
+                }
 
-                document.getElementById('widget-total-sales').innerText = `${sales.toFixed(2)} TK`;
-                document.getElementById('widget-total-received').innerText = `${received.toFixed(2)} TK`;
-                document.getElementById('widget-total-due').innerText = `${due.toFixed(2)} TK`;
+                this.renderDailyCashReport();
+            },
+
+            populatePrintAreaFromTx: function(tx) {
+                const code = tx.invoiceCode || 'INVOICE';
+                document.getElementById('bill-date').innerText = tx.timestamp || '';
+                document.getElementById('bill-payment-method-display').innerHTML = `<p><strong>Invoice Code:</strong> ${code}</p><p><strong>Payment Method:</strong> ${tx.method || '-'}</p>`;
+                document.getElementById('bill-shop-name').innerText = (activeUserObj && activeUserObj.companyName) || 'SHOP NAME';
+                document.getElementById('bill-shop-address').innerText = (activeUserObj && (activeUserObj.address || activeUserObj.shopAddress)) || '';
+                document.getElementById('bill-items-body').innerHTML = (tx.items || []).map(i => `
+                    <tr>
+                        <td>${i.name}</td>
+                        <td class="text-right">${i.qty}</td>
+                        <td class="text-right">${Number(i.price || 0).toFixed(2)}</td>
+                        <td class="text-right">${Number(i.total || 0).toFixed(2)}</td>
+                    </tr>`).join('');
+                document.getElementById('bill-total-price').innerText = `Gross Total: ${Number(tx.grossTotal || 0).toFixed(2)} TK`;
+                document.getElementById('bill-paid-price').innerText = Number(tx.paidAmount || 0).toFixed(2);
+                document.getElementById('bill-due-price').innerText = Number(tx.dueAmount || 0).toFixed(2);
+            },
+
+            previewInvoiceByIndex: function(index) {
+                const tx = (activeUserObj && activeUserObj.statements && activeUserObj.statements[index]);
+                if (!tx) return;
+                this.populatePrintAreaFromTx(tx);
+                document.getElementById('print-area').classList.remove('hidden');
+            },
+
+            downloadInvoiceByIndex: function(index) {
+                const tx = (activeUserObj && activeUserObj.statements && activeUserObj.statements[index]);
+                if (!tx) return;
+                this.populatePrintAreaFromTx(tx);
+                const printArea = document.getElementById('print-area');
+                const filename = `${tx.invoiceCode || 'Invoice'}.pdf`;
+
+                if (typeof html2pdf !== 'undefined') {
+                    printArea.classList.remove('hidden');
+                    html2pdf().set({
+                        margin: 0.2,
+                        filename,
+                        image: { type: 'jpeg', quality: 0.98 },
+                        html2canvas: { scale: 2, useCORS: true },
+                        jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+                    }).from(printArea).save().then(() => {
+                        printArea.classList.add('hidden');
+                    });
+                } else {
+                    printArea.classList.remove('hidden');
+                    window.print();
+                }
             },
 
             /* VOUCHERS & CHALLAN METHODS */
