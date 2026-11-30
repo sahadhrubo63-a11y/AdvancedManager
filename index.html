@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AdvancedManager</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -28,19 +28,200 @@
                 padding: 10px;
             }
         }
-        body { font-family: 'Inter', sans-serif; }
+        body { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
         .font-mono-receipt { font-family: 'Space Mono', monospace; }
-        @keyframes printOut {
-            0% { max-height: 0px; opacity: 0; transform: translateY(-20px) scale(0.95); }
-            10% { opacity: 1; }
-            100% { max-height: 650px; opacity: 1; transform: translateY(0) scale(1); }
+
+        /* Splash Loader Animations */
+        @keyframes logoFadeUp {
+            0% { opacity: 0; transform: translateY(10px) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
         }
-        .animate-printer-paper { animation: printOut 2.8s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
-        @keyframes pulseGlow {
-            0%, 100% { opacity: 0.3; transform: scale(0.98); }
-            50% { opacity: 0.8; transform: scale(1.02); }
+        @keyframes volumePhaseLoad {
+            0% { width: 4%; opacity: 0.75; }
+            25% { width: 34%; opacity: 1; }
+            55% { width: 68%; opacity: 0.95; }
+            85% { width: 92%; opacity: 1; }
+            100% { width: 100%; opacity: 1; }
         }
-        .animate-glow { animation: pulseGlow 2s infinite ease-in-out; }
+        .animate-logo-reveal {
+            animation: logoFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .volume-phase-track {
+            width: 320px;
+            max-width: 82vw;
+            height: 22px;
+            background: #002147;
+            border-radius: 9999px;
+            padding: 3px 4px;
+            box-shadow: 0 4px 14px rgba(0, 33, 71, 0.14);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+        .volume-phase-bar {
+            height: 100%;
+            width: 4%;
+            background: #ffffff;
+            border-radius: 9999px;
+            animation: volumePhaseLoad 1.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Diagonal Split-Screen & POS Backdrop */
+        .pos-login-left-bg {
+            background:
+                radial-gradient(circle at 18% 22%, rgba(56, 189, 248, 0.24) 0%, transparent 45%),
+                radial-gradient(circle at 75% 18%, rgba(59, 130, 246, 0.32) 0%, transparent 50%),
+                radial-gradient(circle at 46% 88%, rgba(37, 99, 235, 0.55) 0%, transparent 58%),
+                linear-gradient(150deg, #021336 0%, #072d73 48%, #0e4bc2 100%);
+        }
+        .retail-shelf-grid {
+            background-image:
+                linear-gradient(90deg, rgba(147, 197, 253, 0.06) 1px, transparent 1px),
+                linear-gradient(0deg, rgba(147, 197, 253, 0.05) 1px, transparent 1px);
+            background-size: 64px 64px;
+        }
+        @media (min-width: 1024px) {
+            .diagonal-right-panel {
+                clip-path: polygon(16% 0, 100% 0, 100% 100%, 0% 100%);
+            }
+            .diagonal-accent-border {
+                clip-path: polygon(15.2% 0, 16.5% 0, 0.5% 100%, -0.8% 100%);
+                background: linear-gradient(180deg, #38bdf8 0%, #2563eb 52%, #1d4ed8 100%);
+            }
+        }
+
+        /* Subtle Blurred Retail Store Shelf Atmosphere */
+        .retail-aisle-backdrop {
+            background-image:
+                radial-gradient(ellipse 18% 45% at 12% 38%, rgba(56, 189, 248, 0.14), transparent 70%),
+                radial-gradient(ellipse 22% 55% at 28% 58%, rgba(30, 64, 175, 0.28), transparent 75%),
+                linear-gradient(90deg,
+                    rgba(147, 197, 253, 0.05) 0px, rgba(147, 197, 253, 0.05) 38px,
+                    transparent 38px, transparent 74px,
+                    rgba(59, 130, 246, 0.06) 74px, rgba(59, 130, 246, 0.06) 118px,
+                    transparent 118px, transparent 154px),
+                linear-gradient(180deg,
+                    transparent 0px, transparent 58px,
+                    rgba(191, 219, 254, 0.05) 58px, rgba(191, 219, 254, 0.05) 62px,
+                    transparent 62px, transparent 124px);
+            filter: blur(2px);
+        }
+
+        /* Floating POS & Inventory Background Icons */
+        @keyframes posIconFloat {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            50% { transform: translateY(-9px) translateX(3px); }
+        }
+        @keyframes posIconFloatAlt {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            50% { transform: translateY(8px) translateX(-4px); }
+        }
+        .pos-float-tile {
+            background: linear-gradient(145deg, rgba(59, 130, 246, 0.24), rgba(15, 23, 42, 0.24));
+            border: 1px solid rgba(147, 197, 253, 0.34);
+            box-shadow: 0 8px 28px rgba(3, 19, 54, 0.36), 0 0 18px rgba(59, 130, 246, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(6px);
+        }
+        .animate-float-slow { animation: posIconFloat 6.5s ease-in-out infinite; }
+        .animate-float-alt { animation: posIconFloatAlt 7.5s ease-in-out infinite; }
+
+        /* Thermal Receipt Printer Upward Printing Animation */
+        @keyframes thermalPrintUp {
+            0% {
+                transform: translateY(105%) scaleY(0.96);
+                opacity: 0;
+            }
+            8% {
+                transform: translateY(94%) scaleY(0.98);
+                opacity: 1;
+            }
+            28% {
+                transform: translateY(64%) scaleY(1);
+                opacity: 1;
+            }
+            40% {
+                transform: translateY(60%) scaleY(1);
+                opacity: 1;
+            }
+            64% {
+                transform: translateY(28%) scaleY(1);
+                opacity: 1;
+            }
+            75% {
+                transform: translateY(24%) scaleY(1);
+                opacity: 1;
+            }
+            92% {
+                transform: translateY(3%) scaleY(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(0%) scaleY(1);
+                opacity: 1;
+            }
+        }
+        @keyframes receiptFormReveal {
+            0% { opacity: 0.15; filter: blur(1px); }
+            65% { opacity: 0.78; filter: blur(0px); }
+            100% { opacity: 1; filter: blur(0px); }
+        }
+        @keyframes ledBreath {
+            0%, 100% { opacity: 0.82; box-shadow: 0 0 12px #3b82f6, 0 0 26px rgba(59, 130, 246, 0.75); }
+            50% { opacity: 1; box-shadow: 0 0 18px #60a5fa, 0 0 38px rgba(56, 189, 248, 0.95); }
+        }
+        .receipt-ready-hidden {
+            transform: translateY(105%);
+            opacity: 0;
+        }
+        .animate-printer-paper {
+            animation: thermalPrintUp 1.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            transform-origin: bottom center;
+            will-change: transform, opacity;
+        }
+        .animate-printer-paper .receipt-inner-content {
+            animation: receiptFormReveal 1.95s ease-out forwards;
+        }
+        .printer-led-bar {
+            animation: ledBreath 2.4s ease-in-out infinite;
+        }
+        .receipt-paper-surface {
+            background: linear-gradient(180deg, #ffffff 0%, #fcfcfd 72%, #f1f5f9 94%, #e2e8f0 100%);
+            box-shadow:
+                0 -4px 18px rgba(2, 19, 54, 0.2),
+                0 14px 30px rgba(2, 19, 54, 0.35),
+                inset 1px 0 0 rgba(255, 255, 255, 0.9),
+                inset -1px 0 0 rgba(148, 163, 184, 0.25),
+                inset 0 -18px 20px -12px rgba(15, 23, 42, 0.3);
+        }
+        .receipt-dashed-line {
+            border-top: 1.5px dashed rgba(100, 116, 139, 0.55);
+        }
+        .printer-front-deck {
+            background: linear-gradient(180deg, #2d3444 0%, #1b202b 26%, #11151d 68%, #090b10 100%);
+            box-shadow:
+                0 22px 48px rgba(2, 10, 28, 0.75),
+                inset 0 1.5px 0 rgba(255, 255, 255, 0.2),
+                inset 0 -6px 14px rgba(0, 0, 0, 0.75);
+        }
+        .printer-slot-well {
+            background: linear-gradient(180deg, #030407 0%, #0d1118 100%);
+            box-shadow: inset 0 8px 14px rgba(0, 0, 0, 0.95), 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .animate-float-slow,
+            .animate-float-alt,
+            .printer-led-bar {
+                animation: none !important;
+            }
+            .animate-printer-paper {
+                animation-duration: 0.01ms !important;
+            }
+            .animate-printer-paper .receipt-inner-content {
+                animation-duration: 0.01ms !important;
+            }
+        }
+
         .thermal-paper {
             width: 300px;
             max-width: 100%;
@@ -59,72 +240,297 @@
         }
     </style>
 </head>
-<body class="bg-slate-950 text-slate-800 flex flex-col min-h-screen antialiased selection:bg-indigo-500 selection:text-white overflow-x-hidden">
+<body class="bg-white text-slate-800 flex flex-col min-h-screen antialiased selection:bg-blue-600 selection:text-white overflow-x-hidden">
 
     <!-- SPLASH LOADER -->
-    <div id="advancedmanager-loader" class="fixed inset-0 z-50 bg-slate-950 flex flex-col items-center justify-center transition-opacity duration-700">
-        <div class="relative flex flex-col items-center">
-            <div class="absolute w-40 h-40 bg-indigo-600/30 rounded-full blur-3xl animate-glow"></div>
-            <div class="relative w-24 h-24 mb-6">
-                <div class="absolute inset-0 rounded-full border-4 border-indigo-500/20"></div>
-                <div class="absolute inset-0 rounded-full border-4 border-indigo-500 border-t-transparent animate-spin"></div>
-                <div class="absolute inset-2 rounded-full border-4 border-emerald-400 border-b-transparent animate-spin" style="animation-duration: 1.5s; animation-direction: reverse;"></div>
-                <div class="absolute inset-0 flex items-center justify-center font-bold text-indigo-400 text-xl tracking-tighter">POS</div>
+    <div id="advancedmanager-loader" class="fixed inset-0 z-50 bg-white flex flex-col items-center justify-center transition-opacity duration-700">
+        <div class="flex flex-col items-center justify-center px-6 animate-logo-reveal">
+            <!-- AdvancedManager Brand Logo -->
+            <div class="mb-6 flex items-center justify-center">
+                <svg viewBox="0 0 540 135" class="w-[310px] sm:w-[400px] h-auto select-none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AdvancedManager - Smarter Business. Greater Control.">
+                    <!-- Stylized A Icon -->
+                    <path d="M12 115 L52 24 C55 18 60 15 67 15 L77 15 C84 15 89 18 92 24 L98 38 L78 48 L67 27 L32 95 Z" fill="#002147"/>
+                    <path d="M84 52 L114 115 L93 115 L70 67 Z" fill="#0070f3"/>
+                    <path d="M52 86 L86 96 L42 96 Z" fill="#002147"/>
+                    <!-- Dynamic Swoosh -->
+                    <path d="M8 115 C36 74 74 52 118 42 C82 57 52 80 31 115 Z" fill="#0070f3"/>
+                    <!-- Pixel Squares -->
+                    <rect x="86" y="18" width="12" height="12" rx="1.5" fill="#0070f3"/>
+                    <rect x="103" y="12" width="8" height="8" rx="1" fill="#0070f3"/>
+                    <rect x="102" y="25" width="7" height="7" rx="1" fill="#0070f3"/>
+                    <rect x="113" y="20" width="5" height="5" rx="1" fill="#0070f3"/>
+                    <!-- Vertical Divider -->
+                    <line x1="128" y1="22" x2="128" y2="116" stroke="#002147" stroke-width="2.5" stroke-linecap="round"/>
+                    <!-- Brand Name -->
+                    <text x="142" y="75" font-family="Inter, sans-serif" font-size="40" font-weight="800" letter-spacing="-0.8">
+                        <tspan fill="#002147">Advanced</tspan><tspan fill="#0070f3">Manager</tspan>
+                    </text>
+                    <!-- Tagline -->
+                    <line x1="144" y1="98" x2="168" y2="98" stroke="#002147" stroke-width="1.8"/>
+                    <text x="176" y="103" font-family="Inter, sans-serif" font-size="14.5" font-style="italic" font-weight="500">
+                        <tspan fill="#002147">Smarter Business. </tspan><tspan fill="#0070f3" font-weight="600">Greater Control.</tspan>
+                    </text>
+                    <line x1="432" y1="98" x2="456" y2="98" stroke="#002147" stroke-width="1.8"/>
+                </svg>
             </div>
-            <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-wider flex items-center gap-2">Advanced<span class="text-indigo-500">Manager</span></h1>
-            <p class="text-xs text-slate-400 mt-2 font-mono tracking-widest uppercase flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Connecting to MongoDB Cloud...
-            </p>
+
+            <!-- Volume Phase Progress Bar -->
+            <div class="volume-phase-track" role="progressbar" aria-label="Loading AdvancedManager">
+                <div class="volume-phase-bar"></div>
+            </div>
         </div>
     </div>
 
-    <!-- AUTHENTICATION CONTAINER -->
-    <div id="auth-container" class="flex-grow flex items-center justify-center p-4 relative min-h-screen bg-slate-950">
-        <div id="printer-wrapper" class="hidden flex-col items-center w-full max-w-md my-auto py-8">
-            <div class="w-full bg-slate-900 border-2 border-slate-800 rounded-t-2xl p-4 shadow-2xl relative z-20 flex flex-col items-center">
-                <div class="w-full flex justify-between items-center mb-2 px-2">
-                    <div class="flex items-center space-x-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                        <span class="text-[10px] font-mono text-emerald-400 tracking-wider font-bold">PowerOn</span>
-                    </div>
-                    <span class="text-[10px] font-mono text-slate-400 font-semibold">ADVANCED PRINTER</span>
+    <!-- AUTHENTICATION CONTAINER (DIAGONAL SPLIT-SCREEN + THERMAL PRINTER LOGIN) -->
+    <div id="auth-container" class="flex-grow relative min-h-screen w-full flex flex-col lg:flex-row overflow-hidden pos-login-left-bg">
+
+        <!-- LEFT SECTION: RETAIL / POS BACKDROP + FLOATING ICONS + ANIMATED THERMAL PRINTER -->
+        <section class="relative w-full lg:w-[56%] flex flex-col justify-end items-center pt-16 sm:pt-20 pb-0 px-4 sm:px-8 lg:pl-8 lg:pr-16 overflow-hidden min-h-[700px] lg:min-h-screen">
+            <!-- Soft Blurred Retail Shelf Atmosphere & Concentric Blue Glow Arcs -->
+            <div class="absolute inset-0 retail-aisle-backdrop pointer-events-none opacity-85"></div>
+            <div class="absolute inset-0 retail-shelf-grid pointer-events-none opacity-45"></div>
+            <div class="absolute -bottom-36 left-1/2 -translate-x-1/2 w-[760px] h-[380px] rounded-full border border-sky-300/20 bg-blue-500/15 blur-xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 left-1/2 -translate-x-1/2 w-[580px] h-[270px] rounded-full border border-sky-300/25 pointer-events-none"></div>
+            <div class="absolute -bottom-16 left-1/2 -translate-x-1/2 w-[460px] h-[200px] rounded-full border border-blue-200/20 pointer-events-none"></div>
+
+            <!-- Floating POS & Inventory Outline Icons -->
+            <div aria-hidden="true" class="pointer-events-none select-none">
+                <!-- Shopping Cart -->
+                <div class="pos-float-tile animate-float-slow absolute top-5 left-4 sm:top-8 sm:left-10 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center text-sky-100/85">
+                    <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/>
+                    </svg>
                 </div>
-                <div class="w-full h-3 bg-slate-950 rounded-full border border-slate-800 shadow-inner"></div>
+
+                <!-- Inventory / Product Box -->
+                <div class="pos-float-tile animate-float-alt absolute top-4 left-[26%] sm:top-5 sm:left-[28%] w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center text-sky-100/80" style="animation-delay: 0.6s;">
+                    <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/>
+                    </svg>
+                </div>
+
+                <!-- Sales Analytics -->
+                <div class="pos-float-tile animate-float-slow absolute top-7 right-[26%] sm:top-8 sm:right-[30%] w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center text-sky-100/85" style="animation-delay: 1.2s;">
+                    <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/>
+                    </svg>
+                </div>
+
+                <!-- Stock Management / Checklist -->
+                <div class="pos-float-tile animate-float-alt hidden sm:flex absolute top-14 right-8 lg:right-24 w-13 h-13 rounded-2xl items-center justify-center text-sky-100/80" style="animation-delay: 1.8s;">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z"/>
+                    </svg>
+                </div>
+
+                <!-- Barcode Scanner -->
+                <div class="pos-float-tile animate-float-alt hidden md:flex absolute top-[34%] left-5 w-12 h-12 rounded-2xl items-center justify-center text-sky-100/75" style="animation-delay: 0.9s;">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 6.75h.75v.75h-.75v-.75zM6.75 16.5h.75v.75h-.75v-.75zM16.5 6.75h.75v.75h-.75v-.75zM13.5 13.5h.75v.75h-.75v-.75zM13.5 19.5h.75v.75h-.75v-.75zM19.5 13.5h.75v.75h-.75v-.75zM19.5 19.5h.75v.75h-.75v-.75zM16.5 16.5h.75v.75h-.75v-.75z"/>
+                    </svg>
+                </div>
+
+                <!-- Business Reports & Billing System -->
+                <div class="pos-float-tile animate-float-slow hidden md:flex absolute top-[44%] right-8 lg:right-20 w-12 h-12 rounded-2xl items-center justify-center text-sky-100/75" style="animation-delay: 2.1s;">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
+                    </svg>
+                </div>
             </div>
 
-            <div id="printable-login-paper" class="w-[94%] bg-white text-slate-900 shadow-2xl rounded-b-2xl overflow-hidden border-x border-b border-slate-300 font-mono-receipt relative z-10">
-                <div class="p-6 pb-4 text-center border-b border-dashed border-slate-400 bg-slate-50">
-                    <div class="inline-block bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase mb-2">AdvancedManager</div>
-                    <h2 class="text-2xl font-bold text-slate-900 tracking-tight font-sans">Welcome Manager</h2>
-                    <p class="text-xs text-slate-500 mt-1 font-sans">Sign In</p>
-                    <div class="text-[10px] text-slate-400 mt-2">====================================</div>
-                </div>
-
-                <div id="login-card" class="p-6 sm:p-8 space-y-4 font-sans">
-                    <form onsubmit="event.preventDefault(); POSApp.handleLogin();" class="space-y-4">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Username</label>
-                            <input type="text" id="login-username" required class="w-full border border-slate-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm bg-slate-50" placeholder="Enter assigned username">
+            <!-- REALISTIC THERMAL PRINTER + EMERGING POS BILL PAPER LOGIN STAGE -->
+            <div id="printer-wrapper" class="hidden flex-col items-center w-full max-w-[490px] relative z-20 mt-auto">
+                <!-- Masked Paper Chute: Bill Emerges Upward Directly From Inside Printer Slot (Zero Top Bar) -->
+                <div class="w-full max-w-[412px] mx-auto px-1.5 pt-3 overflow-hidden relative z-20 -mb-4">
+                    <div id="printable-login-paper" class="receipt-ready-hidden receipt-paper-surface w-full text-slate-900 relative">
+                        <!-- Clean Serrated Thermal Receipt Top Edge -->
+                        <div class="w-full h-2.5 overflow-hidden leading-none select-none">
+                            <svg viewBox="0 0 340 10" preserveAspectRatio="none" class="w-full h-2.5 block">
+                                <polygon fill="#ffffff" points="0,10 5,1 10,10 15,1 20,10 25,1 30,10 35,1 40,10 45,1 50,10 55,1 60,10 65,1 70,10 75,1 80,10 85,1 90,10 95,1 100,10 105,1 110,10 115,1 120,10 125,1 130,10 135,1 140,10 145,1 150,10 155,1 160,10 165,1 170,10 175,1 180,10 185,1 190,10 195,1 200,10 205,1 210,10 215,1 220,10 225,1 230,10 235,1 240,10 245,1 250,10 255,1 260,10 265,1 270,10 275,1 280,10 285,1 290,10 295,1 300,10 305,1 310,10 315,1 320,10 325,1 330,10 335,1 340,10"/>
+                            </svg>
                         </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Password</label>
-                            <div class="relative">
-                                <input type="password" id="login-password" required class="w-full border border-slate-300 p-3 pr-10 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm bg-slate-50" placeholder="••••••••">
-                                <button type="button" onclick="POSApp.togglePasswordVisibility('login-password')" class="absolute right-3 top-3 text-slate-400">👁️</button>
+
+                        <div class="receipt-inner-content px-6 sm:px-7 pt-2.5 pb-6">
+                            <!-- Thermal Bill Store Header (Dynamic Business Name) -->
+                            <div class="text-center pb-2.5">
+                                <div class="font-mono-receipt text-[12px] font-bold tracking-[0.14em] uppercase text-[#002147] truncate" id="receipt-business-name">
+                                    POS INVENTORY SYSTEM
+                                </div>
+                                <div class="font-mono-receipt text-[9.5px] text-slate-500 tracking-wider uppercase mt-0.5">
+                                    
+                                </div>
+                            </div>
+
+                            <!-- Dashed Thermal Bill Separator -->
+                            <div class="receipt-dashed-line my-1"></div>
+
+                            <!-- Monospace Bill Metadata Row -->
+                            <div class="font-mono-receipt flex items-center justify-center text-center text-[10px] text-slate-500 py-1.5">
+                                <span id="receipt-bill-date">--/--/----</span>
+                            </div>
+
+                            <div class="receipt-dashed-line mb-3"></div>
+
+                            <!-- Manager Sign-In Heading -->
+                            <div class="text-center pb-2.5">
+                                <h2 class="text-[20px] sm:text-[21px] font-extrabold text-[#002147] tracking-tight leading-tight">Welcome Manager</h2>
+                                <p class="font-mono-receipt text-[10.5px] font-bold text-slate-500 uppercase tracking-widest mt-0.5">*** Sign In ***</p>
+                            </div>
+
+                            <!-- POS Bill Login Form -->
+                            <div id="login-card" class="pt-1.5 space-y-2.5">
+                                <form onsubmit="event.preventDefault(); POSApp.handleLogin();" class="space-y-2.5">
+                                    <div>
+                                        <label for="login-username" class="font-mono-receipt flex items-center justify-between text-[10.5px] font-bold text-[#002147] uppercase tracking-wider mb-1">
+                                            <span class="inline-flex items-center gap-1.5">
+                                                <svg class="w-3.5 h-3.5 text-blue-600 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                                                </svg>
+                                                <span>Username</span>
+                                            </span>
+                                            <span class="text-slate-400 font-normal">ID</span>
+                                        </label>
+                                        <input type="text" id="login-username" required autocomplete="username" class="w-full border border-dashed border-slate-400/80 px-3 py-2 rounded-lg focus:outline-none focus:border-solid focus:ring-2 focus:ring-blue-500 focus:border-blue-600 text-sm bg-slate-50/70 text-slate-800 placeholder:text-slate-400 transition font-mono-receipt" placeholder="Enter assigned username">
+                                    </div>
+
+                                    <div>
+                                        <label for="login-password" class="font-mono-receipt flex items-center justify-between text-[10.5px] font-bold text-[#002147] uppercase tracking-wider mb-1">
+                                            <span class="inline-flex items-center gap-1.5">
+                                                <svg class="w-3.5 h-3.5 text-[#002147] shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+                                                </svg>
+                                                <span>Password</span>
+                                            </span>
+                                            <span class="text-slate-400 font-normal">KEY</span>
+                                        </label>
+                                        <div class="relative">
+                                            <input type="password" id="login-password" required autocomplete="current-password" class="w-full border border-dashed border-slate-400/80 px-3 py-2 pr-10 rounded-lg focus:outline-none focus:border-solid focus:ring-2 focus:ring-blue-500 focus:border-blue-600 text-sm bg-slate-50/70 text-slate-800 placeholder:text-slate-400 transition font-mono-receipt" placeholder="••••••••">
+                                            <button type="button" onclick="POSApp.togglePasswordVisibility('login-password', this)" aria-label="Show or hide password" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-blue-600 transition p-1">
+                                                <svg class="w-4 h-4 eye-open" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/>
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Remember Me -->
+                                    <div class="flex items-center justify-between text-xs pt-0.5">
+                                        <label class="inline-flex items-center gap-1.5 text-slate-600 cursor-pointer select-none">
+                                            <input type="checkbox" id="login-remember-me" class="w-3.5 h-3.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                                            <span class="font-medium">Remember Me</span>
+                                        </label>
+                                        <span class="font-mono-receipt text-[9.5px] text-slate-400 uppercase">TERM: 01</span>
+                                    </div>
+
+                                    <button type="submit" id="loginSubmitBtn" class="w-full bg-gradient-to-r from-[#0052cc] via-[#0066ff] to-[#1d7dfa] hover:from-[#0044aa] hover:via-[#0056d6] hover:to-[#0d6efd] text-white py-2.5 px-4 rounded-xl font-bold transition duration-200 shadow-lg shadow-blue-600/35 hover:shadow-blue-600/50 hover:-translate-y-0.5 text-sm flex items-center justify-center gap-2 cursor-pointer">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9"/>
+                                        </svg>
+                                        <span>Login Now</span>
+                                    </button>
+                                </form>
+
+                                <div class="text-center pt-1">
+                                    <a href="user.html" class="text-xs text-blue-600 font-bold hover:text-blue-800 hover:underline transition">New Merchant? Register Here &rarr;</a>
+                                </div>
+                            </div>
+
+                            <!-- Authentic Receipt Footer + Decorative Thermal Barcode -->
+                            <div class="receipt-dashed-line mt-3.5 pt-2.5 text-center">
+                                <svg viewBox="0 0 200 22" class="w-40 h-4 mx-auto mb-1.5 opacity-80" aria-hidden="true">
+                                    <g fill="#0f172a">
+                                        <rect x="4" y="0" width="2" height="22"/><rect x="8" y="0" width="4" height="22"/><rect x="15" y="0" width="1.5" height="22"/><rect x="19" y="0" width="3" height="22"/>
+                                        <rect x="25" y="0" width="2" height="22"/><rect x="30" y="0" width="5" height="22"/><rect x="38" y="0" width="1.5" height="22"/><rect x="42" y="0" width="2.5" height="22"/>
+                                        <rect x="48" y="0" width="4" height="22"/><rect x="55" y="0" width="2" height="22"/><rect x="60" y="0" width="1.5" height="22"/><rect x="64" y="0" width="3.5" height="22"/>
+                                        <rect x="71" y="0" width="2" height="22"/><rect x="76" y="0" width="4.5" height="22"/><rect x="83" y="0" width="1.5" height="22"/><rect x="88" y="0" width="2" height="22"/>
+                                        <rect x="93" y="0" width="4" height="22"/><rect x="100" y="0" width="2.5" height="22"/><rect x="106" y="0" width="1.5" height="22"/><rect x="110" y="0" width="3.5" height="22"/>
+                                        <rect x="117" y="0" width="2" height="22"/><rect x="122" y="0" width="5" height="22"/><rect x="130" y="0" width="1.5" height="22"/><rect x="134" y="0" width="3" height="22"/>
+                                        <rect x="140" y="0" width="2" height="22"/><rect x="145" y="0" width="4" height="22"/><rect x="152" y="0" width="1.5" height="22"/><rect x="156" y="0" width="2.5" height="22"/>
+                                        <rect x="162" y="0" width="4" height="22"/><rect x="169" y="0" width="1.5" height="22"/><rect x="174" y="0" width="3" height="22"/><rect x="180" y="0" width="2" height="22"/>
+                                        <rect x="185" y="0" width="4.5" height="22"/><rect x="192" y="0" width="2" height="22"/><rect x="196" y="0" width="2" height="22"/>
+                                    </g>
+                                </svg>
+                                <div class="font-mono-receipt text-[9.5px] text-slate-400 tracking-wide">
+                                    Develop by BuildFace Innovation &amp; Technology
+                                </div>
                             </div>
                         </div>
-                        <button type="submit" id="loginSubmitBtn" class="w-full bg-indigo-600 text-white p-3 rounded-lg font-bold hover:bg-indigo-700 transition shadow-md text-sm">Login Now</button>
-                    </form>
-                    <div class="text-center mt-4 pt-4 border-t border-dashed border-slate-300">
-                        <a href="user.html" class="text-xs text-indigo-600 font-bold hover:underline">New Merchant? Register Here →</a>
                     </div>
                 </div>
 
-                <div class="bg-slate-100 border-t border-dashed border-slate-400 py-2 text-center text-[10px] text-slate-400 font-mono uppercase tracking-widest">
-                    Develop By BuildFace Innovation & Technology
+                <!-- Thermal Printer Hardware Unit + Glowing Blue LED Bar -->
+                <div id="thermal-printer-unit" class="w-full relative z-30 select-none">
+                    <!-- Recessed Paper Slot Lip Overlapping Bottom of Bill -->
+                    <div class="mx-auto w-[92%] h-3.5 printer-slot-well rounded-t-xl border-x border-t border-slate-700/75 px-4 flex items-end justify-center">
+                        <div class="w-full h-1.5 bg-black/95 rounded-t"></div>
+                    </div>
+
+                    <!-- Contoured Matte-Black Front Chassis (Matching Reference Printer Pic) -->
+                    <div class="printer-front-deck rounded-t-[26px] border-t border-x border-slate-600/45 pt-4 pb-6 px-6 relative overflow-hidden">
+                        <!-- Left Perspective Side Flank & Recessed Release Notch -->
+                        <div aria-hidden="true" class="hidden sm:block absolute left-0 top-0 bottom-0 w-9 bg-gradient-to-r from-[#07090e] via-[#131720] to-transparent border-r border-white/5">
+                            <div class="mt-7 ml-2 w-2.5 h-5 rounded-sm bg-[#04060a] border border-slate-700/60 shadow-inner"></div>
+                        </div>
+
+                        <!-- Subtle Top Specular Ridge -->
+                        <div aria-hidden="true" class="mx-8 h-[1.5px] bg-gradient-to-r from-transparent via-slate-400/25 to-transparent mb-3"></div>
+
+                        <!-- Centered Glowing Blue LED Indicator -->
+                        <div class="flex flex-col items-center justify-center">
+                            <div class="w-14 h-1.5 rounded-full bg-blue-500 printer-led-bar"></div>
+                        </div>
+
+                        <!-- Lower Chassis Panel Seam -->
+                        <div aria-hidden="true" class="mt-5 h-[1px] w-full bg-gradient-to-r from-transparent via-black/80 to-transparent border-b border-white/5"></div>
+                    </div>
                 </div>
             </div>
-        </div>
+        </section>
+
+        <!-- RIGHT SECTION: SHARP DIAGONAL WHITE BRANDING PANEL -->
+        <div class="hidden lg:block lg:absolute lg:inset-y-0 lg:right-0 lg:w-[54%] diagonal-accent-border pointer-events-none z-10"></div>
+        <section class="relative w-full lg:w-[54%] lg:ml-auto bg-white diagonal-right-panel flex flex-col items-center justify-center px-6 py-12 sm:py-14 lg:pl-32 lg:pr-14 z-20 overflow-hidden">
+            <!-- Flowing Blue Bottom-Right Wave (Matching Reference Image) -->
+            <svg viewBox="0 0 700 220" preserveAspectRatio="none" aria-hidden="true" class="hidden lg:block absolute bottom-0 right-0 w-full h-52 pointer-events-none">
+                <path d="M0,220 C190,190 420,165 700,10 L700,220 Z" fill="#eff6ff"/>
+                <path d="M180,220 C380,195 530,150 700,72 L700,220 Z" fill="#0044aa" opacity="0.95"/>
+                <path d="M290,220 C460,200 580,170 700,122 L700,220 Z" fill="#1d6fe8" opacity="0.55"/>
+            </svg>
+
+            <!-- Original AdvancedManager Logo + Tagline (Unmodified Proportions) -->
+            <div class="relative z-10 flex flex-col items-center justify-center max-w-lg w-full">
+                <svg viewBox="0 0 540 135" class="w-full max-w-[440px] h-auto select-none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AdvancedManager - Smarter Business. Greater Control.">
+                    <path d="M12 115 L52 24 C55 18 60 15 67 15 L77 15 C84 15 89 18 92 24 L98 38 L78 48 L67 27 L32 95 Z" fill="#002147"/>
+                    <path d="M84 52 L114 115 L93 115 L70 67 Z" fill="#0070f3"/>
+                    <path d="M52 86 L86 96 L42 96 Z" fill="#002147"/>
+                    <path d="M8 115 C36 74 74 52 118 42 C82 57 52 80 31 115 Z" fill="#0070f3"/>
+                    <rect x="86" y="18" width="12" height="12" rx="1.5" fill="#0070f3"/>
+                    <rect x="103" y="12" width="8" height="8" rx="1" fill="#0070f3"/>
+                    <rect x="102" y="25" width="7" height="7" rx="1" fill="#0070f3"/>
+                    <rect x="113" y="20" width="5" height="5" rx="1" fill="#0070f3"/>
+                    <line x1="128" y1="22" x2="128" y2="116" stroke="#002147" stroke-width="2.5" stroke-linecap="round"/>
+                    <text x="142" y="75" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="40" font-weight="800" letter-spacing="-0.8">
+                        <tspan fill="#002147">Advanced</tspan><tspan fill="#0070f3">Manager</tspan>
+                    </text>
+                    <line x1="144" y1="98" x2="168" y2="98" stroke="#002147" stroke-width="1.8"/>
+                    <text x="176" y="103" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="14.5" font-style="italic" font-weight="500">
+                        <tspan fill="#002147">Smarter Business. </tspan><tspan fill="#0070f3" font-weight="600">Greater Control.</tspan>
+                    </text>
+                    <line x1="432" y1="98" x2="456" y2="98" stroke="#002147" stroke-width="1.8"/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- WHATSAPP HELP & SUPPORT BUTTON (BOTTOM-RIGHT CORNER) -->
+        <a id="whatsapp-support-btn" href="https://wa.me/8801407193581" target="_blank" rel="noopener noreferrer" class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 inline-flex items-center gap-2.5 bg-gradient-to-r from-[#0f3b8f] via-[#1d4ed8] to-[#16a34a] hover:from-[#16a34a] hover:to-[#15803d] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full shadow-lg shadow-blue-900/25 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 whitespace-nowrap">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969s-4.453-9.984-9.969-9.984zm5.813 14.125c-.25.703-1.453 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5.016-4.375-5.172-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406 0 .578.016.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.516-.156.156-.313.328-.141.641.172.313.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.766-.891.969-1.203.203-.313.406-.266.688-.156.281.109 1.781.844 2.094 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
+            </svg>
+            <span>Need Help? Contact Us</span>
+        </a>
+
     </div>
 
     <!-- MAIN APP WRAPPER -->
@@ -478,6 +884,10 @@
                 <div id="tab-profile" class="tab-content hidden space-y-6">
                     <h1 class="text-2xl font-bold text-slate-900">Profile & Outlet Settings</h1>
                     <div class="bg-white p-6 rounded-2xl border shadow-sm max-w-2xl space-y-4">
+                        <div>
+                            <label for="prof-business-name" class="block text-xs font-semibold text-slate-600 mb-1">Business / System Name (Shown on Login Receipt)</label>
+                            <input type="text" id="prof-business-name" placeholder="POS INVENTORY SYSTEM" class="w-full border p-2.5 rounded-lg text-sm">
+                        </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div><label class="block text-xs font-semibold text-slate-600 mb-1">Shop Address</label><input type="text" id="prof-address" class="w-full border p-2.5 rounded-lg text-sm"></div>
                             <div><label class="block text-xs font-semibold text-slate-600 mb-1">Helpline Number</label><input type="text" id="prof-helpline" class="w-full border p-2.5 rounded-lg text-sm"></div>
@@ -912,6 +1322,7 @@
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
+                        companyName: activeUserObj.companyName,
                         inventory: activeUserObj.inventory,
                         statements: activeUserObj.statements,
                         vouchers: activeUserObj.vouchers,
@@ -941,16 +1352,45 @@
                 if (printerWrapper && paper && !activeUserObj) {
                     printerWrapper.classList.remove('hidden');
                     printerWrapper.classList.add('flex');
+                    paper.classList.remove('receipt-ready-hidden', 'animate-printer-paper');
+                    void paper.offsetWidth;
                     paper.classList.add('animate-printer-paper');
                 }
-            }, 1200);
+            }, 1850);
         }
 
         return {
             init: function() {
+                this.updateLoginReceiptBusinessName();
+                this.updateReceiptBillDate();
+                this.restoreRememberedUser();
                 triggerPrinterSequence();
                 this.toggleOnlinePayMethod();
                 this.checkAutoLogin();
+            },
+
+            updateLoginReceiptBusinessName: function() {
+                const el = document.getElementById('receipt-business-name');
+                if (!el) return;
+                const savedName = (localStorage.getItem('pos_custom_business_name') || '').trim();
+                el.innerText = savedName || 'POS INVENTORY SYSTEM';
+            },
+
+            updateReceiptBillDate: function() {
+                const dateEl = document.getElementById('receipt-bill-date');
+                if (!dateEl) return;
+                const now = new Date();
+                dateEl.innerText = now.toLocaleDateString('en-GB') + ' ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            },
+
+            restoreRememberedUser: function() {
+                const remembered = localStorage.getItem('pos_remember_username');
+                const usernameInput = document.getElementById('login-username');
+                const rememberCheckbox = document.getElementById('login-remember-me');
+                if (remembered && usernameInput) {
+                    usernameInput.value = remembered;
+                    if (rememberCheckbox) rememberCheckbox.checked = true;
+                }
             },
 
             toggleOnlinePayMethod: function() {
@@ -978,14 +1418,22 @@
                 };
             },
 
-            togglePasswordVisibility: function(id) {
+            togglePasswordVisibility: function(id, btn) {
                 const inp = document.getElementById(id);
-                inp.type = inp.type === 'password' ? 'text' : 'password';
+                if (!inp) return;
+                const isHidden = inp.type === 'password';
+                inp.type = isHidden ? 'text' : 'password';
+                if (btn) {
+                    btn.innerHTML = isHidden
+                        ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88"/></svg>'
+                        : '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>';
+                }
             },
 
             handleLogin: async function() {
                 const username = document.getElementById('login-username').value.trim();
                 const password = document.getElementById('login-password').value;
+                const rememberMe = document.getElementById('login-remember-me')?.checked;
                 const btn = document.getElementById('loginSubmitBtn');
 
                 btn.disabled = true;
@@ -1001,7 +1449,17 @@
 
                     if (data.success) {
                         activeUserObj = data.user;
-                        localStorage.setItem('pos_session_creds', JSON.stringify({ username, password }));
+                        if (rememberMe) {
+                            localStorage.setItem('pos_remember_username', username);
+                            localStorage.setItem('pos_session_creds', JSON.stringify({ username, password }));
+                        } else {
+                            localStorage.removeItem('pos_remember_username');
+                            localStorage.removeItem('pos_session_creds');
+                        }
+                        if (activeUserObj.companyName) {
+                            localStorage.setItem('pos_custom_business_name', activeUserObj.companyName);
+                            this.updateLoginReceiptBusinessName();
+                        }
                         this.loadApplication();
                     } else {
                         alert(data.message || 'Invalid credentials or account not approved by Admin!');
@@ -1010,7 +1468,7 @@
                     alert('Cannot connect to server! Please try again.');
                 } finally {
                     btn.disabled = false;
-                    btn.innerText = 'Login Now';
+                    btn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9"/></svg><span>Login Now</span>';
                 }
             },
 
@@ -1027,6 +1485,10 @@
                         const data = await res.json();
                         if (data.success) {
                             activeUserObj = data.user;
+                            if (activeUserObj.companyName) {
+                                localStorage.setItem('pos_custom_business_name', activeUserObj.companyName);
+                                this.updateLoginReceiptBusinessName();
+                            }
                             this.loadApplication();
                         }
                     } catch (e) {}
@@ -1038,6 +1500,18 @@
                 localStorage.removeItem('pos_session_creds');
                 document.getElementById('app-container').classList.add('hidden');
                 document.getElementById('auth-container').classList.remove('hidden');
+                this.updateLoginReceiptBusinessName();
+                this.restoreRememberedUser();
+
+                const printerWrapper = document.getElementById('printer-wrapper');
+                const paper = document.getElementById('printable-login-paper');
+                if (printerWrapper && paper) {
+                    printerWrapper.classList.remove('hidden');
+                    printerWrapper.classList.add('flex');
+                    paper.classList.remove('receipt-ready-hidden', 'animate-printer-paper');
+                    void paper.offsetWidth;
+                    paper.classList.add('animate-printer-paper');
+                }
             },
 
             loadApplication: function() {
@@ -1047,6 +1521,9 @@
                 document.getElementById('app-company-name').innerText = activeUserObj.companyName || 'Business Outlet';
                 document.getElementById('app-username').innerText = `User: ${activeUserObj.assignedUsername}`;
                 document.getElementById('sidebar-initial-logo').innerText = (activeUserObj.companyName || 'P').charAt(0).toUpperCase();
+                if (document.getElementById('prof-business-name')) {
+                    document.getElementById('prof-business-name').value = activeUserObj.companyName || '';
+                }
                 document.getElementById('prof-address').value = activeUserObj.address || activeUserObj.shopAddress || '';
                 document.getElementById('prof-helpline').value = activeUserObj.helpline || activeUserObj.phone || '';
 
@@ -1075,6 +1552,18 @@
             },
 
             saveProfileConfiguration: async function() {
+                const businessNameEl = document.getElementById('prof-business-name');
+                const customBusinessName = businessNameEl ? businessNameEl.value.trim() : '';
+                if (customBusinessName) {
+                    activeUserObj.companyName = customBusinessName;
+                    localStorage.setItem('pos_custom_business_name', customBusinessName);
+                    document.getElementById('app-company-name').innerText = customBusinessName;
+                    document.getElementById('sidebar-initial-logo').innerText = customBusinessName.charAt(0).toUpperCase();
+                } else {
+                    localStorage.removeItem('pos_custom_business_name');
+                }
+                this.updateLoginReceiptBusinessName();
+
                 activeUserObj.address = document.getElementById('prof-address').value.trim();
                 activeUserObj.helpline = document.getElementById('prof-helpline').value.trim();
                 await syncWithMongoDB();
