@@ -327,13 +327,14 @@
         <div class="flex items-center gap-3">
           <span class="px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-50 text-blue-600 border border-blue-200" id="modalStatusBadge">PENDING</span>
           <h3 class="text-lg font-bold text-slate-900">Applicant Profile Inspection</h3>
+          <span class="text-xs font-mono text-slate-400" id="modalRefId"></span>
         </div>
         <button onclick="closeAdminModal()" class="text-slate-500 hover:text-slate-900 p-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-100"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
 
       <div class="p-6 sm:p-8 space-y-8 max-h-[75vh] overflow-y-auto">
         <div class="flex flex-col sm:flex-row items-center gap-6 bg-slate-50 p-6 rounded-2xl border border-slate-200">
-          <img id="modalProfileImg" src="" class="w-28 h-28 rounded-2xl object-cover border-2 border-blue-500 shadow-md bg-slate-200">
+          <img id="modalProfileImg" src="" alt="Business Logo" class="w-28 h-28 rounded-2xl object-cover border-2 border-blue-500 shadow-md bg-white">
           <div class="text-center sm:text-left space-y-2 flex-1">
             <h2 class="text-2xl font-extrabold text-slate-900" id="modalFullName">---</h2>
             <div class="flex flex-wrap justify-center sm:justify-start gap-3 text-xs text-slate-700">
@@ -348,36 +349,23 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-2 text-xs text-slate-800">
             <h4 class="font-bold text-blue-600 uppercase pb-2 border-b border-slate-200">Personal Data</h4>
-            <div class="flex justify-between py-1"><span class="text-slate-500">Phone:</span> <span class="font-medium" id="modalPhone">--</span></div>
-            <div class="flex justify-between py-1"><span class="text-slate-500">Email:</span> <span class="font-medium" id="modalEmail">--</span></div>
-            <div class="flex justify-between py-1"><span class="text-slate-500">DOB / Age:</span> <span class="font-medium"><span id="modalDob">--</span> (<span id="modalAge">--</span>)</span></div>
-            <div class="flex justify-between py-1"><span class="text-slate-500">District:</span> <span class="font-medium" id="modalDistrict">--</span></div>
-            <div class="pt-1"><span class="text-slate-500 block mb-1">Home Address:</span> <span class="bg-white border border-slate-200 p-2 rounded block" id="modalHomeAddress">--</span></div>
+            <div class="flex justify-between py-1 gap-2"><span class="text-slate-500">Full Name:</span> <span class="font-semibold text-right" id="modalPersonalName">--</span></div>
+            <div class="flex justify-between py-1 gap-2"><span class="text-slate-500">Phone:</span> <span class="font-medium text-right" id="modalPhone">--</span></div>
+            <div class="flex justify-between py-1 gap-2"><span class="text-slate-500">Email:</span> <span class="font-medium text-right break-all" id="modalEmail">--</span></div>
+            <div class="flex justify-between py-1 gap-2"><span class="text-slate-500">DOB / Age:</span> <span class="font-medium text-right"><span id="modalDob">--</span> (<span id="modalAge">--</span>)</span></div>
+            <div class="flex justify-between py-1 gap-2"><span class="text-slate-500">Nationality:</span> <span class="font-medium text-right" id="modalNationality">--</span></div>
+            <div class="flex justify-between py-1 gap-2"><span class="text-slate-500">District:</span> <span class="font-medium text-right" id="modalDistrict">--</span></div>
+            <div class="pt-1"><span class="text-slate-500 block mb-1">Present Address:</span> <span class="bg-white border border-slate-200 p-2 rounded block" id="modalHomeAddress">--</span></div>
+            <div class="pt-1"><span class="text-slate-500 block mb-1">Permanent Address:</span> <span class="bg-white border border-slate-200 p-2 rounded block" id="modalPermAddress">--</span></div>
           </div>
 
           <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-3 text-xs text-slate-800">
-            <h4 class="font-bold text-blue-600 uppercase pb-2 border-b border-slate-200">Business & Submitted Documents</h4>
-            <div class="flex justify-between py-1"><span class="text-slate-500">Shop Name:</span> <span class="font-medium" id="modalShopName">--</span></div>
-            <div class="flex justify-between py-1"><span class="text-slate-500">Category:</span> <span class="font-medium" id="modalShopCat">--</span></div>
-            <div class="pt-1"><span class="text-slate-500 block mb-1">Commercial Address:</span> <span class="bg-white border border-slate-200 p-2 rounded block" id="modalShopAddress">--</span></div>
+            <h4 class="font-bold text-blue-600 uppercase pb-2 border-b border-slate-200">Business &amp; Uploaded Documents</h4>
+            <div class="flex justify-between py-1 gap-2"><span class="text-slate-500">Shop / Company Name:</span> <span class="font-semibold text-right" id="modalShopName">--</span></div>
+            <div class="flex justify-between py-1 gap-2"><span class="text-slate-500">Category:</span> <span class="font-medium text-right" id="modalShopCat">--</span></div>
+            <div class="pt-1"><span class="text-slate-500 block mb-1">Commercial / Outlet Address:</span> <span class="bg-white border border-slate-200 p-2 rounded block" id="modalShopAddress">--</span></div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2">
-              <div class="bg-white border border-slate-200 p-2.5 rounded-lg text-center">
-                <i class="fa-solid fa-file-contract text-blue-600 text-base mb-1 block"></i>
-                <span class="font-bold text-[10px] uppercase block text-slate-700">Trade License</span>
-                <span id="modalTradeLicenseName" class="text-[10px] text-slate-500 block truncate mt-0.5">--</span>
-              </div>
-              <div class="bg-white border border-slate-200 p-2.5 rounded-lg text-center">
-                <i class="fa-solid fa-image text-indigo-600 text-base mb-1 block"></i>
-                <span class="font-bold text-[10px] uppercase block text-slate-700">Business Logo</span>
-                <span id="modalBusinessLogoName" class="text-[10px] text-slate-500 block truncate mt-0.5">--</span>
-              </div>
-              <div class="bg-white border border-slate-200 p-2.5 rounded-lg text-center">
-                <i class="fa-solid fa-id-card text-emerald-600 text-base mb-1 block"></i>
-                <span class="font-bold text-[10px] uppercase block text-slate-700">NID / Passport</span>
-                <span id="modalNidPassportName" class="text-[10px] text-slate-500 block truncate mt-0.5">--</span>
-              </div>
-            </div>
+            <div id="modalDocumentsGrid" class="grid grid-cols-1 gap-2.5 pt-2"></div>
           </div>
         </div>
 
@@ -400,15 +388,36 @@
         <button onclick="deleteUserRecord()" class="bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-600 px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 transition">
           <i class="fa-solid fa-trash-can"></i> Delete from Database
         </button>
-        <div class="flex items-center gap-3 ms-auto">
+        <div class="flex flex-wrap items-center gap-3 ms-auto">
           <button onclick="rejectUserRecord()" class="bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 px-5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 transition">
             <i class="fa-solid fa-ban text-rose-500"></i> Reject Application
           </button>
-          <button onclick="approveUserRecord()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-6 py-2.5 rounded-xl text-xs font-bold shadow-md flex items-center gap-2 transition">
-            <i class="fa-solid fa-check"></i> Approved & Save to Cloud
+          <button id="modalApproveBtn" onclick="approveUserRecord()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-6 py-2.5 rounded-xl text-xs font-bold shadow-md flex items-center gap-2 transition">
+            <i class="fa-solid fa-check"></i> Approved &amp; Save to Cloud
           </button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- DOCUMENT PREVIEW MODAL -->
+  <div id="docPreviewModal" class="fixed inset-0 z-[60] bg-slate-950/75 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-modal">
+      <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h4 id="docPreviewTitle" class="font-bold text-slate-900 text-sm truncate">Document Preview</h4>
+          <p id="docPreviewFilename" class="text-[11px] text-slate-500 truncate">--</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="docPreviewDownloadBtn" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-3.5 py-2 rounded-lg flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-download"></i> Download
+          </button>
+          <button type="button" onclick="closeDocPreviewModal()" class="bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 px-3 py-2 rounded-lg text-xs font-bold transition">
+            <i class="fa-solid fa-xmark"></i> Close
+          </button>
+        </div>
+      </div>
+      <div id="docPreviewBody" class="p-4 bg-slate-100 flex-1 overflow-auto flex items-center justify-center min-h-[380px]"></div>
     </div>
   </div>
 
@@ -549,6 +558,51 @@
       document.getElementById('regAge').value = `${years} Yrs, ${months} Mos`;
     }
 
+    let activeDocBlobUrl = null;
+
+    function escapeHtml(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function buildDefaultAvatarSvg(name) {
+      const ch = ((name || 'M').trim().charAt(0) || 'M').toUpperCase().replace(/[^A-Z0-9]/g, '') || 'M';
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><rect width="120" height="120" rx="20" fill="#2563eb"/><text x="60" y="74" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="52" font-weight="700">${ch}</text></svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    function isSafeImageDataUrl(url) {
+      if (typeof url !== 'string') return false;
+      return /^data:image\/(jpeg|jpg|png|webp|svg\+xml);/i.test(url) || /^https:\/\//i.test(url);
+    }
+
+    function isSafeDocumentDataUrl(url) {
+      if (typeof url !== 'string') return false;
+      return /^data:(image\/(jpeg|jpg|png|webp)|application\/pdf);base64,/i.test(url);
+    }
+
+    function getUserLogoSrc(u) {
+      if (u && isSafeImageDataUrl(u.dp)) return u.dp;
+      if (u && isSafeImageDataUrl(u.photoUrl)) return u.photoUrl;
+      const logoDoc = Array.isArray(u?.documents) ? u.documents.find(d => (d.type || '').toLowerCase().includes('logo') && isSafeImageDataUrl(d.dataUrl)) : null;
+      if (logoDoc) return logoDoc.dataUrl;
+      return buildDefaultAvatarSvg(u?.companyName || u?.fullName || 'M');
+    }
+
+    function dataUrlToBlobUrl(dataUrl) {
+      const parts = dataUrl.split(',');
+      const mimeMatch = parts[0].match(/data:([^;]+);base64/i);
+      const mime = mimeMatch ? mimeMatch[1] : 'application/octet-stream';
+      const binary = atob(parts[1] || '');
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return URL.createObjectURL(new Blob([bytes], { type: mime }));
+    }
+
     async function handleRegistrationSubmit(e) {
       e.preventDefault();
 
@@ -566,37 +620,59 @@
         return;
       }
 
+      const maxFileBytes = 4.5 * 1024 * 1024;
+      if (tradeFile.size > maxFileBytes || logoFile.size > maxFileBytes || nidFile.size > maxFileBytes) {
+        alert('প্রতিটি ফাইলের সাইজ সর্বোচ্চ 4.5 MB এর মধ্যে হতে হবে।');
+        return;
+      }
+
       const btn = document.getElementById('submitRegBtn');
       btn.disabled = true;
       btn.innerHTML = 'Submitting to Cloud...';
 
       const newId = 'REG-' + Math.floor(100000 + Math.random() * 900000);
       const username = document.getElementById('regUsername').value.trim();
+      const companyNameVal = document.getElementById('regCompanyName').value.trim();
 
-      let logoPreviewUrl = "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=300";
-      if (logoFile.name.toLowerCase().endsWith('.jpg') || logoFile.name.toLowerCase().endsWith('.jpeg')) {
-        logoPreviewUrl = await readFileAsDataURL(logoFile);
+      let tradeDataUrl = '';
+      let logoDataUrl = '';
+      let nidDataUrl = '';
+      try {
+        [tradeDataUrl, logoDataUrl, nidDataUrl] = await Promise.all([
+          readFileAsDataURL(tradeFile),
+          readFileAsDataURL(logoFile),
+          readFileAsDataURL(nidFile)
+        ]);
+      } catch (readErr) {
+        alert('ফাইল রিড করতে সমস্যা হয়েছে! আবার চেষ্টা করুন।');
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Submit Registration Form';
+        return;
       }
+
+      const isLogoImage = /^data:image\/(jpeg|jpg|png|webp);/i.test(logoDataUrl);
+      const logoPreviewUrl = isLogoImage ? logoDataUrl : buildDefaultAvatarSvg(companyNameVal || username);
 
       const newRecord = {
         id: newId,
-        fullName: document.getElementById('regFullName').value,
+        fullName: document.getElementById('regFullName').value.trim(),
         requestedUsername: username,
-        phone: document.getElementById('regPhone').value,
+        phone: document.getElementById('regPhone').value.trim(),
         email: document.getElementById('regEmail').value.trim(),
         dob: document.getElementById('regDob').value,
         age: document.getElementById('regAge').value || "20 Yrs",
-        nationality: document.getElementById('regNationality').value,
-        district: document.getElementById('regDistrict').value,
-        homeAddress: document.getElementById('regHomeAddress').value,
-        permAddress: document.getElementById('regPermAddress').value,
-        companyName: document.getElementById('regCompanyName').value,
+        nationality: document.getElementById('regNationality').value.trim(),
+        district: document.getElementById('regDistrict').value.trim(),
+        homeAddress: document.getElementById('regHomeAddress').value.trim(),
+        permAddress: document.getElementById('regPermAddress').value.trim(),
+        companyName: companyNameVal,
         category: document.getElementById('regCategory').value,
-        shopAddress: document.getElementById('regShopAddress').value,
+        shopAddress: document.getElementById('regShopAddress').value.trim(),
         tradeLicenseName: tradeFile.name,
         businessLogoName: logoFile.name,
         nidOrPassportName: nidFile.name,
         photoUrl: logoPreviewUrl,
+        dp: isLogoImage ? logoDataUrl : '',
         status: "pending",
         assignedUsername: username,
         assignedPassword: "Pass" + Math.floor(1000 + Math.random() * 9000),
@@ -608,9 +684,9 @@
         statements: [],
         vouchers: [],
         documents: [
-          { type: 'Trade License', fileName: tradeFile.name },
-          { type: 'Business Logo', fileName: logoFile.name },
-          { type: 'NID Card or Passport', fileName: nidFile.name }
+          { type: 'Trade License', fileName: tradeFile.name, mimeType: tradeFile.type || '', sizeKB: (tradeFile.size / 1024).toFixed(1), dataUrl: tradeDataUrl },
+          { type: 'Business Logo', fileName: logoFile.name, mimeType: logoFile.type || '', sizeKB: (logoFile.size / 1024).toFixed(1), dataUrl: logoDataUrl },
+          { type: 'NID Card or Passport', fileName: nidFile.name, mimeType: nidFile.type || '', sizeKB: (nidFile.size / 1024).toFixed(1), dataUrl: nidDataUrl }
         ]
       };
 
@@ -668,62 +744,82 @@
 
       const pContainer = document.getElementById('pendingListContainer');
       pContainer.innerHTML = pendingList.length === 0 ? `<div class="col-span-full bg-slate-50 border border-slate-200 p-8 rounded-xl text-center text-slate-500">No incoming applications.</div>` :
-        pendingList.map(u => `
-          <div onclick="openAdminModal('${u.id}')" class="bg-white hover:bg-slate-50 border border-slate-200 hover:border-blue-500 rounded-xl p-5 cursor-pointer transition shadow-sm">
+        pendingList.map(u => {
+          const safeId = escapeHtml(u.id);
+          return `
+          <div onclick="openAdminModal('${safeId}')" class="bg-white hover:bg-slate-50 border border-slate-200 hover:border-blue-500 rounded-xl p-5 cursor-pointer transition shadow-sm">
             <div class="flex items-start gap-4">
-              <img src="${u.photoUrl}" class="w-14 h-14 rounded-xl object-cover border border-slate-200">
-              <div>
+              <img src="${getUserLogoSrc(u)}" alt="Logo" class="w-14 h-14 rounded-xl object-cover border border-slate-200 bg-slate-50">
+              <div class="min-w-0">
                 <span class="text-[10px] bg-amber-100 text-amber-700 px-2 py-0.5 rounded font-bold uppercase">Pending Review</span>
-                <h4 class="text-base font-bold text-slate-900 mt-1">${u.fullName}</h4>
-                <p class="text-xs text-slate-500">${u.companyName}</p>
+                <h4 class="text-base font-bold text-slate-900 mt-1 truncate">${escapeHtml(u.fullName)}</h4>
+                <p class="text-xs text-slate-500 truncate">${escapeHtml(u.companyName)}</p>
               </div>
             </div>
             <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between text-xs text-slate-600">
-              <span>${u.phone}</span>
-              <span class="text-blue-600 font-semibold">Inspect ></span>
+              <span>${escapeHtml(u.phone)}</span>
+              <span class="text-blue-600 font-semibold">Inspect &amp; Docs &gt;</span>
             </div>
           </div>
-        `).join('');
+        `;}).join('');
 
       const aContainer = document.getElementById('approvedListContainer');
       aContainer.innerHTML = approvedList.length === 0 ? `<div class="col-span-full bg-slate-50 border border-slate-200 p-8 rounded-xl text-center text-slate-500">No approved users.</div>` :
-        approvedList.map(u => `
-          <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
-            <div class="flex items-start justify-between">
-              <div class="flex items-center gap-3">
-                <img src="${u.photoUrl}" class="w-12 h-12 rounded-xl object-cover border border-emerald-500/40">
-                <div>
-                  <h4 class="text-base font-bold text-slate-900">${u.fullName}</h4>
-                  <p class="text-xs text-slate-500">@${u.assignedUsername} • Pass: <span class="text-amber-600 font-mono font-semibold">${u.assignedPassword}</span></p>
+        approvedList.map(u => {
+          const safeId = escapeHtml(u.id);
+          return `
+          <div class="bg-white border border-slate-200 hover:border-emerald-400 rounded-xl p-5 shadow-sm space-y-4 transition">
+            <div onclick="openAdminModal('${safeId}')" class="flex items-start justify-between gap-3 cursor-pointer group">
+              <div class="flex items-center gap-3 min-w-0">
+                <img src="${getUserLogoSrc(u)}" alt="Logo" class="w-12 h-12 rounded-xl object-cover border border-emerald-500/40 bg-slate-50 shrink-0">
+                <div class="min-w-0">
+                  <h4 class="text-base font-bold text-slate-900 group-hover:text-blue-600 transition truncate">${escapeHtml(u.fullName)}</h4>
+                  <p class="text-xs text-slate-600 font-medium truncate">${escapeHtml(u.companyName || '')}</p>
+                  <p class="text-xs text-slate-500 truncate">@${escapeHtml(u.assignedUsername)} &bull; Pass: <span class="text-amber-600 font-mono font-semibold">${escapeHtml(u.assignedPassword)}</span></p>
                 </div>
               </div>
-              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase bg-emerald-100 text-emerald-700">${u.userStatus}</span>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase shrink-0 ${u.userStatus === 'Active' ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600'}">${escapeHtml(u.userStatus)}</span>
             </div>
-            <div class="flex items-center justify-between text-xs pt-2 border-t border-slate-100">
-              <button onclick="updateUserStatus('${u.id}', { userStatus: '${u.userStatus === 'Active' ? 'Inactive' : 'Active'}' })" class="px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-700 font-medium transition">Toggle Active</button>
-              <button onclick="updateUserStatus('${u.id}', { status: 'delisted', userStatus: 'Inactive' })" class="bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 px-3.5 py-1.5 rounded-lg font-bold transition">Delist Account</button>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs pt-2 border-t border-slate-100">
+              <button onclick="openAdminModal('${safeId}')" class="px-3 py-1.5 rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold transition flex items-center gap-1.5">
+                <i class="fa-solid fa-folder-open"></i> View Details &amp; Docs
+              </button>
+              <div class="flex items-center gap-2 ms-auto">
+                <button onclick="updateUserStatus('${safeId}', { userStatus: '${u.userStatus === 'Active' ? 'Inactive' : 'Active'}' })" class="px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-700 font-medium transition">Toggle Active</button>
+                <button onclick="updateUserStatus('${safeId}', { status: 'delisted', userStatus: 'Inactive' })" class="bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 px-3 py-1.5 rounded-lg font-bold transition">Delist</button>
+              </div>
             </div>
           </div>
-        `).join('');
+        `;}).join('');
 
       const rContainer = document.getElementById('rejectedListContainer');
       rContainer.innerHTML = rejectedList.length === 0 ? `<div class="col-span-full bg-slate-50 border border-slate-200 p-8 rounded-xl text-center text-slate-500">No rejected applications.</div>` :
-        rejectedList.map(u => `
+        rejectedList.map(u => {
+          const safeId = escapeHtml(u.id);
+          return `
           <div class="bg-white border border-rose-200 rounded-xl p-5 shadow-sm space-y-3">
-            <h4 class="text-sm font-bold text-slate-500 line-through">${u.fullName}</h4>
-            <p class="text-xs text-slate-500">${u.companyName}</p>
-            <button onclick="deleteUserRecordById('${u.id}')" class="text-rose-600 hover:text-rose-700 text-xs font-semibold">Permanently Delete</button>
+            <h4 class="text-sm font-bold text-slate-500 line-through">${escapeHtml(u.fullName)}</h4>
+            <p class="text-xs text-slate-500">${escapeHtml(u.companyName)}</p>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+              <button onclick="openAdminModal('${safeId}')" class="text-blue-600 hover:text-blue-700 text-xs font-semibold">View Details</button>
+              <button onclick="deleteUserRecordById('${safeId}')" class="text-rose-600 hover:text-rose-700 text-xs font-semibold">Permanently Delete</button>
+            </div>
           </div>
-        `).join('');
+        `;}).join('');
 
       const dContainer = document.getElementById('delistedListContainer');
       dContainer.innerHTML = delistedList.length === 0 ? `<div class="col-span-full bg-slate-50 border border-slate-200 p-8 rounded-xl text-center text-slate-500">No delisted accounts.</div>` :
-        delistedList.map(u => `
-          <div class="bg-white border border-indigo-200 rounded-xl p-5 shadow-sm flex items-center justify-between">
-            <div><h4 class="text-sm font-bold text-slate-900">${u.fullName}</h4><p class="text-xs text-indigo-600">@${u.assignedUsername}</p></div>
-            <button onclick="updateUserStatus('${u.id}', { status: 'approved', userStatus: 'Active' })" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg text-xs font-bold shadow-sm transition">Restore Login</button>
+        delistedList.map(u => {
+          const safeId = escapeHtml(u.id);
+          return `
+          <div class="bg-white border border-indigo-200 rounded-xl p-5 shadow-sm flex items-center justify-between gap-3">
+            <div class="min-w-0"><h4 class="text-sm font-bold text-slate-900 truncate">${escapeHtml(u.fullName)}</h4><p class="text-xs text-indigo-600 truncate">@${escapeHtml(u.assignedUsername)}</p></div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="openAdminModal('${safeId}')" class="px-3 py-2 rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold transition">Details</button>
+              <button onclick="updateUserStatus('${safeId}', { status: 'approved', userStatus: 'Active' })" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg text-xs font-bold shadow-sm transition">Restore Login</button>
+            </div>
           </div>
-        `).join('');
+        `;}).join('');
     }
 
     function openAdminModal(userId) {
@@ -731,33 +827,165 @@
       if (!u) return;
       activeModalUserId = userId;
 
-      document.getElementById('modalProfileImg').src = u.photoUrl;
-      document.getElementById('modalFullName').innerText = u.fullName;
-      document.getElementById('modalReqUsername').innerText = u.requestedUsername;
-      document.getElementById('modalCompanyName').innerText = u.companyName;
-      document.getElementById('modalCategory').innerText = u.category;
-      document.getElementById('modalSubmittedAt').innerText = u.submittedAt;
-      document.getElementById('modalPhone').innerText = u.phone;
-      document.getElementById('modalEmail').innerText = u.email;
-      document.getElementById('modalDob').innerText = u.dob;
-      document.getElementById('modalAge').innerText = u.age;
-      document.getElementById('modalDistrict').innerText = u.district;
-      document.getElementById('modalHomeAddress').innerText = u.homeAddress;
-      document.getElementById('modalShopName').innerText = u.companyName;
-      document.getElementById('modalShopCat').innerText = u.category;
-      document.getElementById('modalShopAddress').innerText = u.shopAddress;
-      document.getElementById('modalTradeLicenseName').innerText = u.tradeLicenseName || 'Not provided';
-      document.getElementById('modalBusinessLogoName').innerText = u.businessLogoName || 'Not provided';
-      document.getElementById('modalNidPassportName').innerText = u.nidOrPassportName || 'Not provided';
-      document.getElementById('assignUsername').value = u.assignedUsername || u.requestedUsername;
+      const statusBadge = document.getElementById('modalStatusBadge');
+      const statusVal = (u.status || 'pending').toUpperCase();
+      statusBadge.innerText = statusVal;
+      statusBadge.className = 'px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider border ' + (
+        u.status === 'approved' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
+        u.status === 'rejected' ? 'bg-rose-50 text-rose-700 border-rose-200' :
+        u.status === 'delisted' ? 'bg-indigo-50 text-indigo-700 border-indigo-200' :
+        'bg-amber-50 text-amber-700 border-amber-200'
+      );
+
+      document.getElementById('modalRefId').innerText = u.id || '';
+      document.getElementById('modalProfileImg').src = getUserLogoSrc(u);
+      document.getElementById('modalFullName').innerText = u.fullName || '---';
+      document.getElementById('modalPersonalName').innerText = u.fullName || '---';
+      document.getElementById('modalReqUsername').innerText = u.requestedUsername || '--';
+      document.getElementById('modalCompanyName').innerText = u.companyName || '--';
+      document.getElementById('modalCategory').innerText = u.category || '--';
+      document.getElementById('modalSubmittedAt').innerText = u.submittedAt || '--';
+      document.getElementById('modalPhone').innerText = u.phone || '--';
+      document.getElementById('modalEmail').innerText = u.email || '--';
+      document.getElementById('modalDob').innerText = u.dob || '--';
+      document.getElementById('modalAge').innerText = u.age || '--';
+      document.getElementById('modalNationality').innerText = u.nationality || '--';
+      document.getElementById('modalDistrict').innerText = u.district || '--';
+      document.getElementById('modalHomeAddress').innerText = u.homeAddress || '--';
+      document.getElementById('modalPermAddress').innerText = u.permAddress || '--';
+      document.getElementById('modalShopName').innerText = u.companyName || '--';
+      document.getElementById('modalShopCat').innerText = u.category || '--';
+      document.getElementById('modalShopAddress').innerText = u.shopAddress || '--';
+
+      document.getElementById('assignUsername').value = u.assignedUsername || u.requestedUsername || '';
       document.getElementById('assignPassword').value = u.assignedPassword || ('Pass' + Math.floor(1000 + Math.random() * 9000));
+
+      const approveBtn = document.getElementById('modalApproveBtn');
+      if (approveBtn) {
+        approveBtn.innerHTML = u.status === 'approved'
+          ? '<i class="fa-solid fa-floppy-disk"></i> Update &amp; Keep Approved'
+          : '<i class="fa-solid fa-check"></i> Approved &amp; Save to Cloud';
+      }
+
+      const docs = Array.isArray(u.documents) && u.documents.length > 0 ? u.documents : [
+        { type: 'Trade License', fileName: u.tradeLicenseName || 'Not uploaded' },
+        { type: 'Business Logo', fileName: u.businessLogoName || 'Not uploaded', dataUrl: isSafeImageDataUrl(u.dp || u.photoUrl) ? (u.dp || u.photoUrl) : '' },
+        { type: 'NID Card or Passport', fileName: u.nidOrPassportName || 'Not uploaded' }
+      ];
+
+      const docsGrid = document.getElementById('modalDocumentsGrid');
+      docsGrid.innerHTML = docs.map((doc, idx) => {
+        const hasFile = isSafeDocumentDataUrl(doc.dataUrl);
+        const isImg = hasFile && /^data:image\//i.test(doc.dataUrl);
+        const isPdf = hasFile && /^data:application\/pdf/i.test(doc.dataUrl);
+        const thumbHtml = isImg
+          ? `<img src="${doc.dataUrl}" alt="${escapeHtml(doc.type)}" class="w-12 h-12 rounded-lg object-cover border border-slate-200 shrink-0 cursor-pointer" onclick="previewAdminDocument(${idx})">`
+          : `<div class="w-12 h-12 rounded-lg flex items-center justify-center shrink-0 ${isPdf ? 'bg-rose-50 text-rose-600 border border-rose-200' : 'bg-slate-100 text-slate-400 border border-slate-200'}"><i class="fa-solid ${isPdf ? 'fa-file-pdf text-xl' : 'fa-file text-lg'}"></i></div>`;
+
+        return `
+          <div class="bg-white border border-slate-200 p-3 rounded-xl flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              ${thumbHtml}
+              <div class="min-w-0">
+                <div class="font-bold text-[11px] uppercase text-slate-800">${escapeHtml(doc.type || 'Document')}</div>
+                <div class="text-[11px] text-slate-500 truncate">${escapeHtml(doc.fileName || 'No file')} ${doc.sizeKB ? `(${escapeHtml(doc.sizeKB)} KB)` : ''}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${hasFile ? `
+                <button type="button" onclick="previewAdminDocument(${idx})" class="bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition flex items-center gap-1">
+                  <i class="fa-solid fa-eye"></i> Preview
+                </button>
+                <button type="button" onclick="downloadAdminDocument(${idx})" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition flex items-center gap-1">
+                  <i class="fa-solid fa-download"></i> Download
+                </button>
+              ` : `<span class="text-[10px] text-slate-400 italic px-2">File not stored</span>`}
+            </div>
+          </div>
+        `;
+      }).join('');
 
       const modal = document.getElementById('adminFullModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
 
+    function getActiveModalDocument(idx) {
+      const u = registrationDatabase.find(x => x.id === activeModalUserId);
+      if (!u) return null;
+      const docs = Array.isArray(u.documents) && u.documents.length > 0 ? u.documents : [];
+      return docs[idx] || null;
+    }
+
+    function previewAdminDocument(idx) {
+      const doc = getActiveModalDocument(idx);
+      if (!doc || !isSafeDocumentDataUrl(doc.dataUrl)) {
+        alert('এই ফাইলটি প্রিভিউ করার জন্য পাওয়া যায়নি।');
+        return;
+      }
+
+      if (activeDocBlobUrl) {
+        URL.revokeObjectURL(activeDocBlobUrl);
+        activeDocBlobUrl = null;
+      }
+
+      document.getElementById('docPreviewTitle').innerText = doc.type || 'Document Preview';
+      document.getElementById('docPreviewFilename').innerText = doc.fileName || '';
+      const dlBtn = document.getElementById('docPreviewDownloadBtn');
+      dlBtn.onclick = () => downloadAdminDocument(idx);
+
+      const body = document.getElementById('docPreviewBody');
+      body.innerHTML = '';
+
+      if (/^data:image\//i.test(doc.dataUrl)) {
+        const img = document.createElement('img');
+        img.src = doc.dataUrl;
+        img.alt = doc.fileName || doc.type || 'Document';
+        img.className = 'max-w-full max-h-[70vh] rounded-xl shadow-md object-contain bg-white';
+        body.appendChild(img);
+      } else if (/^data:application\/pdf/i.test(doc.dataUrl)) {
+        activeDocBlobUrl = dataUrlToBlobUrl(doc.dataUrl);
+        const iframe = document.createElement('iframe');
+        iframe.src = activeDocBlobUrl;
+        iframe.title = doc.fileName || 'PDF Document';
+        iframe.className = 'w-full h-[70vh] rounded-xl border border-slate-300 bg-white';
+        body.appendChild(iframe);
+      }
+
+      const modal = document.getElementById('docPreviewModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDocPreviewModal() {
+      const modal = document.getElementById('docPreviewModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('docPreviewBody').innerHTML = '';
+      if (activeDocBlobUrl) {
+        URL.revokeObjectURL(activeDocBlobUrl);
+        activeDocBlobUrl = null;
+      }
+    }
+
+    function downloadAdminDocument(idx) {
+      const doc = getActiveModalDocument(idx);
+      if (!doc || !isSafeDocumentDataUrl(doc.dataUrl)) {
+        alert('ডাউনলোড করার জন্য ফাইল পাওয়া যায়নি।');
+        return;
+      }
+      const blobUrl = dataUrlToBlobUrl(doc.dataUrl);
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = doc.fileName || `${(doc.type || 'document').toLowerCase().replace(/\s+/g, '_')}`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
+    }
+
     function closeAdminModal() {
+      closeDocPreviewModal();
       const modal = document.getElementById('adminFullModal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
